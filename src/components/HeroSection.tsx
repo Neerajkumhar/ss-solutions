@@ -88,46 +88,16 @@ export const HeroSection = () => {
           <div className="lg:col-span-6 w-full flex flex-col justify-center">
             <div className="relative border border-slate-100 bg-slate-50/50 rounded-2xl p-6 overflow-hidden shadow-sm">
               <div className="absolute top-4 left-4 text-[9px] font-sans font-semibold text-slate-500 tracking-wider">
-                Interactive Building Blueprint
+                Facility Blueprint Complex
               </div>
               <div className="absolute top-4 right-4 text-[9px] font-sans font-semibold text-slate-500">
-                Spin View Active
+                Automated Tour Active
               </div>
 
               {/* 3D Canvas */}
               <div className="w-full relative mt-4">
-                <Infrastructure3DCanvas 
-                  selectedLayer={selectedLayer} 
-                  interactive={false} 
-                />
+                <Infrastructure3DCanvas />
               </div>
-
-              {/* Simple Clean Layer Toggles */}
-              <div className="mt-6 border-t border-slate-200/80 pt-4">
-                <div className="text-[10px] font-sans font-semibold text-slate-605 tracking-wide mb-2.5">
-                  Select Utility Layout View:
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {highlights.map((h) => (
-                    <button
-                      key={h.id}
-                      type="button"
-                      onClick={() => setSelectedLayer(h.id)}
-                      className={`px-3 py-1.5 rounded text-[10px] font-sans font-semibold tracking-wide transition-all border ${
-                        selectedLayer === h.id
-                          ? "bg-slate-900 text-white border-slate-900"
-                          : "bg-white text-slate-500 border-slate-200 hover:bg-slate-50 hover:text-slate-800"
-                      }`}
-                    >
-                      {h.label}
-                    </button>
-                  ))}
-                </div>
-                <p className="text-[11px] text-slate-400 font-sans font-medium mt-3 leading-relaxed">
-                  {highlights.find(h => h.id === selectedLayer)?.desc}
-                </p>
-              </div>
-
             </div>
           </div>
 
