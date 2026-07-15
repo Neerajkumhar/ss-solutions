@@ -85,19 +85,10 @@ export const HeroSection = () => {
           </div>
 
           {/* Right Column: Decorative 3D Wireframe */}
-          <div className="lg:col-span-6 w-full flex flex-col justify-center">
-            <div className="relative border border-slate-100 bg-slate-50/50 rounded-2xl p-6 overflow-hidden shadow-sm">
-              <div className="absolute top-4 left-4 text-[9px] font-sans font-semibold text-slate-500 tracking-wider">
-                Facility Blueprint Complex
-              </div>
-              <div className="absolute top-4 right-4 text-[9px] font-sans font-semibold text-slate-500">
-                Automated Tour Active
-              </div>
-
-              {/* 3D Canvas */}
-              <div className="w-full relative mt-4">
-                <Infrastructure3DCanvas />
-              </div>
+          <div className="lg:col-span-6 w-full relative flex items-center justify-center">
+            {/* 3D Canvas placed directly on hero grid background */}
+            <div className="w-full relative">
+              <Infrastructure3DCanvas />
             </div>
           </div>
 

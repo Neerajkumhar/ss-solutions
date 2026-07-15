@@ -38,21 +38,8 @@ export const Simulator = () => {
             </div>
 
             {/* Showcase Block */}
-            <div className="w-full">
-              <div className="relative border border-slate-100 bg-slate-50/50 rounded-2xl p-6 shadow-sm overflow-hidden">
-                <div className="flex justify-between items-center border-b border-slate-200/80 pb-3 mb-3">
-                  <div className="text-[9.5px] font-sans font-bold text-slate-500 uppercase tracking-wide">
-                    SS SOLUTIONS INTEGRATED COMPLEX BLUEPRINT
-                  </div>
-                  <div className="text-[9.5px] font-sans font-bold text-blue-600 uppercase tracking-wide animate-pulse">
-                    LIVE SEQUENCE ACTIVE
-                  </div>
-                </div>
-
-                <div className="w-full relative min-h-[380px] md:min-h-[500px]">
-                  <Infrastructure3DCanvas />
-                </div>
-              </div>
+            <div className="w-full relative">
+              <Infrastructure3DCanvas />
             </div>
 
           </div>

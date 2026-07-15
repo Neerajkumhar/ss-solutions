@@ -792,9 +792,6 @@ export const Infrastructure3DCanvas = ({
       <canvas
         ref={canvasRef}
         className="w-full h-[320px] md:h-[450px] lg:h-[530px] max-w-full pointer-events-none"
-        style={{
-          filter: "drop-shadow(0 10px 20px rgba(15, 23, 42, 0.05))",
-        }}
       />
     </div>
   );
