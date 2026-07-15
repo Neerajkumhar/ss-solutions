@@ -494,31 +494,6 @@ export const Infrastructure3DCanvas = ({
       ctx.beginPath(); ctx.moveTo(width - margin - markSize, height - margin); ctx.lineTo(width - margin + markSize, height - margin); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(width - margin, height - margin - markSize); ctx.lineTo(width - margin, height - margin + markSize); ctx.stroke();
 
-      // Draw Blueprint Title Block in Bottom Right Corner (reflecting auto cycled active layers)
-      if (width > 360) {
-        const boxW = 150;
-        const boxH = 55;
-        const startX = width - boxW - margin;
-        const startY = height - boxH - margin;
-
-        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-        ctx.fillRect(startX, startY, boxW, boxH);
-        ctx.strokeStyle = "rgba(37, 99, 235, 0.2)";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(startX, startY, boxW, boxH);
-
-        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-        ctx.font = "bold 8px Plus Jakarta Sans";
-        ctx.textAlign = "left";
-        ctx.fillText("SS SOLUTIONS / PLAN", startX + 8, startY + 12);
-        
-        ctx.fillStyle = "rgba(15, 23, 42, 0.5)";
-        ctx.font = "6px Plus Jakarta Sans";
-        ctx.fillText(`MODEL: INTEGRATED COMPLEX`, startX + 8, startY + 24);
-        ctx.fillText(`VIEW: ${activeLayer.toUpperCase()} PATHS`, startX + 8, startY + 34);
-        ctx.fillText("STATUS: AUTOMATED CYCLE", startX + 8, startY + 44);
-      }
-
       // Smooth camera interpolation
       rotationRef.current.x += (targetRotationRef.current.x - rotationRef.current.x) * 0.08;
       rotationRef.current.y += (targetRotationRef.current.y - rotationRef.current.y) * 0.08;
@@ -756,24 +731,6 @@ export const Infrastructure3DCanvas = ({
           ctx.stroke();
         }
 
-        // Draw text labels
-        if (node.label && active && (activeLayer === "all" || activeLayer === node.type)) {
-          ctx.font = `bold ${Math.max(8.5, Math.min(10.5, 8 * node.scale))}px Plus Jakarta Sans`;
-          const textWidth = ctx.measureText(node.label).width;
-          const padX = 5;
-          const padY = 3;
-          const labelH = 11;
-
-          ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-          ctx.fillRect(node.x - textWidth/2 - padX, node.y - size - 13 - padY, textWidth + padX * 2, labelH + padY * 2);
-          ctx.strokeStyle = "rgba(37, 99, 235, 0.22)"; 
-          ctx.lineWidth = 0.75;
-          ctx.strokeRect(node.x - textWidth/2 - padX, node.y - size - 13 - padY, textWidth + padX * 2, labelH + padY * 2);
-
-          ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-          ctx.textAlign = "center";
-          ctx.fillText(node.label, node.x, node.y - size - 5);
-        }
       });
 
       animationId = requestAnimationFrame(render);
