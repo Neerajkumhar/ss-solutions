@@ -8,6 +8,7 @@ interface Node3D {
   pulse?: boolean;
   size?: number;
   label?: string;
+  building?: "tower" | "datacenter" | "warehouse" | "shared";
 }
 
 interface Edge3D {
@@ -15,6 +16,7 @@ interface Edge3D {
   to: number;
   type: "structure" | "electrical" | "plumbing" | "security" | "it" | "housekeeping";
   flow?: boolean;
+  building?: "tower" | "datacenter" | "warehouse" | "shared";
 }
 
 interface Infrastructure3DCanvasProps {
@@ -28,41 +30,37 @@ export const Infrastructure3DCanvas = ({
   selectedLayer = "all",
   facilityType = "tower",
   onLayerSelect,
-  interactive = true,
+  interactive = false,
 }: Infrastructure3DCanvasProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   
-  // Interaction variables (using refs to avoid React re-renders)
-  const isDraggingRef = useRef(false);
-  const previousMousePositionRef = useRef({ x: 0, y: 0 });
   const rotationRef = useRef({ x: -0.3, y: 0.8 }); // Initial camera tilt
   const targetRotationRef = useRef({ x: -0.3, y: 0.8 });
   const zoomRef = useRef(1.1);
   const targetZoomRef = useRef(1.1);
+  const cameraOffsetRef = useRef({ x: 0, y: 0 });
+  const targetCameraOffsetRef = useRef({ x: 0, y: 0 });
   const autoRotateRef = useRef(true);
-  const [isAutoSpinning, setIsAutoSpinning] = useState(true);
+  const [, setIsAutoSpinning] = useState(true);
 
-  // Reset auto-spin or zoom triggers
+  // Smooth camera centering and offsets based on selected facility focus
   useEffect(() => {
-    // Reset camera angles on type change for best framing
     if (facilityType === "tower") {
-      targetRotationRef.current = { x: -0.3, y: 0.8 };
-      targetZoomRef.current = 1.1;
+      targetCameraOffsetRef.current = { x: -35, y: 0 };
+      targetZoomRef.current = 1.25;
+      targetRotationRef.current.x = -0.28;
     } else if (facilityType === "datacenter") {
-      targetRotationRef.current = { x: -0.5, y: 0.6 };
-      targetZoomRef.current = 1.0;
+      targetCameraOffsetRef.current = { x: 0, y: 0 };
+      targetZoomRef.current = 1.45;
+      targetRotationRef.current.x = -0.32;
     } else {
-      targetRotationRef.current = { x: -0.4, y: 0.7 };
-      targetZoomRef.current = 0.95;
+      // warehouse
+      targetCameraOffsetRef.current = { x: 35, y: 0 };
+      targetZoomRef.current = 1.25;
+      targetRotationRef.current.x = -0.28;
     }
   }, [facilityType]);
-
-  const selectLayer = (layer: string) => {
-    if (onLayerSelect) {
-      onLayerSelect(layer);
-    }
-  };
 
   useEffect(() => {
     // Keep auto-spin running permanently with no interactive listeners
@@ -74,298 +72,191 @@ export const Infrastructure3DCanvas = ({
   const nodes: Node3D[] = [];
   const edges: Edge3D[] = [];
 
-  // Generate Geometry based on facility type
-  if (facilityType === "tower") {
-    // 1. TOWER GEOMETRY (Standard multi-story skyscraper)
-    const buildingWidth = 70;
-    const buildingDepth = 70;
-    const floorsY = [-80, -40, 0, 40, 80];
+  // ============================================
+  // 1. WAREHOUSE (Left: Offset X = -70)
+  // ============================================
+  const wX = -65, wY = -25, wZ = -5;
+  const wWidth = 36, wDepth = 30, wHeight = 22;
 
-    floorsY.forEach((y, floorIdx) => {
-      const startIdx = nodes.length;
-      // Corners
-      nodes.push({ x: -buildingWidth/2, y, z: -buildingDepth/2, type: "structure" });
-      nodes.push({ x: buildingWidth/2, y, z: -buildingDepth/2, type: "structure" });
-      nodes.push({ x: buildingWidth/2, y, z: buildingDepth/2, type: "structure" });
-      nodes.push({ x: -buildingWidth/2, y, z: buildingDepth/2, type: "structure" });
-      nodes.push({ x: 0, y, z: 0, type: "structure" });
+  const wFloorStart = nodes.length;
+  // Floor corners
+  nodes.push({ x: wX - wWidth/2, y: wY, z: wZ - wDepth/2, type: "structure", building: "warehouse" });
+  nodes.push({ x: wX + wWidth/2, y: wY, z: wZ - wDepth/2, type: "structure", building: "warehouse" });
+  nodes.push({ x: wX + wWidth/2, y: wY, z: wZ + wDepth/2, type: "structure", building: "warehouse" });
+  nodes.push({ x: wX - wWidth/2, y: wY, z: wZ + wDepth/2, type: "structure", building: "warehouse" });
 
-      edges.push({ from: startIdx, to: startIdx + 1, type: "structure" });
-      edges.push({ from: startIdx + 1, to: startIdx + 2, type: "structure" });
-      edges.push({ from: startIdx + 2, to: startIdx + 3, type: "structure" });
-      edges.push({ from: startIdx + 3, to: startIdx, type: "structure" });
-      edges.push({ from: startIdx, to: startIdx + 4, type: "structure" });
-      edges.push({ from: startIdx + 1, to: startIdx + 4, type: "structure" });
-      edges.push({ from: startIdx + 2, to: startIdx + 4, type: "structure" });
-      edges.push({ from: startIdx + 3, to: startIdx + 4, type: "structure" });
+  const wRoofStart = nodes.length;
+  // Roof corners
+  nodes.push({ x: wX - wWidth/2, y: wY + wHeight, z: wZ - wDepth/2, type: "structure", building: "warehouse" });
+  nodes.push({ x: wX + wWidth/2, y: wY + wHeight, z: wZ - wDepth/2, type: "structure", building: "warehouse" });
+  nodes.push({ x: wX + wWidth/2, y: wY + wHeight, z: wZ + wDepth/2, type: "structure", building: "warehouse" });
+  nodes.push({ x: wX - wWidth/2, y: wY + wHeight, z: wZ + wDepth/2, type: "structure", building: "warehouse" });
 
-      if (floorIdx > 0) {
-        const prevStartIdx = startIdx - 5;
-        edges.push({ from: prevStartIdx, to: startIdx, type: "structure" });
-        edges.push({ from: prevStartIdx + 1, to: startIdx + 1, type: "structure" });
-        edges.push({ from: prevStartIdx + 2, to: startIdx + 2, type: "structure" });
-        edges.push({ from: prevStartIdx + 3, to: startIdx + 3, type: "structure" });
-        edges.push({ from: prevStartIdx + 4, to: startIdx + 4, type: "structure" });
-      }
-    });
+  const wApexStart = nodes.length;
+  // Gable roof apex
+  nodes.push({ x: wX, y: wY + wHeight + 6, z: wZ - wDepth/2, type: "structure", building: "warehouse" });
+  nodes.push({ x: wX, y: wY + wHeight + 6, z: wZ + wDepth/2, type: "structure", building: "warehouse" });
 
-    const topSlabStart = nodes.length - 5;
-    const apexIdx = nodes.length;
-    nodes.push({ x: 0, y: 110, z: 0, type: "structure", label: "Helipad" });
-    edges.push({ from: topSlabStart, to: apexIdx, type: "structure" });
-    edges.push({ from: topSlabStart + 1, to: apexIdx, type: "structure" });
-    edges.push({ from: topSlabStart + 2, to: apexIdx, type: "structure" });
-    edges.push({ from: topSlabStart + 3, to: apexIdx, type: "structure" });
+  // Connect floor slab
+  edges.push({ from: wFloorStart, to: wFloorStart + 1, type: "structure", building: "warehouse" });
+  edges.push({ from: wFloorStart + 1, to: wFloorStart + 2, type: "structure", building: "warehouse" });
+  edges.push({ from: wFloorStart + 2, to: wFloorStart + 3, type: "structure", building: "warehouse" });
+  edges.push({ from: wFloorStart + 3, to: wFloorStart, type: "structure", building: "warehouse" });
 
-    // Electrical
-    const genIdx = nodes.length;
-    nodes.push({ x: -45, y: -80, z: -45, type: "electrical", pulse: true, size: 6, label: "Generator" });
-    const elecRiserStart = nodes.length;
-    floorsY.forEach((y) => nodes.push({ x: -10, y: y + 5, z: -10, type: "electrical" }));
-    edges.push({ from: genIdx, to: elecRiserStart, type: "electrical", flow: true });
-    for (let i = 0; i < floorsY.length - 1; i++) {
-      edges.push({ from: elecRiserStart + i, to: elecRiserStart + i + 1, type: "electrical", flow: true });
-    }
-    const solarIdx = nodes.length;
-    nodes.push({ x: 15, y: 80, z: 15, type: "electrical", size: 4, label: "Solar Grid" });
-    edges.push({ from: solarIdx, to: elecRiserStart + 4, type: "electrical" });
+  // Connect roof slab
+  edges.push({ from: wRoofStart, to: wRoofStart + 1, type: "structure", building: "warehouse" });
+  edges.push({ from: wRoofStart + 1, to: wRoofStart + 2, type: "structure", building: "warehouse" });
+  edges.push({ from: wRoofStart + 2, to: wRoofStart + 3, type: "structure", building: "warehouse" });
+  edges.push({ from: wRoofStart + 3, to: wRoofStart, type: "structure", building: "warehouse" });
 
-    floorsY.forEach((y, idx) => {
-      const outletIdx = nodes.length;
-      nodes.push({ x: 25, y: y + 2, z: -25, type: "electrical", size: 3 });
-      edges.push({ from: elecRiserStart + idx, to: outletIdx, type: "electrical" });
-    });
+  // Connect vertical pillars
+  edges.push({ from: wFloorStart, to: wRoofStart, type: "structure", building: "warehouse" });
+  edges.push({ from: wFloorStart + 1, to: wRoofStart + 1, type: "structure", building: "warehouse" });
+  edges.push({ from: wFloorStart + 2, to: wRoofStart + 2, type: "structure", building: "warehouse" });
+  edges.push({ from: wFloorStart + 3, to: wRoofStart + 3, type: "structure", building: "warehouse" });
 
-    // Plumbing
-    const pumpIdx = nodes.length;
-    nodes.push({ x: 35, y: -80, z: 35, type: "plumbing", size: 6, label: "Pump Hub" });
-    const waterRiserStart = nodes.length;
-    floorsY.forEach((y) => nodes.push({ x: 10, y: y + 5, z: 10, type: "plumbing" }));
-    edges.push({ from: pumpIdx, to: waterRiserStart, type: "plumbing", flow: true });
-    for (let i = 0; i < floorsY.length - 1; i++) {
-      edges.push({ from: waterRiserStart + i, to: waterRiserStart + i + 1, type: "plumbing", flow: true });
-    }
-    const tankIdx = nodes.length;
-    nodes.push({ x: -15, y: 100, z: 15, type: "plumbing", size: 8, label: "Water Tank" });
-    edges.push({ from: waterRiserStart + 4, to: tankIdx, type: "plumbing", flow: true });
+  // Connect gable roof rafters
+  edges.push({ from: wRoofStart, to: wApexStart, type: "structure", building: "warehouse" });
+  edges.push({ from: wRoofStart + 1, to: wApexStart, type: "structure", building: "warehouse" });
+  edges.push({ from: wRoofStart + 2, to: wApexStart + 1, type: "structure", building: "warehouse" });
+  edges.push({ from: wRoofStart + 3, to: wApexStart + 1, type: "structure", building: "warehouse" });
+  edges.push({ from: wApexStart, to: wApexStart + 1, type: "structure", building: "warehouse" });
 
-    floorsY.forEach((y, idx) => {
-      const faucetIdx = nodes.length;
-      nodes.push({ x: -20, y: y + 2, z: 25, type: "plumbing", size: 3 });
-      edges.push({ from: waterRiserStart + idx, to: faucetIdx, type: "plumbing" });
-    });
+  // Warehouse nodes
+  const wIntakeIdx = nodes.length;
+  nodes.push({ x: wX - 8, y: wY + 2, z: wZ - 8, type: "electrical", size: 4.5, label: "Substation", building: "warehouse", pulse: true });
+  const wValveIdx = nodes.length;
+  nodes.push({ x: wX + 8, y: wY + 2, z: wZ - 8, type: "plumbing", size: 4, label: "Valve Board", building: "warehouse" });
+  const wApIdx = nodes.length;
+  nodes.push({ x: wX, y: wY + wHeight / 2, z: wZ, type: "it", size: 4, label: "Logistics AP", building: "warehouse" });
 
-    // IT Network
-    const serverIdx = nodes.length;
-    nodes.push({ x: 0, y: -80, z: 20, type: "it", size: 7, label: "Servers" });
-    const sw1Idx = nodes.length;
-    nodes.push({ x: -15, y: 0, z: -15, type: "it", size: 4, label: "Switch L1" });
-    const sw2Idx = nodes.length;
-    nodes.push({ x: 20, y: 40, z: 20, type: "it", size: 4, label: "Switch L3" });
-    const satIdx = nodes.length;
-    nodes.push({ x: -20, y: 95, z: -20, type: "it", size: 8, label: "Satellite" });
+  // ============================================
+  // 2. DATA HUB CENTER (Center: Offset X = 0)
+  // ============================================
+  const dcX = 0, dcY = -25, dcZ = 15;
+  const dcWidth = 42, dcDepth = 30, dcHeight = 16;
 
-    edges.push({ from: serverIdx, to: sw1Idx, type: "it", flow: true });
-    edges.push({ from: sw1Idx, to: sw2Idx, type: "it", flow: true });
-    edges.push({ from: sw2Idx, to: satIdx, type: "it", flow: true });
+  const dcFloorStart = nodes.length;
+  // Floor corners
+  nodes.push({ x: dcX - dcWidth/2, y: dcY, z: dcZ - dcDepth/2, type: "structure", building: "datacenter" });
+  nodes.push({ x: dcX + dcWidth/2, y: dcY, z: dcZ - dcDepth/2, type: "structure", building: "datacenter" });
+  nodes.push({ x: dcX + dcWidth/2, y: dcY, z: dcZ + dcDepth/2, type: "structure", building: "datacenter" });
+  nodes.push({ x: dcX - dcWidth/2, y: dcY, z: dcZ + dcDepth/2, type: "structure", building: "datacenter" });
 
-    // Security
-    const hqIdx = nodes.length;
-    nodes.push({ x: 20, y: -40, z: -20, type: "security", size: 6, label: "Sec HQ" });
-    const c1 = nodes.length;
-    nodes.push({ x: -35, y: -40, z: 35, type: "security", size: 4, label: "Cam A" });
-    const c2 = nodes.length;
-    nodes.push({ x: 35, y: 40, z: -35, type: "security", size: 4, label: "Cam B" });
-    const mainGate = nodes.length;
-    nodes.push({ x: 0, y: -80, z: -50, type: "security", size: 6, label: "Gate Lobby" });
+  const dcRoofStart = nodes.length;
+  // Roof corners
+  nodes.push({ x: dcX - dcWidth/2, y: dcY + dcHeight, z: dcZ - dcDepth/2, type: "structure", building: "datacenter" });
+  nodes.push({ x: dcX + dcWidth/2, y: dcY + dcHeight, z: dcZ - dcDepth/2, type: "structure", building: "datacenter" });
+  nodes.push({ x: dcX + dcWidth/2, y: dcY + dcHeight, z: dcZ + dcDepth/2, type: "structure", building: "datacenter" });
+  nodes.push({ x: dcX - dcWidth/2, y: dcY + dcHeight, z: dcZ + dcDepth/2, type: "structure", building: "datacenter" });
 
-    edges.push({ from: hqIdx, to: c1, type: "security" });
-    edges.push({ from: hqIdx, to: c2, type: "security" });
-    edges.push({ from: hqIdx, to: mainGate, type: "security", flow: true });
+  // Connect floor slab
+  edges.push({ from: dcFloorStart, to: dcFloorStart + 1, type: "structure", building: "datacenter" });
+  edges.push({ from: dcFloorStart + 1, to: dcFloorStart + 2, type: "structure", building: "datacenter" });
+  edges.push({ from: dcFloorStart + 2, to: dcFloorStart + 3, type: "structure", building: "datacenter" });
+  edges.push({ from: dcFloorStart + 3, to: dcFloorStart, type: "structure", building: "datacenter" });
 
-  } else if (facilityType === "datacenter") {
-    // 2. DATA CENTER GEOMETRY (Wide, flat server farm building)
-    const dcWidth = 120;
-    const dcDepth = 80;
-    const dcHeight = 35;
+  // Connect roof slab
+  edges.push({ from: dcRoofStart, to: dcRoofStart + 1, type: "structure", building: "datacenter" });
+  edges.push({ from: dcRoofStart + 1, to: dcRoofStart + 2, type: "structure", building: "datacenter" });
+  edges.push({ from: dcRoofStart + 2, to: dcRoofStart + 3, type: "structure", building: "datacenter" });
+  edges.push({ from: dcRoofStart + 3, to: dcRoofStart, type: "structure", building: "datacenter" });
 
-    // Structure Floor
-    const corners = [
-      { x: -dcWidth/2, y: -30, z: -dcDepth/2 },
-      { x: dcWidth/2, y: -30, z: -dcDepth/2 },
-      { x: dcWidth/2, y: -30, z: dcDepth/2 },
-      { x: -dcWidth/2, y: -30, z: dcDepth/2 },
-    ];
-    // Ceiling corners
-    const ceilCorners = corners.map(c => ({ ...c, y: -30 + dcHeight }));
+  // Connect vertical pillars
+  edges.push({ from: dcFloorStart, to: dcRoofStart, type: "structure", building: "datacenter" });
+  edges.push({ from: dcFloorStart + 1, to: dcRoofStart + 1, type: "structure", building: "datacenter" });
+  edges.push({ from: dcFloorStart + 2, to: dcRoofStart + 2, type: "structure", building: "datacenter" });
+  edges.push({ from: dcFloorStart + 3, to: dcRoofStart + 3, type: "structure", building: "datacenter" });
 
+  // Datacenter nodes
+  const dcServerIdx = nodes.length;
+  nodes.push({ x: dcX, y: dcY + dcHeight / 2, z: dcZ, type: "it", size: 5.5, label: "Server Farm", building: "datacenter", pulse: true });
+  const dcUpsIdx = nodes.length;
+  nodes.push({ x: dcX - 10, y: dcY + 2, z: dcZ - 4, type: "electrical", size: 4.5, label: "UPS Array", building: "datacenter" });
+  const dcCoolingIdx = nodes.length;
+  nodes.push({ x: dcX + 10, y: dcY + 2, z: dcZ + 4, type: "plumbing", size: 4.5, label: "Cooling Loop", building: "datacenter" });
+
+  // ============================================
+  // 3. TOWER (Right: Offset X = 65)
+  // ============================================
+  const tX = 65, tY = -25, tZ = -5;
+  const tWidth = 26, tDepth = 26;
+  const tFloorsY = [tY, tY + 16, tY + 32, tY + 48];
+
+  tFloorsY.forEach((y, floorIdx) => {
     const startIdx = nodes.length;
-    corners.forEach(c => nodes.push({ x: c.x, y: c.y, z: c.z, type: "structure" }));
-    ceilCorners.forEach(c => nodes.push({ x: c.x, y: c.y, z: c.z, type: "structure" }));
+    // Corners
+    nodes.push({ x: tX - tWidth/2, y, z: tZ - tDepth/2, type: "structure", building: "tower" });
+    nodes.push({ x: tX + tWidth/2, y, z: tZ - tDepth/2, type: "structure", building: "tower" });
+    nodes.push({ x: tX + tWidth/2, y, z: tZ + tDepth/2, type: "structure", building: "tower" });
+    nodes.push({ x: tX - tWidth/2, y, z: tZ + tDepth/2, type: "structure", building: "tower" });
 
-    // Floor connections
-    edges.push({ from: startIdx, to: startIdx + 1, type: "structure" });
-    edges.push({ from: startIdx + 1, to: startIdx + 2, type: "structure" });
-    edges.push({ from: startIdx + 2, to: startIdx + 3, type: "structure" });
-    edges.push({ from: startIdx + 3, to: startIdx, type: "structure" });
+    // Connect slab
+    edges.push({ from: startIdx, to: startIdx + 1, type: "structure", building: "tower" });
+    edges.push({ from: startIdx + 1, to: startIdx + 2, type: "structure", building: "tower" });
+    edges.push({ from: startIdx + 2, to: startIdx + 3, type: "structure", building: "tower" });
+    edges.push({ from: startIdx + 3, to: startIdx, type: "structure", building: "tower" });
 
-    // Ceiling connections
-    edges.push({ from: startIdx + 4, to: startIdx + 5, type: "structure" });
-    edges.push({ from: startIdx + 5, to: startIdx + 6, type: "structure" });
-    edges.push({ from: startIdx + 6, to: startIdx + 7, type: "structure" });
-    edges.push({ from: startIdx + 7, to: startIdx + 4, type: "structure" });
-
-    // Columns
-    edges.push({ from: startIdx, to: startIdx + 4, type: "structure" });
-    edges.push({ from: startIdx + 1, to: startIdx + 5, type: "structure" });
-    edges.push({ from: startIdx + 2, to: startIdx + 6, type: "structure" });
-    edges.push({ from: startIdx + 3, to: startIdx + 7, type: "structure" });
-
-    // Partition grid
-    nodes.push({ x: 0, y: -30, z: -dcDepth/2, type: "structure" });
-    nodes.push({ x: 0, y: -30, z: dcDepth/2, type: "structure" });
-    edges.push({ from: nodes.length - 2, to: nodes.length - 1, type: "structure" });
-
-    // IT - Server Racks Rows
-    const rack1Start = nodes.length;
-    for (let x = -40; x <= -10; x += 15) {
-      nodes.push({ x, y: -25, z: -15, type: "it", size: 4, label: `Rack A` });
-      nodes.push({ x, y: -25, z: 15, type: "it", size: 4, label: `Rack B` });
-      edges.push({ from: nodes.length - 2, to: nodes.length - 1, type: "it" });
+    if (floorIdx > 0) {
+      const prevStartIdx = startIdx - 4;
+      edges.push({ from: prevStartIdx, to: startIdx, type: "structure", building: "tower" });
+      edges.push({ from: prevStartIdx + 1, to: startIdx + 1, type: "structure", building: "tower" });
+      edges.push({ from: prevStartIdx + 2, to: startIdx + 2, type: "structure", building: "tower" });
+      edges.push({ from: prevStartIdx + 3, to: startIdx + 3, type: "structure", building: "tower" });
     }
-    const coreSwitchIdx = nodes.length;
-    nodes.push({ x: -25, y: -20, z: 0, type: "it", size: 7, label: "Core Switch", pulse: true });
-    for (let i = 0; i < 3; i++) {
-      edges.push({ from: coreSwitchIdx, to: rack1Start + (i * 2), type: "it", flow: true });
-    }
+  });
 
-    // Plumbing - Chilled Water Loops
-    const chillerIdx = nodes.length;
-    nodes.push({ x: 45, y: -25, z: 25, type: "plumbing", size: 7, label: "Chiller A" });
-    const coolingTowerIdx = nodes.length;
-    nodes.push({ x: 45, y: 15, z: 25, type: "plumbing", size: 8, label: "Cooling Tower" });
-    edges.push({ from: chillerIdx, to: coolingTowerIdx, type: "plumbing", flow: true });
-    
-    // Pipes routing to IT racks
-    const pipeSendIdx = nodes.length;
-    nodes.push({ x: 20, y: -28, z: 0, type: "plumbing" });
-    edges.push({ from: chillerIdx, to: pipeSendIdx, type: "plumbing", flow: true });
-    edges.push({ from: pipeSendIdx, to: coreSwitchIdx, type: "plumbing" }); // Cooling server core
+  const tApexIdx = nodes.length;
+  nodes.push({ x: tX, y: tY + 60, z: tZ, type: "structure", size: 4, label: "Helipad", building: "tower" });
+  
+  // Connect top slab corners to apex helipad
+  const lastFloorIdx = nodes.length - 5;
+  edges.push({ from: lastFloorIdx, to: tApexIdx, type: "structure", building: "tower" });
+  edges.push({ from: lastFloorIdx + 1, to: tApexIdx, type: "structure", building: "tower" });
+  edges.push({ from: lastFloorIdx + 2, to: tApexIdx, type: "structure", building: "tower" });
+  edges.push({ from: lastFloorIdx + 3, to: tApexIdx, type: "structure", building: "tower" });
 
-    // Electrical - Main Distribution Room
-    const subStationIdx = nodes.length;
-    nodes.push({ x: 30, y: -25, z: -25, type: "electrical", size: 6, label: "PDU Console" });
-    const batteryRoomIdx = nodes.length;
-    nodes.push({ x: 10, y: -25, z: -25, type: "electrical", size: 5, label: "UPS Batteries" });
-    edges.push({ from: subStationIdx, to: batteryRoomIdx, type: "electrical", flow: true });
-    edges.push({ from: batteryRoomIdx, to: coreSwitchIdx, type: "electrical", flow: true });
+  // Tower nodes
+  const tSolarIdx = nodes.length;
+  nodes.push({ x: tX - 4, y: tY + 48, z: tZ + 4, type: "electrical", size: 4.5, label: "Solar Grid", building: "tower" });
+  const tRiserIdx = nodes.length;
+  nodes.push({ x: tX + 4, y: tY + 16, z: tZ + 4, type: "plumbing", size: 4, label: "Water Riser", building: "tower" });
+  const tApIdx = nodes.length;
+  nodes.push({ x: tX, y: tY + 32, z: tZ, type: "it", size: 4, label: "Office AP", building: "tower" });
 
-    // Security - Access Scans
-    const biometricIdx = nodes.length;
-    nodes.push({ x: -5, y: -25, z: -35, type: "security", size: 5, label: "Biometric Entry" });
-    const roomCamIdx = nodes.length;
-    nodes.push({ x: -25, y: 5, z: -25, type: "security", size: 4, label: "Dome Cam" });
-    edges.push({ from: biometricIdx, to: roomCamIdx, type: "security" });
+  // ============================================
+  // 4. CONNECTING INTER-FACILITY UTILITIES (Shared)
+  // ============================================
+  
+  // Power Loop (Warehouse Intake -> Datacenter UPS -> Tower Solar)
+  edges.push({ from: wIntakeIdx, to: dcUpsIdx, type: "electrical", flow: true, building: "shared" });
+  edges.push({ from: dcUpsIdx, to: tSolarIdx, type: "electrical", flow: true, building: "shared" });
 
-  } else {
-    // 3. INDUSTRIAL WAREHOUSE GEOMETRY (Low, wide hangar building with trusses)
-    const whWidth = 100;
-    const whDepth = 90;
-    const whHeight = 45;
+  // Main Pump Station & Water Loops
+  const mainPumpIdx = nodes.length;
+  nodes.push({ x: -10, y: -25, z: -35, type: "plumbing", size: 5.5, label: "Central Water Intake", building: "shared", pulse: true });
+  edges.push({ from: mainPumpIdx, to: wValveIdx, type: "plumbing", flow: true, building: "shared" });
+  edges.push({ from: mainPumpIdx, to: dcCoolingIdx, type: "plumbing", flow: true, building: "shared" });
+  edges.push({ from: mainPumpIdx, to: tRiserIdx, type: "plumbing", flow: true, building: "shared" });
 
-    const startIdx = nodes.length;
-    // Floor Slab
-    nodes.push({ x: -whWidth/2, y: -40, z: -whDepth/2, type: "structure" });
-    nodes.push({ x: whWidth/2, y: -40, z: -whDepth/2, type: "structure" });
-    nodes.push({ x: whWidth/2, y: -40, z: whDepth/2, type: "structure" });
-    nodes.push({ x: -whWidth/2, y: -40, z: whDepth/2, type: "structure" });
+  // high-speed IT Fiber trunks
+  edges.push({ from: dcServerIdx, to: wApIdx, type: "it", flow: true, building: "shared" });
+  edges.push({ from: dcServerIdx, to: tApIdx, type: "it", flow: true, building: "shared" });
 
-    // Roof Truss Slabs (Angled gable roof)
-    nodes.push({ x: -whWidth/2, y: 5, z: -whDepth/2, type: "structure" });
-    nodes.push({ x: whWidth/2, y: 5, z: -whDepth/2, type: "structure" });
-    nodes.push({ x: whWidth/2, y: 5, z: whDepth/2, type: "structure" });
-    nodes.push({ x: -whWidth/2, y: 5, z: whDepth/2, type: "structure" });
+  // Perimeter security camera boundaries
+  const cam1Idx = nodes.length;
+  nodes.push({ x: -95, y: -25, z: -30, type: "security", size: 4.5, label: "Main Gate", building: "shared" });
+  const cam2Idx = nodes.length;
+  nodes.push({ x: -95, y: -25, z: 35, type: "security", size: 4.5, label: "West Patrol", building: "shared" });
+  const cam3Idx = nodes.length;
+  nodes.push({ x: 95, y: -25, z: 35, type: "security", size: 4.5, label: "East Patrol", building: "shared" });
+  const cam4Idx = nodes.length;
+  nodes.push({ x: 95, y: -25, z: -30, type: "security", size: 4.5, label: "Sentry Gate", building: "shared" });
 
-    // Roof Apex nodes
-    nodes.push({ x: 0, y: 20, z: -whDepth/2, type: "structure" });
-    nodes.push({ x: 0, y: 20, z: whDepth/2, type: "structure" });
-
-    // Floor connections
-    edges.push({ from: startIdx, to: startIdx + 1, type: "structure" });
-    edges.push({ from: startIdx + 1, to: startIdx + 2, type: "structure" });
-    edges.push({ from: startIdx + 2, to: startIdx + 3, type: "structure" });
-    edges.push({ from: startIdx + 3, to: startIdx, type: "structure" });
-
-    // Roof framing
-    edges.push({ from: startIdx + 4, to: startIdx + 5, type: "structure" });
-    edges.push({ from: startIdx + 5, to: startIdx + 6, type: "structure" });
-    edges.push({ from: startIdx + 6, to: startIdx + 7, type: "structure" });
-    edges.push({ from: startIdx + 7, to: startIdx + 4, type: "structure" });
-
-    // Truss columns
-    edges.push({ from: startIdx, to: startIdx + 4, type: "structure" });
-    edges.push({ from: startIdx + 1, to: startIdx + 5, type: "structure" });
-    edges.push({ from: startIdx + 2, to: startIdx + 6, type: "structure" });
-    edges.push({ from: startIdx + 3, to: startIdx + 7, type: "structure" });
-
-    // Apex truss lines
-    edges.push({ from: startIdx + 4, to: startIdx + 8, type: "structure" });
-    edges.push({ from: startIdx + 5, to: startIdx + 8, type: "structure" });
-    edges.push({ from: startIdx + 6, to: startIdx + 9, type: "structure" });
-    edges.push({ from: startIdx + 7, to: startIdx + 9, type: "structure" });
-    edges.push({ from: startIdx + 8, to: startIdx + 9, type: "structure" }); // Ridge line
-
-    // Electrical - Machinery Drops
-    const mainPduIdx = nodes.length;
-    nodes.push({ x: -40, y: -40, z: -35, type: "electrical", size: 6, label: "Bus Panel" });
-    const machine1Idx = nodes.length;
-    nodes.push({ x: -10, y: -40, z: -10, type: "electrical", size: 5, label: "Machinery A" });
-    const machine2Idx = nodes.length;
-    nodes.push({ x: 20, y: -40, z: 10, type: "electrical", size: 5, label: "Machinery B" });
-
-    // Overhead high-bay cable drops
-    const drop1Idx = nodes.length;
-    nodes.push({ x: -10, y: 10, z: -10, type: "electrical" });
-    const drop2Idx = nodes.length;
-    nodes.push({ x: 20, y: 10, z: 10, type: "electrical" });
-
-    edges.push({ from: mainPduIdx, to: drop1Idx, type: "electrical" });
-    edges.push({ from: mainPduIdx, to: drop2Idx, type: "electrical" });
-    edges.push({ from: drop1Idx, to: machine1Idx, type: "electrical", flow: true });
-    edges.push({ from: drop2Idx, to: machine2Idx, type: "electrical", flow: true });
-
-    // Plumbing - Sprinkler System Grid
-    const mainValveIdx = nodes.length;
-    nodes.push({ x: 40, y: -40, z: 35, type: "plumbing", size: 6, label: "Sprinkler Valve" });
-    const overheadPlumb1 = nodes.length;
-    nodes.push({ x: 0, y: 10, z: 0, type: "plumbing" });
-    const sprinkler1 = nodes.length;
-    nodes.push({ x: -25, y: 5, z: 25, type: "plumbing", size: 3 });
-    const sprinkler2 = nodes.length;
-    nodes.push({ x: 25, y: 5, z: -25, type: "plumbing", size: 3 });
-
-    edges.push({ from: mainValveIdx, to: overheadPlumb1, type: "plumbing", flow: true });
-    edges.push({ from: overheadPlumb1, to: sprinkler1, type: "plumbing", flow: true });
-    edges.push({ from: overheadPlumb1, to: sprinkler2, type: "plumbing", flow: true });
-
-    // IT - Network access points
-    const switchIdx = nodes.length;
-    nodes.push({ x: -40, y: -20, z: 30, type: "it", size: 5, label: "AP Core" });
-    const ap1 = nodes.length;
-    nodes.push({ x: 0, y: 12, z: -20, type: "it", size: 4, label: "AP 01" });
-    const ap2 = nodes.length;
-    nodes.push({ x: 30, y: 12, z: 20, type: "it", size: 4, label: "AP 02" });
-
-    edges.push({ from: switchIdx, to: ap1, type: "it", flow: true });
-    edges.push({ from: switchIdx, to: ap2, type: "it", flow: true });
-
-    // Security - Loading docks cameras
-    const secConsoleIdx = nodes.length;
-    nodes.push({ x: 35, y: -40, z: -35, type: "security", size: 5, label: "Sentry Gate" });
-    const dockCamIdx = nodes.length;
-    nodes.push({ x: 45, y: 0, z: 0, type: "security", size: 4, label: "Dock Cam" });
-    edges.push({ from: secConsoleIdx, to: dockCamIdx, type: "security" });
-  }
+  edges.push({ from: cam1Idx, to: cam2Idx, type: "security", building: "shared" });
+  edges.push({ from: cam2Idx, to: cam3Idx, type: "security", building: "shared" });
+  edges.push({ from: cam3Idx, to: cam4Idx, type: "security", building: "shared" });
+  edges.push({ from: cam4Idx, to: cam1Idx, type: "security", building: "shared" });
 
   // Main Canvas Render Loop
   useEffect(() => {
@@ -458,7 +349,7 @@ export const Infrastructure3DCanvas = ({
         
         ctx.fillStyle = "rgba(15, 23, 42, 0.5)";
         ctx.font = "6px Plus Jakarta Sans";
-        ctx.fillText(`MODEL: ${facilityType.toUpperCase()} LAYOUT`, startX + 8, startY + 24);
+        ctx.fillText(`MODEL: INTEGRATED PARK`, startX + 8, startY + 24);
         ctx.fillText(`VIEW: ${selectedLayer.toUpperCase()} PATHS`, startX + 8, startY + 34);
         ctx.fillText("SCALE: 1:150 SECTION GRID", startX + 8, startY + 44);
       }
@@ -467,6 +358,8 @@ export const Infrastructure3DCanvas = ({
       rotationRef.current.x += (targetRotationRef.current.x - rotationRef.current.x) * 0.08;
       rotationRef.current.y += (targetRotationRef.current.y - rotationRef.current.y) * 0.08;
       zoomRef.current += (targetZoomRef.current - zoomRef.current) * 0.08;
+      cameraOffsetRef.current.x += (targetCameraOffsetRef.current.x - cameraOffsetRef.current.x) * 0.08;
+      cameraOffsetRef.current.y += (targetCameraOffsetRef.current.y - cameraOffsetRef.current.y) * 0.08;
 
       // Auto-rotation
       if (autoRotateRef.current) {
@@ -491,10 +384,10 @@ export const Infrastructure3DCanvas = ({
         let y2 = node.y * cosX - z1 * sinX;
         let z2 = node.y * sinX + z1 * cosX;
 
-        // Scale & Project
+        // Scale & Project (add camera offset panning)
         const scale = (fov / (cameraDistance + z2)) * zoomRef.current;
-        const px = x1 * scale + width / 2;
-        const py = y2 * scale + height / 2;
+        const px = x1 * scale + width / 2 + cameraOffsetRef.current.x * scale;
+        const py = y2 * scale + height / 2 + cameraOffsetRef.current.y * scale;
 
         return {
           x: px,
@@ -505,6 +398,7 @@ export const Infrastructure3DCanvas = ({
           size: node.size || 2.5,
           pulse: node.pulse,
           label: node.label,
+          building: node.building,
         };
       });
 
@@ -516,17 +410,25 @@ export const Infrastructure3DCanvas = ({
       };
 
       // Get Layer Color
-      const getLayerColor = (type: string, active: boolean, alpha: number) => {
-        if (!active) return `rgba(148, 163, 184, ${alpha * 0.1})`; // Light faded slate
+      const getLayerColor = (type: string, active: boolean, alpha: number, nodeOrEdgeBuilding?: string) => {
+        // If the facility type filter is active and this node/edge is not part of that facility, fade it significantly!
+        let isBuildingActive = true;
+        if (facilityType && nodeOrEdgeBuilding && nodeOrEdgeBuilding !== "shared") {
+          isBuildingActive = (nodeOrEdgeBuilding === facilityType);
+        }
+        
+        const finalAlpha = isBuildingActive ? alpha : alpha * 0.12;
+        
+        if (!active) return `rgba(148, 163, 184, ${finalAlpha * 0.08})`; // Light faded slate
         
         switch (type) {
-          case "structure": return `rgba(71, 85, 105, ${alpha})`; // Slate-600
-          case "electrical": return `rgba(217, 119, 6, ${alpha})`; // Amber-600
-          case "plumbing": return `rgba(37, 99, 235, ${alpha})`; // Blue-600
-          case "security": return `rgba(220, 38, 38, ${alpha})`; // Red-600
-          case "it": return `rgba(13, 148, 136, ${alpha})`; // Teal-600
-          case "housekeeping": return `rgba(22, 163, 74, ${alpha})`; // Green-600
-          default: return `rgba(148, 163, 184, ${alpha})`;
+          case "structure": return isBuildingActive ? `rgba(71, 85, 105, ${finalAlpha})` : `rgba(148, 163, 184, ${finalAlpha * 0.5})`;
+          case "electrical": return `rgba(217, 119, 6, ${finalAlpha})`; // Amber-600
+          case "plumbing": return `rgba(37, 99, 235, ${finalAlpha})`; // Blue-600
+          case "security": return `rgba(220, 38, 38, ${finalAlpha})`; // Red-600
+          case "it": return `rgba(13, 148, 136, ${finalAlpha})`; // Teal-600
+          case "housekeeping": return `rgba(22, 163, 74, ${finalAlpha})`; // Green-650
+          default: return `rgba(148, 163, 184, ${finalAlpha})`;
         }
       };
 
@@ -545,7 +447,7 @@ export const Infrastructure3DCanvas = ({
         const depthOpacity = Math.max(0.1, 1 - (fromNode.zDepth + 100) / 250);
         const alpha = (selectedLayer === "all" ? 0.35 : selectedLayer === edge.type ? 0.8 : 0.08) * depthOpacity;
         
-        ctx.strokeStyle = getLayerColor(edge.type, active, alpha);
+        ctx.strokeStyle = getLayerColor(edge.type, active, alpha, edge.building);
         ctx.lineWidth = active ? (selectedLayer === edge.type ? 1.5 : 1) : 0.5;
 
         // Draw Line
@@ -560,13 +462,13 @@ export const Infrastructure3DCanvas = ({
           const flowX = fromNode.x + (toNode.x - fromNode.x) * t;
           const flowY = fromNode.y + (toNode.y - fromNode.y) * t;
 
-          ctx.fillStyle = getLayerColor(edge.type, active, 1.0);
+          ctx.fillStyle = getLayerColor(edge.type, active, 1.0, edge.building);
           ctx.beginPath();
           ctx.arc(flowX, flowY, selectedLayer === edge.type ? 3 : 2, 0, Math.PI * 2);
           ctx.fill();
 
           // Outer Glow
-          ctx.fillStyle = getLayerColor(edge.type, active, 0.3);
+          ctx.fillStyle = getLayerColor(edge.type, active, 0.3, edge.building);
           ctx.beginPath();
           ctx.arc(flowX, flowY, selectedLayer === edge.type ? 6 : 4, 0, Math.PI * 2);
           ctx.fill();
@@ -575,10 +477,10 @@ export const Infrastructure3DCanvas = ({
 
       // Special Housekeeping Sweep Plane
       if (selectedLayer === "housekeeping" || selectedLayer === "all") {
-        const sweepY = Math.sin(frame * 0.02) * (facilityType === "tower" ? 90 : facilityType === "datacenter" ? 30 : 40);
-        // Project 4 corner points of scan plane
-        const widthBound = facilityType === "tower" ? 45 : facilityType === "datacenter" ? 65 : 55;
-        const depthBound = facilityType === "tower" ? 45 : facilityType === "datacenter" ? 45 : 50;
+        const sweepY = Math.sin(frame * 0.02) * 35 - 5;
+        // Project 4 corner points of scan plane spanning entire industrial complex
+        const widthBound = 110;
+        const depthBound = 40;
         
         const corners = [
           { x: -widthBound, y: sweepY, z: -depthBound },
@@ -591,12 +493,12 @@ export const Infrastructure3DCanvas = ({
           let y2 = p.y * cosX - z1 * sinX;
           let z2 = p.y * sinX + z1 * cosX;
           const scale = (fov / (cameraDistance + z2)) * zoomRef.current;
-          return { x: x1 * scale + width / 2, y: y2 * scale + height / 2 };
+          return { x: x1 * scale + width / 2 + cameraOffsetRef.current.x * scale, y: y2 * scale + height / 2 + cameraOffsetRef.current.y * scale };
         });
 
         // Draw scan plane polygon
-        ctx.fillStyle = `rgba(16, 185, 129, ${selectedLayer === "housekeeping" ? 0.08 : 0.02})`;
-        ctx.strokeStyle = `rgba(16, 185, 129, ${selectedLayer === "housekeeping" ? 0.4 : 0.15})`;
+        ctx.fillStyle = `rgba(16, 185, 129, ${selectedLayer === "housekeeping" ? 0.06 : 0.015})`;
+        ctx.strokeStyle = `rgba(16, 185, 129, ${selectedLayer === "housekeeping" ? 0.35 : 0.12})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(corners[0].x, corners[0].y);
@@ -621,7 +523,7 @@ export const Infrastructure3DCanvas = ({
         const size = node.size * node.scale * 0.8;
         
         let alpha = (selectedLayer === "all" ? 0.6 : selectedLayer === node.type ? 1.0 : 0.1) * depthOpacity;
-        ctx.fillStyle = getLayerColor(node.type, active, alpha);
+        ctx.fillStyle = getLayerColor(node.type, active, alpha, node.building);
 
         // Core Node Circle
         ctx.beginPath();
@@ -631,7 +533,7 @@ export const Infrastructure3DCanvas = ({
         // Pulsing animation
         if (active && (node.pulse || selectedLayer === node.type)) {
           const pulseSize = size * (1.5 + Math.sin(frame * 0.1) * 0.4);
-          ctx.strokeStyle = getLayerColor(node.type, active, 0.3 * depthOpacity);
+          ctx.strokeStyle = getLayerColor(node.type, active, 0.3 * depthOpacity, node.building);
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.arc(node.x, node.y, pulseSize, 0, Math.PI * 2);
@@ -657,26 +559,6 @@ export const Infrastructure3DCanvas = ({
       window.removeEventListener("resize", handleResize);
     };
   }, [selectedLayer, facilityType]);
-
-  const toggleAutoSpin = () => {
-    autoRotateRef.current = !autoRotateRef.current;
-    setIsAutoSpinning(autoRotateRef.current);
-  };
-
-  const resetCamera = () => {
-    if (facilityType === "tower") {
-      targetRotationRef.current = { x: -0.3, y: 0.8 };
-      targetZoomRef.current = 1.1;
-    } else if (facilityType === "datacenter") {
-      targetRotationRef.current = { x: -0.5, y: 0.6 };
-      targetZoomRef.current = 1.0;
-    } else {
-      targetRotationRef.current = { x: -0.4, y: 0.7 };
-      targetZoomRef.current = 0.95;
-    }
-    autoRotateRef.current = false;
-    setIsAutoSpinning(false);
-  };
 
   return (
     <div ref={containerRef} className="w-full h-full relative flex flex-col items-center justify-center">
