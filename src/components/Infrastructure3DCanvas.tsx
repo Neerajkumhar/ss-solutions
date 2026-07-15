@@ -533,18 +533,32 @@ export const Infrastructure3DCanvas = ({
           isBuildingActive = (nodeOrEdgeBuilding === activeFacility);
         }
         
-        const finalAlpha = isBuildingActive ? alpha : alpha * 0.12;
+        // Increase opacity substantially for high contrast
+        const finalAlpha = isBuildingActive ? alpha * 1.5 : alpha * 0.45;
         
-        if (!active) return `rgba(148, 163, 184, ${finalAlpha * 0.08})`; 
+        if (!active) return `rgba(71, 85, 105, ${finalAlpha * 0.08})`; 
         
         switch (type) {
-          case "structure": return isBuildingActive ? `rgba(71, 85, 105, ${finalAlpha})` : `rgba(148, 163, 184, ${finalAlpha * 0.5})`;
-          case "electrical": return `rgba(217, 119, 6, ${finalAlpha})`; 
-          case "plumbing": return `rgba(37, 99, 235, ${finalAlpha})`; 
-          case "security": return `rgba(220, 38, 38, ${finalAlpha})`; 
-          case "it": return `rgba(13, 148, 136, ${finalAlpha})`; 
-          case "housekeeping": return `rgba(22, 163, 74, ${finalAlpha})`; 
-          default: return `rgba(148, 163, 184, ${finalAlpha})`;
+          case "structure": 
+            // Rich dark midnight black for building outlines
+            return isBuildingActive ? `rgba(9, 9, 11, ${finalAlpha})` : `rgba(100, 116, 139, ${finalAlpha * 0.75})`;
+          case "electrical": 
+            // Bold burning copper-orange
+            return `rgba(217, 119, 6, ${finalAlpha})`; 
+          case "plumbing": 
+            // High-voltage cobalt blue
+            return `rgba(29, 78, 216, ${finalAlpha})`; 
+          case "security": 
+            // Deep ruby red
+            return `rgba(185, 28, 28, ${finalAlpha})`; 
+          case "it": 
+            // Electric teal-green
+            return `rgba(15, 118, 110, ${finalAlpha})`; 
+          case "housekeeping": 
+            // Forest green
+            return `rgba(21, 128, 61, ${finalAlpha})`; 
+          default: 
+            return `rgba(71, 85, 105, ${finalAlpha})`;
         }
       };
 
@@ -648,10 +662,10 @@ export const Infrastructure3DCanvas = ({
 
         const active = isLayerActive(edge.type);
         const depthOpacity = Math.max(0.1, 1 - (fromNode.zDepth + 100) / 250);
-        const alpha = (activeLayer === "all" ? 0.35 : activeLayer === edge.type ? 0.8 : 0.08) * depthOpacity;
+        const alpha = (activeLayer === "all" ? 0.65 : activeLayer === edge.type ? 0.95 : 0.12) * depthOpacity;
         
         ctx.strokeStyle = getLayerColor(edge.type, active, alpha, edge.building);
-        ctx.lineWidth = active ? (activeLayer === edge.type ? 1.5 : 1) : 0.5;
+        ctx.lineWidth = active ? (activeLayer === edge.type ? 2.5 : 1.5) : 0.8;
 
         // Draw Line
         ctx.beginPath();
@@ -711,9 +725,9 @@ export const Infrastructure3DCanvas = ({
 
         const active = isLayerActive(node.type);
         const depthOpacity = Math.max(0.1, 1 - (node.zDepth + 100) / 250);
-        const size = node.size * node.scale * 0.8;
+        const size = node.size * node.scale * 1.1;
         
-        let alpha = (activeLayer === "all" ? 0.6 : activeLayer === node.type ? 1.0 : 0.1) * depthOpacity;
+        let alpha = (activeLayer === "all" ? 0.85 : activeLayer === node.type ? 1.0 : 0.25) * depthOpacity;
         ctx.fillStyle = getLayerColor(node.type, active, alpha, node.building);
 
         // Core Node Circle
