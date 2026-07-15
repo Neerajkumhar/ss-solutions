@@ -37,8 +37,8 @@ export const Infrastructure3DCanvas = ({
   
   const rotationRef = useRef({ x: -0.3, y: 0.8 }); // Initial camera tilt
   const targetRotationRef = useRef({ x: -0.3, y: 0.8 });
-  const zoomRef = useRef(1.1);
-  const targetZoomRef = useRef(1.1);
+  const zoomRef = useRef(1.3);
+  const targetZoomRef = useRef(1.3);
   const cameraOffsetRef = useRef({ x: 0, y: 0 });
   const targetCameraOffsetRef = useRef({ x: 0, y: 0 });
   const autoRotateRef = useRef(true);
@@ -74,16 +74,16 @@ export const Infrastructure3DCanvas = ({
   useEffect(() => {
     if (activeFacility === "tower") {
       targetCameraOffsetRef.current = { x: -65, y: 15 };
-      targetZoomRef.current = 1.65;
+      targetZoomRef.current = 2.1;
       targetRotationRef.current.x = -0.26;
     } else if (activeFacility === "datacenter") {
       targetCameraOffsetRef.current = { x: 0, y: 20 };
-      targetZoomRef.current = 1.75;
+      targetZoomRef.current = 2.25;
       targetRotationRef.current.x = -0.3;
     } else {
       // warehouse
       targetCameraOffsetRef.current = { x: 65, y: 15 };
-      targetZoomRef.current = 1.65;
+      targetZoomRef.current = 2.1;
       targetRotationRef.current.x = -0.26;
     }
   }, [activeFacility]);
@@ -791,7 +791,7 @@ export const Infrastructure3DCanvas = ({
     <div ref={containerRef} className="w-full h-full relative flex flex-col items-center justify-center">
       <canvas
         ref={canvasRef}
-        className="w-full h-[320px] md:h-[450px] lg:h-[530px] max-w-full pointer-events-none"
+        className="w-full h-[450px] md:h-[620px] lg:h-[760px] max-w-full pointer-events-none"
       />
     </div>
   );
