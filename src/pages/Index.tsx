@@ -12,7 +12,9 @@ import {
   Users, 
   Clock, 
   Cpu, 
-  ArrowUpRight 
+  ArrowUpRight,
+  Zap,
+  Droplets
 } from "lucide-react";
 import { useNavigate, Link } from "react-router-dom";
 import { Interactive3DCard } from "@/components/ui/Interactive3DCard";
