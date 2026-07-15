@@ -117,16 +117,16 @@ export const ConsultationForm = () => {
           <Button
             variant="outline"
             onClick={() => navigate("/")}
-            className="mb-6 hover:bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-950 font-mono text-xs"
+            className="mb-6 hover:bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-950 font-sans font-medium text-xs tracking-wide"
           >
             <ArrowLeft className="mr-2 h-4.5 w-4.5" />
-            RETURN TO HOME PAGE
+            Return to Home Page
           </Button>
           
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 mb-4">
             <Settings className="w-3.5 h-3.5 text-blue-600" />
-            <span className="text-[10px] font-mono text-slate-600 font-bold uppercase tracking-wider">
-              Enquiry Configurator
+            <span className="text-[10px] font-sans text-slate-650 font-bold uppercase tracking-wider">
+              Service Request Panel
             </span>
           </div>
 
@@ -141,7 +141,7 @@ export const ConsultationForm = () => {
         {/* Clean Form Container */}
         <div className="bg-white border border-slate-100 p-8 rounded-xl relative shadow-sm">
           
-          <div className="flex items-center gap-2 border-b border-slate-100 pb-3 mb-6 font-mono text-xs text-slate-400">
+          <div className="flex items-center gap-2 border-b border-slate-100 pb-3 mb-6 font-sans font-semibold text-xs text-slate-500">
             <Activity className="w-4 h-4 text-blue-600" />
             FACILITY SERVICES ENQUIRY FORM
           </div>
@@ -150,7 +150,7 @@ export const ConsultationForm = () => {
             
             {/* Full Name */}
             <div>
-              <Label htmlFor="fullName" className="text-xs font-mono text-slate-500 mb-2 block uppercase">
+              <Label htmlFor="fullName" className="text-xs font-sans font-semibold text-slate-600 mb-2 block uppercase">
                 Contact Name / Company Entity *
               </Label>
               <Input
@@ -159,13 +159,13 @@ export const ConsultationForm = () => {
                 type="text"
                 placeholder="Enter full name or entity"
                 required
-                className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11"
+                className="bg-white border-slate-200 text-slate-805 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11"
               />
             </div>
 
             {/* Phone Number */}
             <div>
-              <Label htmlFor="phone" className="text-xs font-mono text-slate-500 mb-2 block uppercase">
+              <Label htmlFor="phone" className="text-xs font-sans font-semibold text-slate-600 mb-2 block uppercase">
                 Contact Number *
               </Label>
               <Input
@@ -174,13 +174,13 @@ export const ConsultationForm = () => {
                 type="tel"
                 placeholder="Enter contact number"
                 required
-                className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11"
+                className="bg-white border-slate-200 text-slate-805 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11"
               />
             </div>
 
             {/* Email Address */}
             <div>
-              <Label htmlFor="email" className="text-xs font-mono text-slate-500 mb-2 block uppercase">
+              <Label htmlFor="email" className="text-xs font-sans font-semibold text-slate-600 mb-2 block uppercase">
                 Email Address
               </Label>
               <Input
@@ -188,20 +188,20 @@ export const ConsultationForm = () => {
                 name="email"
                 type="email"
                 placeholder="Enter email address"
-                className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11"
+                className="bg-white border-slate-200 text-slate-805 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11"
               />
             </div>
 
             {/* Client Type */}
             <div>
-              <Label htmlFor="clientType" className="text-xs font-mono text-slate-500 mb-2 block uppercase">
+              <Label htmlFor="clientType" className="text-xs font-sans font-semibold text-slate-600 mb-2 block uppercase">
                 Entity Type *
               </Label>
               <Select name="clientType" required>
-                <SelectTrigger className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11">
+                <SelectTrigger className="bg-white border-slate-200 text-slate-805 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11">
                   <SelectValue placeholder="Select classification" />
                 </SelectTrigger>
-                <SelectContent className="bg-white border-slate-200 text-slate-800">
+                <SelectContent className="bg-white border-slate-200 text-slate-805">
                   {clientTypeOptions.map((option) => (
                     <SelectItem key={option} value={option} className="hover:bg-slate-50">
                       {option}
@@ -213,7 +213,7 @@ export const ConsultationForm = () => {
 
             {/* Service Requirement */}
             <div>
-              <Label className="text-xs font-mono text-slate-500 mb-3 block uppercase">
+              <Label className="text-xs font-sans font-semibold text-slate-600 mb-3 block uppercase">
                 Services Required *
               </Label>
               <div className="space-y-3 bg-slate-50/50 p-4 rounded-lg border border-slate-100">
@@ -223,11 +223,11 @@ export const ConsultationForm = () => {
                       id={service}
                       checked={selectedServices.includes(service)}
                       onCheckedChange={() => handleServiceToggle(service)}
-                      className="w-4.5 h-4.5 border-slate-300 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white"
+                      className="w-4.5 h-4.5 border-slate-350 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white"
                     />
                     <label
                       htmlFor={service}
-                      className="text-xs font-mono text-slate-650 cursor-pointer flex-1 select-none"
+                      className="text-xs font-sans text-slate-650 cursor-pointer flex-1 select-none font-medium"
                     >
                       {service}
                     </label>
@@ -238,7 +238,7 @@ export const ConsultationForm = () => {
 
             {/* Service Location */}
             <div>
-              <Label htmlFor="location" className="text-xs font-mono text-slate-500 mb-2 block uppercase">
+              <Label htmlFor="location" className="text-xs font-sans font-semibold text-slate-600 mb-2 block uppercase">
                 Service Location / City *
               </Label>
               <Input
@@ -247,30 +247,30 @@ export const ConsultationForm = () => {
                 type="text"
                 placeholder="Enter service location"
                 required
-                className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11"
+                className="bg-white border-slate-200 text-slate-850 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11"
               />
             </div>
 
             {/* Requirement Details */}
             <div>
-              <Label htmlFor="details" className="text-xs font-mono text-slate-500 mb-2 block uppercase">
+              <Label htmlFor="details" className="text-xs font-sans font-semibold text-slate-600 mb-2 block uppercase">
                 Enquiry Details
               </Label>
               <Textarea
                 id="details"
                 name="details"
                 placeholder="Describe your maintenance or service requirements..."
-                className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 min-h-[120px] resize-none"
+                className="bg-white border-slate-200 text-slate-850 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 min-h-[120px] resize-none"
               />
             </div>
 
             {/* Urgency Level */}
             <div>
-              <Label htmlFor="urgency" className="text-xs font-mono text-slate-500 mb-2 block uppercase">
+              <Label htmlFor="urgency" className="text-xs font-sans font-semibold text-slate-600 mb-2 block uppercase">
                 Service Timeline Urgency
               </Label>
               <Select name="urgency">
-                <SelectTrigger className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11">
+                <SelectTrigger className="bg-white border-slate-200 text-slate-850 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11">
                   <SelectValue placeholder="Select urgency" />
                 </SelectTrigger>
                 <SelectContent className="bg-white border-slate-200 text-slate-850">
@@ -291,7 +291,7 @@ export const ConsultationForm = () => {
                 required
                 className="w-4.5 h-4.5 mt-0.5 border-slate-350 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white"
               />
-              <label htmlFor="consent" className="text-xs text-slate-600 leading-relaxed cursor-pointer select-none">
+              <label htmlFor="consent" className="text-xs text-slate-605 leading-relaxed cursor-pointer select-none font-medium">
                 I agree to be contacted by SS Solutions regarding my enquiry *
               </label>
             </div>

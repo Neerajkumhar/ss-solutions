@@ -30,7 +30,7 @@ export const HeroSection = () => {
             {/* Professional Badging */}
             <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-              <span className="text-[10px] font-mono text-slate-600 font-bold uppercase tracking-wider">
+              <span className="text-[10px] font-sans text-slate-600 font-bold uppercase tracking-wider">
                 Integrated Facility Solutions
               </span>
             </div>
@@ -87,11 +87,11 @@ export const HeroSection = () => {
           {/* Right Column: Decorative 3D Wireframe */}
           <div className="lg:col-span-6 w-full flex flex-col justify-center">
             <div className="relative border border-slate-100 bg-slate-50/50 rounded-2xl p-6 overflow-hidden shadow-sm">
-              <div className="absolute top-4 left-4 text-[9px] font-mono text-slate-400 tracking-wider">
-                3D FACILITY UTILITY MODULES
+              <div className="absolute top-4 left-4 text-[9px] font-sans font-semibold text-slate-500 tracking-wider">
+                Interactive Building Blueprint
               </div>
-              <div className="absolute top-4 right-4 text-[9px] font-mono text-slate-400">
-                AUTO SPIN MODE
+              <div className="absolute top-4 right-4 text-[9px] font-sans font-semibold text-slate-500">
+                Spin View Active
               </div>
 
               {/* 3D Canvas */}
@@ -104,8 +104,8 @@ export const HeroSection = () => {
 
               {/* Simple Clean Layer Toggles */}
               <div className="mt-6 border-t border-slate-200/80 pt-4">
-                <div className="text-[10px] font-mono text-slate-400 tracking-wider mb-2.5">
-                  HIGHLIGHT FACILITY DIVISION:
+                <div className="text-[10px] font-sans font-semibold text-slate-605 tracking-wide mb-2.5">
+                  Select Utility Layout View:
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {highlights.map((h) => (
@@ -113,17 +113,17 @@ export const HeroSection = () => {
                       key={h.id}
                       type="button"
                       onClick={() => setSelectedLayer(h.id)}
-                      className={`px-3 py-1.5 rounded text-[10px] font-mono tracking-wider transition-all border ${
+                      className={`px-3 py-1.5 rounded text-[10px] font-sans font-semibold tracking-wide transition-all border ${
                         selectedLayer === h.id
                           ? "bg-slate-900 text-white border-slate-900"
                           : "bg-white text-slate-500 border-slate-200 hover:bg-slate-50 hover:text-slate-800"
                       }`}
                     >
-                      {h.label.toUpperCase()}
+                      {h.label}
                     </button>
                   ))}
                 </div>
-                <p className="text-[11px] text-slate-400 font-mono mt-3 leading-relaxed">
+                <p className="text-[11px] text-slate-400 font-sans font-medium mt-3 leading-relaxed">
                   {highlights.find(h => h.id === selectedLayer)?.desc}
                 </p>
               </div>

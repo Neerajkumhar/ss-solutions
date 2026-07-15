@@ -79,7 +79,7 @@ export const Navbar = () => {
                   <Link
                     key={link.to}
                     to={link.to}
-                    className={`px-4 py-1.5 rounded-full text-xs font-mono tracking-wider transition-all duration-200 ${
+                    className={`px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
                       isActive
                         ? "bg-white text-blue-600 border border-slate-100 shadow-sm font-semibold"
                         : "text-slate-500 hover:text-slate-900 hover:bg-slate-100/50 border border-transparent"
@@ -96,7 +96,7 @@ export const Navbar = () => {
               <Link to="/consultation">
                 <Button
                   size="sm"
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs tracking-wider h-9 px-4 rounded-lg"
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs tracking-wide h-9 px-4 rounded-lg"
                 >
                   GET A QUOTE
                 </Button>
@@ -125,7 +125,7 @@ export const Navbar = () => {
                     key={link.to}
                     to={link.to}
                     onClick={closeMenu}
-                    className={`py-2.5 px-4 rounded-lg font-mono text-sm tracking-wide flex items-center justify-between transition-all ${
+                    className={`py-2.5 px-4 rounded-lg font-medium text-sm tracking-wide flex items-center justify-between transition-all ${
                       isActive
                         ? "bg-blue-50 text-blue-600 font-semibold"
                         : "text-slate-500 hover:text-slate-900 hover:bg-slate-50"
@@ -137,7 +137,7 @@ export const Navbar = () => {
               })}
               
               <Link to="/consultation" onClick={closeMenu} className="w-full mt-4">
-                <Button className="w-full justify-center bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs tracking-wider h-11 rounded-lg">
+                <Button className="w-full justify-center bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs tracking-wide h-11 rounded-lg">
                   GET A QUOTE
                 </Button>
               </Link>

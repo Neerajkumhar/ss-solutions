@@ -56,7 +56,7 @@ export const About = () => {
             <div className="border-b border-slate-100 pb-10 mb-12">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 mb-6">
                 <Activity className="w-3.5 h-3.5 text-blue-600" />
-                <span className="text-[10px] font-mono text-slate-600 font-bold uppercase tracking-wider">
+                <span className="text-[10px] font-sans text-slate-600 font-bold uppercase tracking-wider">
                   Company Profile & Operations
                 </span>
               </div>
@@ -92,15 +92,15 @@ export const About = () => {
                 <div className="grid grid-cols-3 gap-4 mt-8 bg-slate-50 border border-slate-100 p-5 rounded-xl text-slate-800">
                   <div className="text-center border-r border-slate-200 pr-2">
                     <div className="text-2xl font-bold text-blue-600">140+</div>
-                    <div className="text-[9px] font-mono text-slate-500 font-semibold tracking-wider uppercase mt-1">Acres Maintained</div>
+                    <div className="text-[9px] font-sans text-slate-500 font-bold tracking-wider uppercase mt-1">Acres Maintained</div>
                   </div>
                   <div className="text-center border-r border-slate-200 px-2">
                     <div className="text-2xl font-bold text-blue-600">12 min</div>
-                    <div className="text-[9px] font-mono text-slate-500 font-semibold tracking-wider uppercase mt-1">Avg Response</div>
+                    <div className="text-[9px] font-sans text-slate-500 font-bold tracking-wider uppercase mt-1">Avg Response</div>
                   </div>
                   <div className="text-center pl-2">
                     <div className="text-2xl font-bold text-blue-600">ISO</div>
-                    <div className="text-[9px] font-mono text-slate-500 font-semibold tracking-wider uppercase mt-1">Safety Compliant</div>
+                    <div className="text-[9px] font-sans text-slate-500 font-bold tracking-wider uppercase mt-1">Safety Compliant</div>
                   </div>
                 </div>
               </div>

@@ -23,15 +23,15 @@ const NotFound = () => {
         </div>
         
         <h1 className="font-display text-3xl font-extrabold text-slate-900 mb-2">Page Not Found</h1>
-        <p className="text-xs font-mono text-slate-400 mb-6">ROUTE: {location.pathname}</p>
+        <p className="text-xs font-sans font-semibold text-slate-400 mb-6">Route: {location.pathname}</p>
         
-        <p className="text-slate-500 text-sm leading-relaxed mb-8">
+        <p className="text-slate-500 text-sm leading-relaxed mb-8 font-medium">
           The page you are looking for does not exist or has been relocated. Please check the address or return to the main dashboard.
         </p>
 
         <Link to="/">
-          <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs tracking-wider h-11 rounded-lg">
-            RETURN TO HOME
+          <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-sans font-semibold text-xs tracking-wider h-11 rounded-lg">
+            Return to Home
           </Button>
         </Link>
       </div>

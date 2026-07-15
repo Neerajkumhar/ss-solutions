@@ -80,7 +80,7 @@ export const Contact = () => {
             <div className="border-b border-slate-100 pb-10 mb-12">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 mb-6">
                 <Building2 className="w-3.5 h-3.5 text-blue-600" />
-                <span className="text-[10px] font-mono text-slate-600 font-bold uppercase tracking-wider">
+                <span className="text-[10px] font-sans text-slate-655 font-bold uppercase tracking-wider">
                   Contact Information
                 </span>
               </div>
@@ -107,9 +107,9 @@ export const Contact = () => {
                 </div>
 
                 {/* Clean white info card */}
-                <div className="border border-slate-100 bg-white p-6 rounded-xl flex-1 flex flex-col justify-between shadow-sm min-h-[300px]">
+                <div className="border border-slate-150 bg-white p-6 rounded-xl flex-1 flex flex-col justify-between shadow-sm min-h-[300px]">
                   <div className="space-y-6">
-                    <div className="text-[10px] text-slate-400 border-b border-slate-100 pb-2 mb-2 font-mono uppercase tracking-wider font-bold">
+                    <div className="text-[10px] text-slate-400 border-b border-slate-100 pb-2 mb-2 font-sans font-bold uppercase tracking-wide">
                       Direct Channels
                     </div>
 
@@ -119,9 +119,9 @@ export const Contact = () => {
                         <Phone className="w-4 h-4" />
                       </div>
                       <div className="text-xs">
-                        <div className="text-slate-400 font-mono text-[9px] mb-0.5 uppercase tracking-wide">Telephone Hotline</div>
+                        <div className="text-slate-405 font-sans font-bold text-[9px] mb-0.5 uppercase tracking-wide">Telephone Hotline</div>
                         <div className="text-slate-800 font-bold group-hover:text-blue-600 transition-colors">+91 90244 91622</div>
-                        <div className="text-[10px] text-slate-500 mt-0.5">24/7 Available for emergency support</div>
+                        <div className="text-[10px] text-slate-500 mt-0.5 font-medium">24/7 Available for emergency support</div>
                       </div>
                     </a>
 
@@ -131,9 +131,9 @@ export const Contact = () => {
                         <MessageSquare className="w-4 h-4" />
                       </div>
                       <div className="text-xs">
-                        <div className="text-slate-400 font-mono text-[9px] mb-0.5 uppercase tracking-wide">WhatsApp Support</div>
+                        <div className="text-slate-405 font-sans font-bold text-[9px] mb-0.5 uppercase tracking-wide">WhatsApp Support</div>
                         <div className="text-slate-800 font-bold group-hover:text-green-600 transition-colors">Start Live Chat</div>
-                        <div className="text-[10px] text-slate-500 mt-0.5">Instant messaging response</div>
+                        <div className="text-[10px] text-slate-500 mt-0.5 font-medium">Instant messaging response</div>
                       </div>
                     </a>
 
@@ -143,9 +143,9 @@ export const Contact = () => {
                         <Mail className="w-4 h-4" />
                       </div>
                       <div className="text-xs">
-                        <div className="text-slate-400 font-mono text-[9px] mb-0.5 uppercase tracking-wide">Email Channel</div>
+                        <div className="text-slate-405 font-sans font-bold text-[9px] mb-0.5 uppercase tracking-wide">Email Channel</div>
                         <div className="text-slate-800 font-bold group-hover:text-blue-600 transition-colors">info@sssolutions.com</div>
-                        <div className="text-[10px] text-slate-500 mt-0.5">Send tender proposals & specifications</div>
+                        <div className="text-[10px] text-slate-500 mt-0.5 font-medium">Send tender proposals & specifications</div>
                       </div>
                     </a>
 
@@ -155,9 +155,9 @@ export const Contact = () => {
                         <MapPin className="w-4 h-4" />
                       </div>
                       <div className="text-xs">
-                        <div className="text-slate-400 font-mono text-[9px] mb-0.5 uppercase tracking-wide">Office Address</div>
+                        <div className="text-slate-405 font-sans font-bold text-[9px] mb-0.5 uppercase tracking-wide">Office Address</div>
                         <div className="text-slate-800 font-bold">Mumbai, Maharashtra, India</div>
-                        <div className="text-[10px] text-slate-500 mt-0.5">Corporate Headquarters & Operations</div>
+                        <div className="text-[10px] text-slate-500 mt-0.5 font-medium">Corporate Headquarters & Operations</div>
                       </div>
                     </div>
                   </div>
@@ -168,58 +168,58 @@ export const Contact = () => {
               <div className="lg:col-span-7">
                 <div className="bg-white border border-slate-100 p-8 rounded-xl shadow-sm h-full flex flex-col justify-center">
                   
-                  <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3 mb-6">
+                  <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3 mb-6 font-sans">
                     Send an Enquiry
                   </h3>
 
                   <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Full Name */}
                     <div>
-                      <label htmlFor="name" className="text-xs font-mono text-slate-400 mb-2 block uppercase">Your Name / Entity *</label>
+                      <label htmlFor="name" className="text-xs font-sans font-semibold text-slate-500 mb-2 block uppercase">Your Name / Entity *</label>
                       <Input
                         id="name"
                         name="name"
                         type="text"
                         placeholder="Enter your name or entity"
                         required
-                        className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11"
+                        className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11 font-sans"
                       />
                     </div>
 
                     {/* Email */}
                     <div>
-                      <label htmlFor="email" className="text-xs font-mono text-slate-400 mb-2 block uppercase">Email Address *</label>
+                      <label htmlFor="email" className="text-xs font-sans font-semibold text-slate-500 mb-2 block uppercase">Email Address *</label>
                       <Input
                         id="email"
                         name="email"
                         type="email"
                         placeholder="Enter your email address"
                         required
-                        className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11"
+                        className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11 font-sans"
                       />
                     </div>
 
                     {/* Subject */}
                     <div>
-                      <label htmlFor="subject" className="text-xs font-mono text-slate-400 mb-2 block uppercase">Subject</label>
+                      <label htmlFor="subject" className="text-xs font-sans font-semibold text-slate-500 mb-2 block uppercase">Subject</label>
                       <Input
                         id="subject"
                         name="subject"
                         type="text"
                         placeholder="Tender bid, maintenance, security service, etc."
-                        className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11"
+                        className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-11 font-sans"
                       />
                     </div>
 
                     {/* Message */}
                     <div>
-                      <label htmlFor="message" className="text-xs font-mono text-slate-400 mb-2 block uppercase">Your Message *</label>
+                      <label htmlFor="message" className="text-xs font-sans font-semibold text-slate-500 mb-2 block uppercase">Your Message *</label>
                       <Textarea
                         id="message"
                         name="message"
                         placeholder="Detail your requirements, tender details, or request a call back."
                         required
-                        className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 min-h-[140px] resize-none"
+                        className="bg-white border-slate-200 text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 min-h-[140px] resize-none font-sans"
                       />
                     </div>
 
@@ -227,7 +227,7 @@ export const Contact = () => {
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs tracking-wider h-12 rounded-lg"
+                      className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs tracking-wider h-12 rounded-lg font-sans"
                     >
                       {isSubmitting ? "SENDING MESSAGE..." : "SEND ENQUIRY MESSAGE"}
                       <Send className="w-3.5 h-3.5 ml-2" />

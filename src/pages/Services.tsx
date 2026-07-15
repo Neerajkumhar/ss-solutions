@@ -109,7 +109,7 @@ export const Services = () => {
             <div className="border-b border-slate-100 pb-10 mb-12">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 mb-6">
                 <Settings className="w-3.5 h-3.5 text-blue-600" />
-                <span className="text-[10px] font-mono text-slate-600 font-bold uppercase tracking-wider">
+                <span className="text-[10px] font-sans text-slate-605 font-bold uppercase tracking-wider">
                   Operational Divisions
                 </span>
               </div>
@@ -135,7 +135,7 @@ export const Services = () => {
                         </div>
 
                         <h2 className="font-display text-2xl font-bold text-slate-900 mb-1.5">{service.name}</h2>
-                        <p className="text-xs font-mono text-blue-600 mb-4">{service.tagline}</p>
+                        <p className="text-xs font-sans font-semibold text-blue-600 mb-4">{service.tagline}</p>
                         
                         <p className="text-slate-500 text-xs leading-relaxed mb-6">
                           {service.description}
@@ -143,7 +143,7 @@ export const Services = () => {
 
                         {/* Specs Grid */}
                         <div className="border-t border-slate-100 pt-4 mb-6">
-                          <div className="text-[10px] font-mono text-slate-400 tracking-wider mb-2.5 uppercase">SYSTEM SCOPE DETAILS:</div>
+                          <div className="text-[10px] font-sans text-slate-450 font-bold tracking-wide mb-2.5 uppercase">SYSTEM SCOPE DETAILS:</div>
                           <div className="grid grid-cols-2 gap-2 text-[10px] text-slate-600 font-medium">
                             {service.specs.map((spec) => (
                               <div key={spec} className="flex items-center gap-1.5">
@@ -158,9 +158,9 @@ export const Services = () => {
                       {/* Clean dispatcher information */}
                       <div className="border-t border-slate-100 pt-4 mt-auto">
                         <div className="mt-4 flex justify-between items-center pt-2">
-                          <div className="flex items-center gap-1.5 text-[9px] font-mono text-slate-400">
-                            <Clock className="w-3.5 h-3.5 text-slate-400" />
-                            AVERAGE DISPATCH READY TIMELINE: ~12 MIN
+                          <div className="flex items-center gap-1.5 text-[9px] font-sans font-semibold text-slate-500">
+                            <Clock className="w-3.5 h-3.5 text-slate-500" />
+                            Average dispatch ready timeline: ~12 min
                           </div>
                           <Button 
                             onClick={() => navigate("/consultation")}

@@ -69,7 +69,7 @@ export const Simulator = () => {
             <div className="border-b border-slate-100 pb-10 mb-10">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 mb-6">
                 <Sliders className="w-3.5 h-3.5 text-blue-600" />
-                <span className="text-[10px] font-mono text-slate-600 font-bold uppercase tracking-wider">
+                <span className="text-[10px] font-sans text-slate-600 font-bold uppercase tracking-wider">
                   Interactive Facility Planner
                 </span>
               </div>
@@ -90,8 +90,8 @@ export const Simulator = () => {
                   
                   {/* Top Canvas Bar */}
                   <div className="flex justify-between items-center border-b border-slate-200/80 pb-3 mb-3">
-                    <div className="text-[9px] font-mono text-slate-400 uppercase">
-                      FACILITY UTILITY OVERLAYS // MODEL: {facilityType.toUpperCase()}
+                    <div className="text-[9.5px] font-sans font-bold text-slate-500 uppercase tracking-wide">
+                      Facility blueprints and utility overlays - {facilityDetails[facilityType].name}
                     </div>
                   </div>
 
@@ -107,22 +107,22 @@ export const Simulator = () => {
 
                   {/* Layer Filtering Matrix under canvas */}
                   <div className="mt-6 border-t border-slate-200/80 pt-4">
-                    <div className="text-[10px] font-mono text-slate-400 tracking-wider mb-2.5 flex items-center gap-1">
-                      <Layers className="w-3.5 h-3.5 text-slate-400" />
+                    <div className="text-[10px] font-sans font-bold text-slate-500 tracking-wider mb-2.5 flex items-center gap-2">
+                      <Layers className="w-4 h-4 text-slate-500" />
                       SELECT UTILITY OVERLAY:
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {[
-                        { id: "all", label: "SHOW ALL" },
-                        { id: "electrical", label: "ELECTRICAL GRID" },
-                        { id: "plumbing", label: "PLUMBING LINES" },
-                        { id: "security", label: "SECURITY CAMERAS" },
-                        { id: "it", label: "IT NETWORK" }
+                        { id: "all", label: "Show All" },
+                        { id: "electrical", label: "Electrical Grid" },
+                        { id: "plumbing", label: "Plumbing Lines" },
+                        { id: "security", label: "Security Cameras" },
+                        { id: "it", label: "IT Network" }
                       ].map((lay) => (
                         <button
                           key={lay.id}
                           onClick={() => changeLayer(lay.id)}
-                          className={`px-3 py-1.5 rounded font-mono text-[9px] tracking-wider transition-all border ${
+                          className={`px-3 py-1.5 rounded font-sans font-bold text-[9.5px] tracking-wide transition-all border ${
                             selectedLayer === lay.id
                               ? "bg-slate-900 text-white border-slate-900"
                               : "bg-white text-slate-500 border-slate-200 hover:bg-slate-50 hover:text-slate-800"
@@ -159,8 +159,8 @@ export const Simulator = () => {
                     >
                       <Building2 className={`w-5 h-5 ${facilityType === "tower" ? "text-blue-600" : "text-slate-400"}`} />
                       <div className="flex flex-col">
-                        <span className="text-xs font-mono font-bold">OFFICE BUILDING</span>
-                        <span className="text-[9px] text-slate-400">Multi-Story Skyscraper</span>
+                        <span className="text-xs font-sans font-bold">Office Building</span>
+                        <span className="text-[9px] text-slate-450 font-medium">Multi-Story Skyscraper</span>
                       </div>
                     </button>
 
@@ -176,8 +176,8 @@ export const Simulator = () => {
                     >
                       <Database className={`w-5 h-5 ${facilityType === "datacenter" ? "text-blue-600" : "text-slate-400"}`} />
                       <div className="flex flex-col">
-                        <span className="text-xs font-mono font-bold">DATA HUB CENTER</span>
-                        <span className="text-[9px] text-slate-400">Liquid Cooled Server Rows</span>
+                        <span className="text-xs font-sans font-bold">Data Hub Center</span>
+                        <span className="text-[9px] text-slate-450 font-medium">Liquid Cooled Server Rows</span>
                       </div>
                     </button>
 
@@ -193,8 +193,8 @@ export const Simulator = () => {
                     >
                       <Warehouse className={`w-5 h-5 ${facilityType === "warehouse" ? "text-blue-600" : "text-slate-400"}`} />
                       <div className="flex flex-col">
-                        <span className="text-xs font-mono font-bold">INDUSTRIAL WAREHOUSE</span>
-                        <span className="text-[9px] text-slate-400">Steel Hangar structure</span>
+                        <span className="text-xs font-sans font-bold">Industrial Warehouse</span>
+                        <span className="text-[9px] text-slate-450 font-medium">Steel Hangar Structure</span>
                       </div>
                     </button>
 
@@ -206,16 +206,16 @@ export const Simulator = () => {
                   <h3 className="font-display text-sm font-bold text-slate-900 mb-2 uppercase tracking-wider">
                     Facility Specifications
                   </h3>
-                  <div className="text-slate-400 font-mono text-[9px] mb-3">
-                    NAME: {facilityDetails[facilityType].name} // LOC: {facilityDetails[facilityType].location}
+                  <div className="text-slate-450 font-sans font-semibold text-[9.5px] mb-3">
+                    Location: {facilityDetails[facilityType].location}
                   </div>
                   <p className="text-slate-500 text-xs leading-relaxed mb-4">
                     {facilityDetails[facilityType].desc}
                   </p>
 
                   <div className="border-t border-slate-100 pt-4 mb-4">
-                    <div className="text-[9px] font-mono text-slate-400 mb-2 uppercase">DETAILS PROFILE:</div>
-                    <div className="space-y-1.5 text-[10px] font-mono text-slate-600 font-semibold">
+                    <div className="text-[9.5px] font-sans font-bold text-slate-450 mb-2 uppercase tracking-wider">TECHNICAL SUMMARY:</div>
+                    <div className="space-y-1.5 text-[10px] font-sans text-slate-650 font-semibold">
                       {facilityDetails[facilityType].specs.map((spec) => (
                         <div key={spec} className="flex items-center gap-2">
                           <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
@@ -227,7 +227,7 @@ export const Simulator = () => {
 
                   <Button
                     onClick={() => navigate("/consultation")}
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs tracking-wider mt-2 h-10 rounded-lg"
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs tracking-wider mt-2 h-10 rounded-lg"
                   >
                     REQUEST FACILITY SURVEY
                     <ArrowRight className="w-3.5 h-3.5 ml-1.5" />

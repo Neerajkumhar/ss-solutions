@@ -43,7 +43,7 @@ const Index = () => {
                 {/* Left side: Corporate Standards copy */}
                 <div className="lg:col-span-7 flex flex-col justify-between">
                   <div className="pr-4">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-mono text-blue-600 mb-4 uppercase tracking-wider font-bold">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-sans text-blue-600 mb-4 uppercase tracking-wider font-bold">
                       Operational Standards
                     </div>
                     <h2 className="font-display text-3xl md:text-4xl font-bold mb-5 leading-tight text-slate-900">
@@ -68,7 +68,7 @@ const Index = () => {
                         <Users className="w-5 h-5 text-blue-600" />
                       </div>
                       <div className="text-3xl font-bold text-slate-900 tracking-tight">140+</div>
-                      <div className="text-xs text-slate-400 font-semibold font-mono mt-1 uppercase">VERIFIED STAFF</div>
+                      <div className="text-xs text-slate-400 font-semibold font-sans mt-1 uppercase">VERIFIED STAFF</div>
                     </div>
 
                     {/* Stat Item 2 */}
@@ -77,7 +77,7 @@ const Index = () => {
                         <ShieldCheck className="w-5 h-5 text-blue-600" />
                       </div>
                       <div className="text-3xl font-bold text-slate-900 tracking-tight">100%</div>
-                      <div className="text-xs text-slate-400 font-semibold font-mono mt-1 uppercase">SAFETY RATING</div>
+                      <div className="text-xs text-slate-400 font-semibold font-sans mt-1 uppercase">SAFETY RATING</div>
                     </div>
 
                     {/* Stat Item 3 */}
@@ -86,7 +86,7 @@ const Index = () => {
                         <Briefcase className="w-5 h-5 text-blue-600" />
                       </div>
                       <div className="text-3xl font-bold text-slate-900 tracking-tight">600+</div>
-                      <div className="text-xs text-slate-400 font-semibold font-mono mt-1 uppercase">PROJECTS COMPLETED</div>
+                      <div className="text-xs text-slate-400 font-semibold font-sans mt-1 uppercase">PROJECTS COMPLETED</div>
                     </div>
 
                     {/* Stat Item 4 */}
@@ -95,7 +95,7 @@ const Index = () => {
                         <Clock className="w-5 h-5 text-blue-600" />
                       </div>
                       <div className="text-3xl font-bold text-slate-900 tracking-tight">24/7</div>
-                      <div className="text-xs text-slate-400 font-semibold font-mono mt-1 uppercase">READY RESPONDERS</div>
+                      <div className="text-xs text-slate-400 font-semibold font-sans mt-1 uppercase">READY RESPONDERS</div>
                     </div>
 
                   </div>
@@ -111,7 +111,7 @@ const Index = () => {
             <div className="container mx-auto px-4 max-w-7xl relative z-10">
               
               <div className="text-center max-w-2xl mx-auto mb-16">
-                <span className="inline-block text-blue-600 font-mono text-xs uppercase tracking-widest mb-3">
+                <span className="inline-block text-blue-600 font-sans font-semibold text-xs uppercase tracking-widest mb-3">
                   Core Service Verticals
                 </span>
                 <h2 className="font-display text-3xl md:text-5xl font-bold mb-5 text-slate-900 leading-tight">
@@ -139,7 +139,7 @@ const Index = () => {
                         Commercial electrician support. Distribution panel wiring, thermal board scans, cabling overhauls, and backup generator setups.
                       </p>
                     </div>
-                    <Link to="/services" className="text-xs font-mono text-blue-600 hover:text-blue-800 flex items-center gap-1 mt-auto self-start">
+                    <Link to="/services" className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 mt-auto self-start">
                       VIEW DIVISION DETAILS <ArrowUpRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -159,7 +159,7 @@ const Index = () => {
                         Complete water supply installations, main riser piping, backflow preventer logs, pump room setups, and preventive drainage cleanouts.
                       </p>
                     </div>
-                    <Link to="/services" className="text-xs font-mono text-blue-600 hover:text-blue-800 flex items-center gap-1 mt-auto self-start">
+                    <Link to="/services" className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 mt-auto self-start">
                       VIEW DIVISION DETAILS <ArrowUpRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -179,7 +179,7 @@ const Index = () => {
                         Structured network cabling, rack assembly, gigabit switches installation, fiber optics, and commercial CCTV camera layouts.
                       </p>
                     </div>
-                    <Link to="/services" className="text-xs font-mono text-blue-600 hover:text-blue-800 flex items-center gap-1 mt-auto self-start">
+                    <Link to="/services" className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 mt-auto self-start">
                       VIEW DIVISION DETAILS <ArrowUpRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>

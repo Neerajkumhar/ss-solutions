@@ -580,7 +580,7 @@ export const Infrastructure3DCanvas = ({
         // Draw text labels for key nodes
         if (node.label && active && (selectedLayer === "all" || selectedLayer === node.type)) {
           ctx.fillStyle = "rgba(15, 23, 42, 0.75)";
-          ctx.font = `${Math.max(9, Math.min(11, 8 * node.scale))}px Space Grotesk`;
+          ctx.font = `${Math.max(9, Math.min(11, 8 * node.scale))}px Plus Jakarta Sans`;
           ctx.textAlign = "center";
           ctx.fillText(node.label, node.x, node.y - size - 6);
         }
