@@ -15,11 +15,8 @@ export const HeroSection = () => {
     { id: "security", label: "Security System", desc: "Integrated camera placements, monitoring hubs, and access control terminals." },
     { id: "it", label: "IT Networks", desc: "Structured data backbones, server rack modules, and wireless routing points." }
   ];
-
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center hero-gradient overflow-hidden pt-28 pb-16 bg-white">
-      {/* Soft background grid lines */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.015)_1px,transparent_1px)] bg-[size:50px_50px] opacity-100 pointer-events-none" />
 
       <div className="container mx-auto px-4 relative z-10 max-w-7xl">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
