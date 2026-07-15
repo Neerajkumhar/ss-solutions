@@ -24,14 +24,6 @@ export const HeroSection = () => {
           {/* Left Column: Heading and Core Copy */}
           <div className="lg:col-span-5 flex flex-col text-left">
             
-            {/* Professional Badging */}
-            <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-              <span className="text-[10px] font-sans text-slate-600 font-bold uppercase tracking-wider">
-                Integrated Facility Solutions
-              </span>
-            </div>
-
             {/* Main Headline */}
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-slate-900 leading-tight">
               Professional Care for{" "}
