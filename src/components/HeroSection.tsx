@@ -25,7 +25,7 @@ export const HeroSection = () => {
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           
           {/* Left Column: Heading and Core Copy */}
-          <div className="lg:col-span-6 flex flex-col text-left">
+          <div className="lg:col-span-5 flex flex-col text-left">
             
             {/* Professional Badging */}
             <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 mb-6">
@@ -85,7 +85,7 @@ export const HeroSection = () => {
           </div>
 
           {/* Right Column: Decorative 3D Wireframe */}
-          <div className="lg:col-span-6 w-full relative flex items-center justify-center">
+          <div className="lg:col-span-7 w-full relative flex items-center justify-center">
             {/* 3D Canvas placed directly on hero grid background */}
             <div className="w-full relative">
               <Infrastructure3DCanvas />

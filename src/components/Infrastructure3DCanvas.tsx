@@ -37,8 +37,8 @@ export const Infrastructure3DCanvas = ({
   
   const rotationRef = useRef({ x: -0.3, y: 0.8 }); // Initial camera tilt
   const targetRotationRef = useRef({ x: -0.3, y: 0.8 });
-  const zoomRef = useRef(1.3);
-  const targetZoomRef = useRef(1.3);
+  const zoomRef = useRef(1.2);
+  const targetZoomRef = useRef(1.2);
   const cameraOffsetRef = useRef({ x: 0, y: 0 });
   const targetCameraOffsetRef = useRef({ x: 0, y: 0 });
   const autoRotateRef = useRef(true);
@@ -73,17 +73,17 @@ export const Infrastructure3DCanvas = ({
   // Centering focus and offsets per building on category toggle
   useEffect(() => {
     if (activeFacility === "tower") {
-      targetCameraOffsetRef.current = { x: -65, y: 15 };
-      targetZoomRef.current = 2.1;
+      targetCameraOffsetRef.current = { x: -35, y: 10 };
+      targetZoomRef.current = 1.85;
       targetRotationRef.current.x = -0.26;
     } else if (activeFacility === "datacenter") {
-      targetCameraOffsetRef.current = { x: 0, y: 20 };
-      targetZoomRef.current = 2.25;
+      targetCameraOffsetRef.current = { x: 0, y: 15 };
+      targetZoomRef.current = 2.0;
       targetRotationRef.current.x = -0.3;
     } else {
       // warehouse
-      targetCameraOffsetRef.current = { x: 65, y: 15 };
-      targetZoomRef.current = 2.1;
+      targetCameraOffsetRef.current = { x: 35, y: 10 };
+      targetZoomRef.current = 1.85;
       targetRotationRef.current.x = -0.26;
     }
   }, [activeFacility]);
