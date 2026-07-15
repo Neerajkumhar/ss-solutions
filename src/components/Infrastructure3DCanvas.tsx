@@ -421,7 +421,12 @@ export const Infrastructure3DCanvas = ({
         let z1 = x * sinY + z * cosY;
         let y2 = y * cosX - z1 * sinX;
         let z2 = y * sinX + z1 * cosX;
-        const scale = (fov / (cameraDistance + z2)) * zoomRef.current;
+        
+        // Dynamically scale zoom factor based on canvas width to prevent clipping on mobile
+        const responsiveFactor = width < 480 ? 0.55 : width < 768 ? 0.72 : width < 1024 ? 0.88 : 1.0;
+        const finalZoom = zoomRef.current * responsiveFactor;
+        
+        const scale = (fov / (cameraDistance + z2)) * finalZoom;
         return {
           x: x1 * scale + width / 2 + cameraOffsetRef.current.x * scale,
           y: y2 * scale + height / 2 + cameraOffsetRef.current.y * scale,
@@ -612,7 +617,7 @@ export const Infrastructure3DCanvas = ({
     <div ref={containerRef} className="w-full h-full relative flex flex-col items-center justify-center">
       <canvas
         ref={canvasRef}
-        className="w-full h-[450px] md:h-[620px] lg:h-[760px] max-w-full pointer-events-none"
+        className="w-full h-[280px] sm:h-[380px] md:h-[540px] lg:h-[760px] max-w-full pointer-events-none"
       />
     </div>
   );

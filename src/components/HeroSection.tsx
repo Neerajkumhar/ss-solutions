@@ -22,21 +22,21 @@ export const HeroSection = () => {
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           
           {/* Left Column: Heading and Core Copy */}
-          <div className="lg:col-span-5 flex flex-col text-left">
+          <div className="lg:col-span-5 flex flex-col text-center lg:text-left items-center lg:items-start">
             
             {/* Main Headline */}
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-slate-900 leading-tight">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-slate-900 leading-tight">
               Professional Care for{" "}
               <span className="text-gradient font-extrabold tracking-tight">Modern Infrastructure</span>
             </h1>
 
             {/* Subheadline */}
-            <p className="text-slate-500 text-base leading-relaxed max-w-xl mb-8">
+            <p className="text-slate-500 text-sm sm:text-base leading-relaxed max-w-xl mb-8 mx-auto lg:mx-0">
               SS Solutions provides comprehensive maintenance, security, and IT services. We help businesses keep their operations running smoothly with certified professionals, safety compliance, and 24/7 readiness.
             </p>
 
             {/* Feature Checkmarks List */}
-            <div className="grid grid-cols-2 gap-3 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 w-full max-w-md lg:max-w-none mx-auto lg:mx-0 text-left">
               {[
                 "Certified Engineers & Technicians",
                 "Fully Background-Verified Staff",
@@ -53,11 +53,11 @@ export const HeroSection = () => {
             </div>
 
             {/* Main Action Buttons */}
-            <div className="flex flex-wrap gap-4 items-center">
+            <div className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start w-full">
               <Button 
                 size="lg" 
                 onClick={() => navigate("/consultation")}
-                className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs tracking-wider"
+                className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs tracking-wider"
               >
                 REQUEST A FREE QUOTE
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -66,7 +66,7 @@ export const HeroSection = () => {
                 variant="outline" 
                 size="lg" 
                 onClick={() => navigate("/services")}
-                className="border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium text-xs tracking-wider"
+                className="w-full sm:w-auto border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium text-xs tracking-wider"
               >
                 OUR SERVICES
               </Button>
