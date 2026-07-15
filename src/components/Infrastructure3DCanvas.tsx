@@ -68,12 +68,104 @@ export const Infrastructure3DCanvas = ({
     setIsAutoSpinning(true);
   }, []);
 
-  // Model Definition
+  // Model Definition arrays
   const nodes: Node3D[] = [];
   const edges: Edge3D[] = [];
 
+  // =========================================================
+  // MODEL HELPER GENERATORS FOR ROOMS, WALLS & EQUIPMENT
+  // =========================================================
+
+  // Helper to draw vertical walls (partition lines)
+  const addWall = (
+    x1: number, z1: number, 
+    x2: number, z2: number, 
+    y: number, height: number, 
+    building: "tower" | "datacenter" | "warehouse"
+  ) => {
+    const type = "structure";
+    const b1 = nodes.length;
+    nodes.push({ x: x1, y, z: z1, type, building });
+    nodes.push({ x: x2, y, z: z2, type, building });
+    
+    const b2 = nodes.length;
+    nodes.push({ x: x1, y: y + height, z: z1, type, building });
+    nodes.push({ x: x2, y: y + height, z: z2, type, building });
+
+    edges.push({ from: b1, to: b1 + 1, type, building });
+    edges.push({ from: b2, to: b2 + 1, type, building });
+    edges.push({ from: b1, to: b2, type, building });
+    edges.push({ from: b1 + 1, to: b2 + 1, type, building });
+  };
+
+  // Helper to draw 3D Cuboids (Server racks, desks, generator blocks)
+  const addBox = (
+    cx: number, cy: number, cz: number, 
+    w: number, h: number, d: number, 
+    type: "structure" | "electrical" | "plumbing" | "security" | "it", 
+    building: "tower" | "datacenter" | "warehouse" | "shared", 
+    label?: string
+  ) => {
+    const startIdx = nodes.length;
+    // 8 corners
+    nodes.push({ x: cx - w/2, y: cy, z: cz - d/2, type, building });
+    nodes.push({ x: cx + w/2, y: cy, z: cz - d/2, type, building });
+    nodes.push({ x: cx + w/2, y: cy, z: cz + d/2, type, building });
+    nodes.push({ x: cx - w/2, y: cy, z: cz + d/2, type, building });
+    
+    nodes.push({ x: cx - w/2, y: cy + h, z: cz - d/2, type, building, label });
+    nodes.push({ x: cx + w/2, y: cy + h, z: cz - d/2, type, building });
+    nodes.push({ x: cx + w/2, y: cy + h, z: cz + d/2, type, building });
+    nodes.push({ x: cx - w/2, y: cy + h, z: cz + d/2, type, building });
+
+    // Connect bottom
+    edges.push({ from: startIdx, to: startIdx + 1, type, building });
+    edges.push({ from: startIdx + 1, to: startIdx + 2, type, building });
+    edges.push({ from: startIdx + 2, to: startIdx + 3, type, building });
+    edges.push({ from: startIdx + 3, to: startIdx, type, building });
+
+    // Connect top
+    edges.push({ from: startIdx + 4, to: startIdx + 5, type, building });
+    edges.push({ from: startIdx + 5, to: startIdx + 6, type, building });
+    edges.push({ from: startIdx + 6, to: startIdx + 7, type, building });
+    edges.push({ from: startIdx + 7, to: startIdx + 4, type, building });
+
+    // Connect pillars
+    edges.push({ from: startIdx, to: startIdx + 4, type, building });
+    edges.push({ from: startIdx + 1, to: startIdx + 5, type, building });
+    edges.push({ from: startIdx + 2, to: startIdx + 6, type, building });
+    edges.push({ from: startIdx + 3, to: startIdx + 7, type, building });
+  };
+
+  // Helper to draw door frame + swing indicator
+  const addDoor = (
+    x: number, y: number, z: number, 
+    w: number, h: number, 
+    building: "tower" | "datacenter" | "warehouse"
+  ) => {
+    const type = "structure";
+    const startIdx = nodes.length;
+    nodes.push({ x, y, z, type, building });
+    nodes.push({ x: x + w, y, z, type, building });
+    nodes.push({ x, y: y + h, z, type, building });
+    nodes.push({ x: x + w, y: y + h, z, type, building });
+
+    edges.push({ from: startIdx, to: startIdx + 2, type, building });
+    edges.push({ from: startIdx + 1, to: startIdx + 3, type, building });
+    edges.push({ from: startIdx + 2, to: startIdx + 3, type, building });
+
+    // Swinging door panel open at 45 degrees
+    const swingIdx = nodes.length;
+    nodes.push({ x: x + w * 0.7, y, z: z + w * 0.7, type, building });
+    nodes.push({ x: x + w * 0.7, y: y + h, z: z + w * 0.7, type, building });
+
+    edges.push({ from: startIdx, to: swingIdx, type, building });
+    edges.push({ from: swingIdx, to: swingIdx + 1, type, building });
+    edges.push({ from: startIdx + 2, to: swingIdx + 1, type, building });
+  };
+
   // ============================================
-  // 1. WAREHOUSE (Left: Offset X = -70)
+  // 1. WAREHOUSE COMPLEX (Left: Offset X = -65)
   // ============================================
   const wX = -65, wY = -25, wZ = -5;
   const wWidth = 36, wDepth = 30, wHeight = 22;
@@ -93,7 +185,7 @@ export const Infrastructure3DCanvas = ({
   nodes.push({ x: wX - wWidth/2, y: wY + wHeight, z: wZ + wDepth/2, type: "structure", building: "warehouse" });
 
   const wApexStart = nodes.length;
-  // Gable roof apex
+  // Gable roof apex rafters
   nodes.push({ x: wX, y: wY + wHeight + 6, z: wZ - wDepth/2, type: "structure", building: "warehouse" });
   nodes.push({ x: wX, y: wY + wHeight + 6, z: wZ + wDepth/2, type: "structure", building: "warehouse" });
 
@@ -109,26 +201,38 @@ export const Infrastructure3DCanvas = ({
   edges.push({ from: wRoofStart + 2, to: wRoofStart + 3, type: "structure", building: "warehouse" });
   edges.push({ from: wRoofStart + 3, to: wRoofStart, type: "structure", building: "warehouse" });
 
-  // Connect vertical pillars
+  // Connect vertical columns
   edges.push({ from: wFloorStart, to: wRoofStart, type: "structure", building: "warehouse" });
   edges.push({ from: wFloorStart + 1, to: wRoofStart + 1, type: "structure", building: "warehouse" });
   edges.push({ from: wFloorStart + 2, to: wRoofStart + 2, type: "structure", building: "warehouse" });
   edges.push({ from: wFloorStart + 3, to: wRoofStart + 3, type: "structure", building: "warehouse" });
 
-  // Connect gable roof rafters
+  // Connect gable apex structure
   edges.push({ from: wRoofStart, to: wApexStart, type: "structure", building: "warehouse" });
   edges.push({ from: wRoofStart + 1, to: wApexStart, type: "structure", building: "warehouse" });
   edges.push({ from: wRoofStart + 2, to: wApexStart + 1, type: "structure", building: "warehouse" });
   edges.push({ from: wRoofStart + 3, to: wApexStart + 1, type: "structure", building: "warehouse" });
   edges.push({ from: wApexStart, to: wApexStart + 1, type: "structure", building: "warehouse" });
 
-  // Warehouse nodes
-  const wIntakeIdx = nodes.length;
-  nodes.push({ x: wX - 8, y: wY + 2, z: wZ - 8, type: "electrical", size: 4.5, label: "Substation", building: "warehouse", pulse: true });
-  const wValveIdx = nodes.length;
-  nodes.push({ x: wX + 8, y: wY + 2, z: wZ - 8, type: "plumbing", size: 4, label: "Valve Board", building: "warehouse" });
+  // Warehouse interior rooms (Manager Office & Electrical Room partitions)
+  addWall(wX - wWidth/2, wZ + 2, wX - 4, wZ + 2, wY, 11, "warehouse"); // Office wall
+  addWall(wX - 4, wZ + 2, wX - 4, wZ + wDepth/2, wY, 11, "warehouse"); // Office wall lateral
+  addWall(wX + 4, wZ - wDepth/2, wX + 4, wZ - 4, wY, 11, "warehouse"); // Electrical room wall
+
+  // Warehouse office desk & logistics AP
+  addBox(wX - wWidth/2 + 6, wY, wZ + 8, 4, 3, 3, "structure", "warehouse"); // Manager's Desk
   const wApIdx = nodes.length;
-  nodes.push({ x: wX, y: wY + wHeight / 2, z: wZ, type: "it", size: 4, label: "Logistics AP", building: "warehouse" });
+  nodes.push({ x: wX - wWidth/2 + 6, y: wY + 3, z: wZ + 8, type: "it", size: 3, label: "Logistics AP", building: "warehouse" });
+
+  // Warehouse Loading Dock Doors
+  addBox(wX + wWidth/2, wY, wZ - 6, 1, 9, 6, "structure", "warehouse", "Dock 1");
+  addBox(wX + wWidth/2, wY, wZ + 6, 1, 9, 6, "structure", "warehouse", "Dock 2");
+
+  // Substation Intake & Valve board in Electrical/Hydraulics rooms
+  const wIntakeIdx = nodes.length;
+  addBox(wX + 10, wY, wZ - 10, 4, 5, 4, "electrical", "warehouse", "Substation");
+  const wValveIdx = nodes.length;
+  nodes.push({ x: wX + 12, y: wY + 2, z: wZ - 2, type: "plumbing", size: 4, label: "Valve Board", building: "warehouse" });
 
   // ============================================
   // 2. DATA HUB CENTER (Center: Offset X = 0)
@@ -168,16 +272,26 @@ export const Infrastructure3DCanvas = ({
   edges.push({ from: dcFloorStart + 2, to: dcRoofStart + 2, type: "structure", building: "datacenter" });
   edges.push({ from: dcFloorStart + 3, to: dcRoofStart + 3, type: "structure", building: "datacenter" });
 
-  // Datacenter nodes
-  const dcServerIdx = nodes.length;
-  nodes.push({ x: dcX, y: dcY + dcHeight / 2, z: dcZ, type: "it", size: 5.5, label: "Server Farm", building: "datacenter", pulse: true });
+  // Datacenter Inner partitions (Lobby walls vs Server Vault)
+  addWall(dcX - dcWidth/2 + 10, dcZ - dcDepth/2, dcX - dcWidth/2 + 10, dcZ + 4, dcY, 11, "datacenter"); // Security firewall wall
+  addDoor(dcX - dcWidth/2 + 10, dcY, dcZ + 5, 4, 8, "datacenter"); // Secure door to Server Farm
+
+  // Datacenter Server Farm hot aisles
+  addBox(dcX - 4, dcY, dcZ - 4, 3, 9, 4, "it", "datacenter", "Rack A1");
+  addBox(dcX - 4, dcY, dcZ + 4, 3, 9, 4, "it", "datacenter", "Rack A2");
+  addBox(dcX + 6, dcY, dcZ - 4, 3, 9, 4, "it", "datacenter", "Rack B1");
+  addBox(dcX + 6, dcY, dcZ + 4, 3, 9, 4, "it", "datacenter", "Rack B2");
+  
+  const dcServerIdx = nodes.length - 2; // Server rack node link ref
+
+  // Datacenter power modules & cooling coils
   const dcUpsIdx = nodes.length;
-  nodes.push({ x: dcX - 10, y: dcY + 2, z: dcZ - 4, type: "electrical", size: 4.5, label: "UPS Array", building: "datacenter" });
+  addBox(dcX - 14, dcY, dcZ - 3, 4, 7, 5, "electrical", "datacenter", "UPS Array");
   const dcCoolingIdx = nodes.length;
-  nodes.push({ x: dcX + 10, y: dcY + 2, z: dcZ + 4, type: "plumbing", size: 4.5, label: "Cooling Loop", building: "datacenter" });
+  addBox(dcX + 14, dcY, dcZ + 3, 5, 8, 5, "plumbing", "datacenter", "Cooling Loop");
 
   // ============================================
-  // 3. TOWER (Right: Offset X = 65)
+  // 3. CORPORATE TOWER (Right: Offset X = 65)
   // ============================================
   const tX = 65, tY = -25, tZ = -5;
   const tWidth = 26, tDepth = 26;
@@ -216,34 +330,49 @@ export const Infrastructure3DCanvas = ({
   edges.push({ from: lastFloorIdx + 2, to: tApexIdx, type: "structure", building: "tower" });
   edges.push({ from: lastFloorIdx + 3, to: tApexIdx, type: "structure", building: "tower" });
 
-  // Tower nodes
+  // Central Elevator shaft running through all floors
+  addBox(tX, tY, tZ, 5, 52, 5, "structure", "tower", "Elevator");
+
+  // Floor 1 Lobby: Reception Desk & front glass entry doors
+  addBox(tX - 6, tY, tZ + 6, 2, 3, 5, "structure", "tower", "Reception");
+  addDoor(tX - 13, tY, tZ - 13, 6, 7, "tower");
+
+  // Floor 2 Office Room: Meeting Room partition & Boardroom Table
+  addWall(tX - tWidth/2, tZ + 2, tX - 1, tZ + 2, tY + 16, 11, "tower");
+  addBox(tX - 6, tY + 16, tZ - 5, 3, 2.5, 6, "structure", "tower", "Boardroom");
+
+  // Floor 3 Developers Office: Desks
+  addBox(tX - 7, tY + 32, tZ + 6, 3, 2.5, 2, "structure", "tower");
+  addBox(tX + 7, tY + 32, tZ - 6, 3, 2.5, 2, "structure", "tower");
+
+  // Tower active utility nodes
   const tSolarIdx = nodes.length;
-  nodes.push({ x: tX - 4, y: tY + 48, z: tZ + 4, type: "electrical", size: 4.5, label: "Solar Grid", building: "tower" });
+  addBox(tX - 5, tY + 48, tZ + 4, 3, 2.5, 3, "electrical", "tower", "Solar Grid");
   const tRiserIdx = nodes.length;
   nodes.push({ x: tX + 4, y: tY + 16, z: tZ + 4, type: "plumbing", size: 4, label: "Water Riser", building: "tower" });
   const tApIdx = nodes.length;
-  nodes.push({ x: tX, y: tY + 32, z: tZ, type: "it", size: 4, label: "Office AP", building: "tower" });
+  nodes.push({ x: tX, y: tY + 32, z: tZ + 3, type: "it", size: 4, label: "Office AP", building: "tower" });
 
-  // ============================================
-  // 4. CONNECTING INTER-FACILITY UTILITIES (Shared)
-  // ============================================
+  // =========================================================
+  // 4. CONNECTING INTER-FACILITY UTILITIES & OUTDOOR PARKS
+  // =========================================================
   
-  // Power Loop (Warehouse Intake -> Datacenter UPS -> Tower Solar)
+  // Power Loop (Warehouse substation -> Datacenter UPS -> Tower Solar)
   edges.push({ from: wIntakeIdx, to: dcUpsIdx, type: "electrical", flow: true, building: "shared" });
   edges.push({ from: dcUpsIdx, to: tSolarIdx, type: "electrical", flow: true, building: "shared" });
 
-  // Main Pump Station & Water Loops
+  // Central Water Intake / Pump Station
   const mainPumpIdx = nodes.length;
   nodes.push({ x: -10, y: -25, z: -35, type: "plumbing", size: 5.5, label: "Central Water Intake", building: "shared", pulse: true });
   edges.push({ from: mainPumpIdx, to: wValveIdx, type: "plumbing", flow: true, building: "shared" });
   edges.push({ from: mainPumpIdx, to: dcCoolingIdx, type: "plumbing", flow: true, building: "shared" });
   edges.push({ from: mainPumpIdx, to: tRiserIdx, type: "plumbing", flow: true, building: "shared" });
 
-  // high-speed IT Fiber trunks
+  // IT high-speed network fiber connections
   edges.push({ from: dcServerIdx, to: wApIdx, type: "it", flow: true, building: "shared" });
   edges.push({ from: dcServerIdx, to: tApIdx, type: "it", flow: true, building: "shared" });
 
-  // Perimeter security camera boundaries
+  // Perimeter security camera fence & Gate houses
   const cam1Idx = nodes.length;
   nodes.push({ x: -95, y: -25, z: -30, type: "security", size: 4.5, label: "Main Gate", building: "shared" });
   const cam2Idx = nodes.length;
@@ -258,6 +387,9 @@ export const Infrastructure3DCanvas = ({
   edges.push({ from: cam3Idx, to: cam4Idx, type: "security", building: "shared" });
   edges.push({ from: cam4Idx, to: cam1Idx, type: "security", building: "shared" });
 
+  // Guardhouse Checkpost next to Main Gate
+  addBox(-15, -25, 40, 5, 5, 5, "security", "shared", "Guard Post");
+
   // Main Canvas Render Loop
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -269,7 +401,6 @@ export const Infrastructure3DCanvas = ({
     let width = canvas.width;
     let height = canvas.height;
 
-    // Handle high DPI screens
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
@@ -286,7 +417,6 @@ export const Infrastructure3DCanvas = ({
     };
     window.addEventListener("resize", handleResize);
 
-    // Timing helper
     let frame = 0;
 
     const render = () => {
@@ -384,7 +514,7 @@ export const Infrastructure3DCanvas = ({
         let y2 = node.y * cosX - z1 * sinX;
         let z2 = node.y * sinX + z1 * cosX;
 
-        // Scale & Project (add camera offset panning)
+        // Scale & Project
         const scale = (fov / (cameraDistance + z2)) * zoomRef.current;
         const px = x1 * scale + width / 2 + cameraOffsetRef.current.x * scale;
         const py = y2 * scale + height / 2 + cameraOffsetRef.current.y * scale;
@@ -411,7 +541,6 @@ export const Infrastructure3DCanvas = ({
 
       // Get Layer Color
       const getLayerColor = (type: string, active: boolean, alpha: number, nodeOrEdgeBuilding?: string) => {
-        // If the facility type filter is active and this node/edge is not part of that facility, fade it significantly!
         let isBuildingActive = true;
         if (facilityType && nodeOrEdgeBuilding && nodeOrEdgeBuilding !== "shared") {
           isBuildingActive = (nodeOrEdgeBuilding === facilityType);
@@ -437,7 +566,6 @@ export const Infrastructure3DCanvas = ({
         const fromNode = projectedNodes[edge.from];
         const toNode = projectedNodes[edge.to];
         
-        // Skip rendering if offscreen
         if (
           fromNode.x < -100 || fromNode.x > width + 100 || 
           fromNode.y < -100 || fromNode.y > height + 100
@@ -467,7 +595,6 @@ export const Infrastructure3DCanvas = ({
           ctx.arc(flowX, flowY, selectedLayer === edge.type ? 3 : 2, 0, Math.PI * 2);
           ctx.fill();
 
-          // Outer Glow
           ctx.fillStyle = getLayerColor(edge.type, active, 0.3, edge.building);
           ctx.beginPath();
           ctx.arc(flowX, flowY, selectedLayer === edge.type ? 6 : 4, 0, Math.PI * 2);
@@ -478,7 +605,6 @@ export const Infrastructure3DCanvas = ({
       // Special Housekeeping Sweep Plane
       if (selectedLayer === "housekeeping" || selectedLayer === "all") {
         const sweepY = Math.sin(frame * 0.02) * 35 - 5;
-        // Project 4 corner points of scan plane spanning entire industrial complex
         const widthBound = 110;
         const depthBound = 40;
         
@@ -496,7 +622,6 @@ export const Infrastructure3DCanvas = ({
           return { x: x1 * scale + width / 2 + cameraOffsetRef.current.x * scale, y: y2 * scale + height / 2 + cameraOffsetRef.current.y * scale };
         });
 
-        // Draw scan plane polygon
         ctx.fillStyle = `rgba(16, 185, 129, ${selectedLayer === "housekeeping" ? 0.06 : 0.015})`;
         ctx.strokeStyle = `rgba(16, 185, 129, ${selectedLayer === "housekeeping" ? 0.35 : 0.12})`;
         ctx.lineWidth = 1;
@@ -512,7 +637,6 @@ export const Infrastructure3DCanvas = ({
 
       // Draw Nodes
       projectedNodes.forEach((node) => {
-        // Skip rendering if offscreen
         if (
           node.x < -20 || node.x > width + 20 || 
           node.y < -20 || node.y > height + 20
