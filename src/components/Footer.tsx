@@ -7,10 +7,13 @@ export const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
           {/* Logo & Copyright */}
           <div className="text-center md:text-left">
-            <span className="font-display text-xl font-bold text-gradient">
-              SS Solutions
-            </span>
-            <p className="text-muted-foreground text-sm mt-2">
+            <div className="flex items-center justify-center md:justify-start gap-2 mb-2">
+              <img src="/sslogo.png" className="w-6 h-6 object-contain" alt="SS Solutions Logo" />
+              <span className="font-display text-xl font-bold text-gradient">
+                SS Solutions
+              </span>
+            </div>
+            <p className="text-muted-foreground text-sm">
               © {new Date().getFullYear()} SS Solutions. All Rights Reserved.
             </p>
           </div>

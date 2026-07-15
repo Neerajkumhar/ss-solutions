@@ -12,7 +12,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Send } from "lucide-react";
+import { ArrowLeft, Send, Activity, Terminal } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export const ConsultationForm = () => {
@@ -71,7 +71,6 @@ export const ConsultationForm = () => {
       consent: formData.get("consent") === "on",
     };
 
-    // Validate required fields
     if (!data.fullName || !data.phone || !data.clientType || selectedServices.length === 0 || !data.location || !data.consent) {
       toast({
         title: "Missing Required Fields",
@@ -82,7 +81,6 @@ export const ConsultationForm = () => {
       return;
     }
 
-    // Create WhatsApp message
     const whatsappMessage = `*Free Consultation Request*
 
 *Full Name:* ${data.fullName}
@@ -98,9 +96,8 @@ export const ConsultationForm = () => {
     window.open(whatsappUrl, "_blank");
 
     toast({
-      title: "Consultation Submitted!",
-      description:
-        "WhatsApp will open with your consultation request. Please send the message.",
+      title: "Consultation Request Compiled!",
+      description: "WhatsApp will open to transmit your request payload.",
     });
     
     (e.target as HTMLFormElement).reset();
@@ -109,85 +106,105 @@ export const ConsultationForm = () => {
   };
 
   return (
-    <section className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5 pt-32 pb-12">
-      <div className="container mx-auto px-4 max-w-2xl">
-        {/* Header */}
+    <section className="min-h-screen bg-background pt-28 pb-16 relative">
+      {/* Background Matrix Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.002)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.002)_1px,transparent_1px)] bg-[size:40px_40px] opacity-40 pointer-events-none" />
+
+      <div className="container mx-auto px-4 max-w-2xl relative z-10">
+        
+        {/* Header navigation back control */}
         <div className="mb-8">
           <Button
-            variant="ghost"
+            variant="outline"
             onClick={() => navigate("/")}
-            className="mb-6 hover:bg-primary/10"
+            className="mb-6 hover:bg-slate-900 border-slate-800 text-slate-400 hover:text-white font-mono text-xs"
           >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Home
+            <ArrowLeft className="mr-2 h-4.5 w-4.5" />
+            RETURN TO CORE HUB
           </Button>
-          <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
-            Request a <span className="text-gradient">Free Consultation</span>
+          
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-cyan-500/20 bg-cyan-950/30 backdrop-blur-md mb-4">
+            <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="text-[10px] font-mono text-cyan-300 tracking-wider">
+              CONSULTATION COMPILER // REQUEST PAYLOAD
+            </span>
+          </div>
+
+          <h1 className="font-display text-4xl md:text-5xl font-bold mb-4 text-white leading-tight">
+            Configure <span className="text-gradient">Solution Profile</span>
           </h1>
-          <p className="text-muted-foreground text-lg">
-            Tell us about your requirement and our team will get in touch with you.
+          <p className="text-slate-400 text-sm md:text-base leading-relaxed">
+            Specify your structural requirements, verify active options, and compile a request payload to open a direct dispatch channel.
           </p>
         </div>
 
-        {/* Form */}
-        <div className="glass-card p-8">
+        {/* Cyberpunk Form HUD Container */}
+        <div className="hud-box bg-slate-950/75 border border-slate-800 p-8 rounded-xl relative overflow-hidden">
+          <div className="absolute inset-0 scanline opacity-[0.05] pointer-events-none" />
+          
+          <div className="flex items-center gap-2 border-b border-slate-900 pb-3 mb-6 font-mono text-xs text-slate-400">
+            <Activity className="w-4 h-4 text-cyan-500 animate-pulse" />
+            PROFILE CONFIGURATION SYSTEM // V3.0
+          </div>
+
           <form onSubmit={handleSubmit} className="space-y-6">
+            
             {/* Full Name */}
             <div>
-              <Label htmlFor="fullName" className="text-base font-medium mb-2 block">
-                Full Name <span className="text-red-500">*</span>
+              <Label htmlFor="fullName" className="text-xs font-mono text-slate-400 mb-2 block uppercase">
+                Name / Client Entity *
               </Label>
               <Input
                 id="fullName"
                 name="fullName"
                 type="text"
-                placeholder="Enter your full name"
+                placeholder="Enter full name or company"
                 required
-                className="bg-secondary/50 border-border focus:border-primary h-10"
+                className="bg-slate-900/60 border-slate-800 text-slate-200 focus:border-cyan-500/80 h-11"
               />
             </div>
 
             {/* Phone Number */}
             <div>
-              <Label htmlFor="phone" className="text-base font-medium mb-2 block">
-                Phone Number <span className="text-red-500">*</span>
+              <Label htmlFor="phone" className="text-xs font-mono text-slate-400 mb-2 block uppercase">
+                Direct Contact Hotline *
               </Label>
               <Input
                 id="phone"
                 name="phone"
                 type="tel"
-                placeholder="Enter your phone number"
+                placeholder="Enter contact number"
                 required
-                className="bg-secondary/50 border-border focus:border-primary h-10"
+                className="bg-slate-900/60 border-slate-800 text-slate-200 focus:border-cyan-500/80 h-11"
               />
             </div>
 
             {/* Email Address */}
             <div>
-              <Label htmlFor="email" className="text-base font-medium mb-2 block">
-                Email Address
+              <Label htmlFor="email" className="text-xs font-mono text-slate-400 mb-2 block uppercase">
+                Secure Email Address
               </Label>
               <Input
                 id="email"
                 name="email"
                 type="email"
-                placeholder="Enter your email address"
-                className="bg-secondary/50 border-border focus:border-primary h-10"
+                placeholder="Enter email address"
+                className="bg-slate-900/60 border-slate-800 text-slate-200 focus:border-cyan-500/80 h-11"
               />
             </div>
 
             {/* Client Type */}
             <div>
-              <Label htmlFor="clientType" className="text-base font-medium mb-2 block">
-                Client Type <span className="text-red-500">*</span>
+              <Label htmlFor="clientType" className="text-xs font-mono text-slate-400 mb-2 block uppercase">
+                Entity Classification *
               </Label>
               <Select name="clientType" required>
-                <SelectTrigger className="bg-secondary/50 border-border focus:border-primary h-10">
-                  <SelectValue placeholder="Select client type" />
+                <SelectTrigger className="bg-slate-900/60 border-slate-800 text-slate-200 focus:border-cyan-500/80 h-11">
+                  <SelectValue placeholder="Select classification profile" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-slate-950 border-slate-800 text-slate-300">
                   {clientTypeOptions.map((option) => (
-                    <SelectItem key={option} value={option}>
+                    <SelectItem key={option} value={option} className="hover:bg-slate-900">
                       {option}
                     </SelectItem>
                   ))}
@@ -197,21 +214,21 @@ export const ConsultationForm = () => {
 
             {/* Service Requirement */}
             <div>
-              <Label className="text-base font-medium mb-4 block">
-                Service Requirement <span className="text-red-500">*</span>
+              <Label className="text-xs font-mono text-slate-400 mb-3 block uppercase">
+                Integrate Subsystem Modules *
               </Label>
-              <div className="space-y-3 bg-secondary/30 p-4 rounded-lg border border-border">
+              <div className="space-y-3 bg-slate-900/40 p-4 rounded-lg border border-slate-850">
                 {serviceOptions.map((service) => (
                   <div key={service} className="flex items-center gap-3">
                     <Checkbox
                       id={service}
                       checked={selectedServices.includes(service)}
                       onCheckedChange={() => handleServiceToggle(service)}
-                      className="w-5 h-5"
+                      className="w-4.5 h-4.5 border-slate-700 data-[state=checked]:bg-cyan-500 data-[state=checked]:text-slate-950"
                     />
                     <label
                       htmlFor={service}
-                      className="text-sm font-medium cursor-pointer flex-1"
+                      className="text-xs font-mono text-slate-300 cursor-pointer flex-1 select-none"
                     >
                       {service}
                     </label>
@@ -222,42 +239,42 @@ export const ConsultationForm = () => {
 
             {/* Service Location */}
             <div>
-              <Label htmlFor="location" className="text-base font-medium mb-2 block">
-                Service Location <span className="text-red-500">*</span>
+              <Label htmlFor="location" className="text-xs font-mono text-slate-400 mb-2 block uppercase">
+                Operations Location *
               </Label>
               <Input
                 id="location"
                 name="location"
                 type="text"
-                placeholder="Enter service location"
+                placeholder="Enter city / sector address"
                 required
-                className="bg-secondary/50 border-border focus:border-primary h-10"
+                className="bg-slate-900/60 border-slate-800 text-slate-200 focus:border-cyan-500/80 h-11"
               />
             </div>
 
             {/* Requirement Details */}
             <div>
-              <Label htmlFor="details" className="text-base font-medium mb-2 block">
-                Requirement Details
+              <Label htmlFor="details" className="text-xs font-mono text-slate-400 mb-2 block uppercase">
+                Logged Requirements Specs
               </Label>
               <Textarea
                 id="details"
                 name="details"
-                placeholder="Describe your project, maintenance work, or tender scope"
-                className="bg-secondary/50 border-border focus:border-primary min-h-[120px] resize-none"
+                placeholder="Detail technical requirements, tender IDs, scope parameters..."
+                className="bg-slate-900/60 border-slate-800 text-slate-200 focus:border-cyan-500/80 min-h-[120px] resize-none"
               />
             </div>
 
             {/* Urgency Level */}
             <div>
-              <Label htmlFor="urgency" className="text-base font-medium mb-2 block">
-                Urgency Level
+              <Label htmlFor="urgency" className="text-xs font-mono text-slate-400 mb-2 block uppercase">
+                Dispatch Urgency Level
               </Label>
               <Select name="urgency">
-                <SelectTrigger className="bg-secondary/50 border-border focus:border-primary h-10">
-                  <SelectValue placeholder="Select urgency level" />
+                <SelectTrigger className="bg-slate-900/60 border-slate-800 text-slate-200 focus:border-cyan-500/80 h-11">
+                  <SelectValue placeholder="Select dispatch timeline" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-slate-950 border-slate-800 text-slate-300">
                   {urgencyOptions.map((option) => (
                     <SelectItem key={option} value={option}>
                       {option}
@@ -268,16 +285,15 @@ export const ConsultationForm = () => {
             </div>
 
             {/* Consent Checkbox */}
-            <div className="flex items-start gap-3 bg-primary/5 p-4 rounded-lg border border-primary/20">
+            <div className="flex items-start gap-3 bg-cyan-950/20 p-4 rounded-lg border border-cyan-500/10">
               <Checkbox
                 id="consent"
                 name="consent"
                 required
-                className="w-5 h-5 mt-1"
+                className="w-4.5 h-4.5 mt-0.5 border-slate-700 data-[state=checked]:bg-cyan-500 data-[state=checked]:text-slate-950"
               />
-              <label htmlFor="consent" className="text-sm font-medium cursor-pointer">
-                I agree to be contacted by SS Solutions regarding my enquiry
-                <span className="text-red-500"> *</span>
+              <label htmlFor="consent" className="text-xs text-slate-450 leading-relaxed cursor-pointer select-none">
+                I authorize SS Solutions dispatchers to contact me regarding this request payload *
               </label>
             </div>
 
@@ -285,15 +301,15 @@ export const ConsultationForm = () => {
             <Button
               type="submit"
               size="lg"
-              className="w-full bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white font-semibold h-11"
+              className="w-full bg-cyan-500 hover:bg-cyan-600 text-slate-950 font-mono tracking-wider text-xs h-12"
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Submitting..." : "Request Free Consultation"}
-              <Send className="ml-2 h-4 w-4" />
+              {isSubmitting ? "TRANSMITTING DATA..." : "TRANSMIT SOLUTIONS PAYLOAD"}
+              <Send className="ml-2 h-3.5 w-3.5" />
             </Button>
 
-            <p className="text-xs text-muted-foreground text-center">
-              Form will be submitted via WhatsApp to +91 9024491622
+            <p className="text-[9px] font-mono text-slate-500 text-center uppercase tracking-wide">
+              payload targets dispatcher via whatsapp: +91 90244 91622
             </p>
           </form>
         </div>
@@ -301,5 +317,3 @@ export const ConsultationForm = () => {
     </section>
   );
 };
-
-export default ConsultationForm;

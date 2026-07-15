@@ -1,4 +1,5 @@
 import { Zap, Droplets, ShieldCheck, Server, FileText, Hammer, Sparkles } from "lucide-react";
+import { Interactive3DCard } from "./ui/Interactive3DCard";
 
 const services = [
   {
@@ -71,28 +72,24 @@ export const ServicesSection = () => {
         </div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
-            <div
+            <Interactive3DCard
               key={service.name}
-              className={`glass-card p-8 group hover:border-${service.color}/50 transition-all duration-300 hover:-translate-y-2 ${
-                index === 4 ? "md:col-span-2 lg:col-span-1" : ""
-              }`}
+              className={index === 4 ? "md:col-span-2 lg:col-span-1" : ""}
             >
-              <div
-                className={`w-14 h-14 rounded-xl bg-${service.color}/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}
-              >
-                <service.icon
-                  className={`w-7 h-7 text-${service.color}`}
-                />
+              <div className="p-6 transition-all duration-300 h-full group">
+                <div className="mb-6 text-slate-900 group-hover:scale-110 transition-transform duration-300">
+                  <service.icon className="w-8 h-8" />
+                </div>
+                <h3 className="font-display text-xl font-bold mb-3 text-slate-900">
+                  {service.name}
+                </h3>
+                <p className="text-slate-600 leading-relaxed text-sm">
+                  {service.description}
+                </p>
               </div>
-              <h3 className="font-display text-xl font-semibold mb-4 text-foreground">
-                {service.name}
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {service.description}
-              </p>
-            </div>
+            </Interactive3DCard>
           ))}
         </div>
       </div>
