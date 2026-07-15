@@ -3,88 +3,15 @@ import { Footer } from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
 import { 
   Zap, 
-  Droplets, 
-  ShieldCheck, 
   Server, 
+  ShieldCheck, 
+  Settings, 
   FileText, 
   Hammer, 
-  Sparkles, 
-  Settings,
-  Clock
+  Clock 
 } from "lucide-react";
-import { Interactive3DCard } from "@/components/ui/Interactive3DCard";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-
-const services = [
-  {
-    id: "electrical",
-    icon: Zap,
-    name: "Electrical Maintenance Services",
-    tagline: "High-voltage distribution, load calibration, & panel diagnostics",
-    description:
-      "Residential, commercial, and industrial electrical installations, repair, and preventive maintenance. Specialized in HT/LT panels, UPS systems, solar array connections, and insulation resistance checks.",
-    specs: ["HT/LT Panel Maintenance", "Thermal Distribution Audits", "Insulation & Grounding Tests", "Automatic Backup Source Setup"]
-  },
-  {
-    id: "plumbing",
-    icon: Droplets,
-    name: "Hydraulics & Plumbing Services",
-    tagline: "High-pressure pump engineering, drainage flow, & reserve storage",
-    description:
-      "Complete plumbing engineering. Heavy-duty water pump installations, pipe cleaning, backflow preventers installation, boiler systems setup, and industrial drainage maintenance.",
-    specs: ["Boiler System Assembly", "Pressure Valve Calibrations", "Pipe Leaks Scanning", "Drainage Flow Maintenance"]
-  },
-  {
-    id: "security",
-    icon: ShieldCheck,
-    name: "Security & Guard Logistics",
-    tagline: "Integrated surveillance, access control, & physical guards",
-    description:
-      "Trained physical security personnel, digital surveillance deployment, and site safety management. Real-time logging, perimeter laser setups, visitor console verification, and access point checks.",
-    specs: ["CCTV Video Matrix Setup", "Laser Security Intrusion Sync", "Biometric Access Control", "Response Standby Matrix"]
-  },
-  {
-    id: "it",
-    icon: Server,
-    name: "IT Infrastructure Solutions",
-    tagline: "Structured fiber optic routing, server rack arrays, & network switches",
-    description:
-      "Design, deployment, and optimization of IT infrastructure. Structured CAT6/Fiber optic cabling, server rack assembly, smart CCTV network nodes routing, and local network switches installation.",
-    specs: ["Fiber Splicing & DB Checks", "Redundant Router Setup", "NAS Storage Integration", "Data Rack Cabling Setup"]
-  },
-  {
-    id: "tender",
-    icon: WorkOrderIcon, // Map to FileText
-    name: "Work Order & Tender Execution",
-    tagline: "Private & government contract fulfillment under strict compliance",
-    description:
-      "End-to-end management and execution of government and corporate tenders. Comprehensive manpower procurement, raw material logistics, safety compliance, and regulatory reports submission.",
-    specs: ["Govt Tender Bid Compliance", "Civil Infrastructure Support", "Manpower Procurement Logs", "Audit Certification Sync"]
-  },
-  {
-    id: "carpentry",
-    icon: Hammer,
-    name: "Structural Carpentry Services",
-    tagline: "Custom furniture assembly, framing repairs, & timber acoustics",
-    description:
-      "Heavy-duty commercial carpentry services. Floor framing repairs, acoustics wood paneling, partition wall installation, custom furniture assembly, and door lock hardware installation.",
-    specs: ["Drywall Framing Repairs", "Acoustic Wall Assembly", "Hardware Safety Fittings", "Furniture Refitting Logs"]
-  },
-  {
-    id: "housekeeping",
-    icon: Sparkles,
-    name: "Sanitization & Housekeeping Services",
-    tagline: "Cleanroom sanitization, high-impact industrial pressure sweeps",
-    description:
-      "Comprehensive housekeeping and sanitization solutions. Deep cleaning, facility disinfection, post-construction cleanup, cleanroom micro-dust filtration, and garbage disposal management.",
-    specs: ["Cleanroom Sanitization Cycles", "High-Impact Pressure Sweeps", "Eco-Chemical Descaling", "Facility Waste Sorting"]
-  }
-];
-
-function WorkOrderIcon(props: React.SVGProps<SVGSVGElement>) {
-  return <FileText {...props} />;
-}
 
 export const Services = () => {
   const navigate = useNavigate();
@@ -106,75 +33,246 @@ export const Services = () => {
           <div className="container mx-auto px-4 max-w-7xl">
             
             {/* Header section */}
-            <div className="border-b border-slate-100 pb-10 mb-12">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 mb-6">
-                <Settings className="w-3.5 h-3.5 text-blue-600" />
-                <span className="text-[10px] font-sans text-slate-605 font-bold uppercase tracking-wider">
-                  Operational Divisions
-                </span>
-              </div>
+            <div className="pb-10 mb-12">
+              <span className="inline-block text-amber-500 font-mono text-xs uppercase tracking-wider mb-3 font-semibold">
+                OUR CORE FOCUS
+              </span>
               <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-slate-900 leading-tight">
-                Our Services Console
+                Integrated Engineering & <br className="hidden sm:block" /> Facility Management Services
               </h1>
               <p className="text-slate-500 text-sm md:text-base max-w-3xl leading-relaxed">
-                Review operational specifications and discover how our certified engineers, dispatchers, and project managers support commercial and public sector facility requirements.
+                Delivering modular engineering, robust IT infrastructure, and comprehensive facility management for enterprise and government sectors. We build and maintain the backbones of modern operations.
               </p>
             </div>
 
-            {/* Services Grid */}
-            <div className="grid md:grid-cols-2 gap-8 items-stretch">
-              {services.map((service) => {
-                return (
-                  <Interactive3DCard key={service.id}>
-                    <div className="relative border border-slate-150 bg-white p-6 rounded-xl h-full flex flex-col justify-between hover:border-blue-300 hover:shadow-md transition-all duration-300">
-                      <div>
-                        <div className="flex justify-between items-start mb-6">
-                          <div className="w-11 h-11 rounded bg-blue-50 flex items-center justify-center text-blue-600 border border-blue-100">
-                            <service.icon className="w-6 h-6" />
-                          </div>
-                        </div>
+            {/* Row 1 Grid: Electrical Services, Electrician Image, IT Infrastructure */}
+            <div className="grid lg:grid-cols-3 gap-6 items-stretch mb-8">
+              
+              {/* Column 1: Electrical Services Card */}
+              <div className="bg-white border border-slate-150 rounded-xl p-8 flex flex-col justify-between hover:shadow-md transition-all duration-300">
+                <div>
+                  <div className="w-10 h-10 rounded bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 mb-6">
+                    <Zap className="w-5 h-5 text-amber-500" />
+                  </div>
+                  <h3 className="font-display text-2xl font-bold text-slate-900 mb-6">Electrical Services</h3>
+                  <ul className="space-y-4">
+                    {[
+                      "HT/LT Panel Installation & Maintenance",
+                      "Industrial Wiring & Cable Trays",
+                      "Transformer & Switchgear Operations",
+                      "UPS & Battery Bank Systems"
+                    ].map((item) => (
+                      <li key={item} className="flex items-center gap-3 text-sm text-slate-600">
+                        <span className="w-2 h-2 rounded-full bg-amber-500 flex-shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
 
-                        <h2 className="font-display text-2xl font-bold text-slate-900 mb-1.5">{service.name}</h2>
-                        <p className="text-xs font-sans font-semibold text-blue-600 mb-4">{service.tagline}</p>
-                        
-                        <p className="text-slate-500 text-xs leading-relaxed mb-6">
-                          {service.description}
-                        </p>
+              {/* Column 2: Electrician Image Card */}
+              <div className="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+                <img 
+                  src="/electrician.png" 
+                  alt="Electrician working on electrical panel" 
+                  className="w-full h-full object-cover min-h-[350px]" 
+                />
+              </div>
 
-                        {/* Specs Grid */}
-                        <div className="border-t border-slate-100 pt-4 mb-6">
-                          <div className="text-[10px] font-sans text-slate-450 font-bold tracking-wide mb-2.5 uppercase">SYSTEM SCOPE DETAILS:</div>
-                          <div className="grid grid-cols-2 gap-2 text-[10px] text-slate-600 font-medium">
-                            {service.specs.map((spec) => (
-                              <div key={spec} className="flex items-center gap-1.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                <span>{spec}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Clean dispatcher information */}
-                      <div className="border-t border-slate-100 pt-4 mt-auto">
-                        <div className="mt-4 flex justify-between items-center pt-2">
-                          <div className="flex items-center gap-1.5 text-[9px] font-sans font-semibold text-slate-500">
-                            <Clock className="w-3.5 h-3.5 text-slate-500" />
-                            Average dispatch ready timeline: ~12 min
-                          </div>
-                          <Button 
-                            onClick={() => navigate("/consultation")}
-                            className="bg-blue-600 hover:bg-blue-700 text-white text-xs h-9 px-4 font-semibold rounded-lg"
-                          >
-                            Request Dispatch
-                          </Button>
-                        </div>
-                      </div>
-
+              {/* Column 3: IT Infrastructure (Image + Card) */}
+              <div className="flex flex-col gap-6">
+                <div className="rounded-xl overflow-hidden h-[180px] shadow-sm hover:shadow-md transition-all duration-300">
+                  <img 
+                    src="/it_infrastructure.png" 
+                    alt="Neat IT network cabling server racks" 
+                    className="w-full h-full object-cover" 
+                  />
+                </div>
+                <div className="bg-white border border-slate-150 rounded-xl p-6 flex flex-col justify-between flex-grow hover:shadow-md transition-all duration-300">
+                  <div>
+                    <div className="w-10 h-10 rounded bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 mb-4">
+                      <Server className="w-5 h-5 text-blue-500" />
                     </div>
-                  </Interactive3DCard>
-                );
-              })}
+                    <h3 className="font-display text-lg font-bold text-slate-900 mb-4">IT Infrastructure</h3>
+                    <ul className="space-y-3">
+                      {[
+                        "Server Rack Assembly & Management",
+                        "Structured Cabling (OFC/Copper)",
+                        "Network Routing & Switching"
+                      ].map((item) => (
+                        <li key={item} className="flex items-center gap-2.5 text-xs text-slate-600">
+                          <span className="w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Row 2 Grid: Security Services, Facility Management, Government Projects */}
+            <div className="grid md:grid-cols-3 gap-6 mb-8">
+              
+              {/* Security Services */}
+              <div className="bg-white border border-slate-150 rounded-xl p-6 hover:shadow-md transition-all duration-300">
+                <div className="w-10 h-10 rounded bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 mb-4">
+                  <ShieldCheck className="w-5 h-5 text-emerald-500" />
+                </div>
+                <h3 className="font-display text-lg font-bold text-slate-900 mb-4">Security Services</h3>
+                <ul className="space-y-3">
+                  {[
+                    "IP CCTV Camera Design & Installation",
+                    "Access Control Systems",
+                    "Fire Alarm & Suppression Integration",
+                    "Perimeter Intrusion Detection"
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2.5 text-xs text-slate-600">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Facility Management */}
+              <div className="bg-white border border-slate-150 rounded-xl p-6 hover:shadow-md transition-all duration-300">
+                <div className="w-10 h-10 rounded bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 mb-4">
+                  <Settings className="w-5 h-5 text-cyan-500" />
+                </div>
+                <h3 className="font-display text-lg font-bold text-slate-900 mb-4">Facility Management</h3>
+                <ul className="space-y-3">
+                  {[
+                    "Comprehensive HVAC Maintenance",
+                    "Utilities & Facility Operations",
+                    "Energy Consumption Optimization",
+                    "24/7 On-Site Technical Support"
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2.5 text-xs text-slate-600">
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Government Projects */}
+              <div className="bg-white border border-slate-150 rounded-xl p-6 hover:shadow-md transition-all duration-300">
+                <div className="w-10 h-10 rounded bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 mb-4">
+                  <FileText className="w-5 h-5 text-indigo-500" />
+                </div>
+                <h3 className="font-display text-lg font-bold text-slate-900 mb-4">Government Projects</h3>
+                <ul className="space-y-3">
+                  {[
+                    "Public Infrastructure Development",
+                    "Defence & Secure Facility Upgrades",
+                    "Municipal Utility Engineering",
+                    "Regulatory Compliance Evaluation"
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2.5 text-xs text-slate-600">
+                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+            </div>
+
+            {/* Row 3: Plumbing, Civil & Industrial Maintenance Card */}
+            <div className="bg-white border border-slate-150 rounded-xl p-8 mb-16 hover:shadow-md transition-all duration-300 relative overflow-hidden">
+              <div className="flex flex-wrap gap-4 items-center mb-6">
+                <div className="w-10 h-10 rounded bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600">
+                  <Hammer className="w-5 h-5 text-sky-500" />
+                </div>
+                <div className="w-10 h-10 rounded bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600">
+                  <Settings className="w-5 h-5 text-slate-500" />
+                </div>
+              </div>
+              
+              <h3 className="font-display text-2xl font-bold text-slate-900 mb-4">Plumbing, Civil & Industrial Maintenance</h3>
+              <p className="text-slate-500 text-sm leading-relaxed mb-6 max-w-3xl font-medium">
+                We offer robust and structured management solutions designed for high-stress industrial environments that demand preventive maintenance schedules integrated seamlessly.
+              </p>
+
+              <div className="grid sm:grid-cols-2 gap-4 border-t border-slate-100 pt-6">
+                <ul className="space-y-3">
+                  {[
+                    "Industrial Piping Networks",
+                    "Water Treatment Plant Maintenance"
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-sm text-slate-600">
+                      <span className="w-2 h-2 rounded-full bg-sky-500 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="space-y-3">
+                  {[
+                    "Structural Concrete Repairs",
+                    "Heavy Machinery Foundation works"
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-sm text-slate-600">
+                      <span className="w-2 h-2 rounded-full bg-sky-500 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Section: Annual Maintenance Contracts (AMC) */}
+            <div className="bg-[#030712] rounded-2xl border border-slate-900 p-8 md:p-12 text-white overflow-hidden relative">
+              <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+              
+              <div className="grid md:grid-cols-12 gap-8 items-center relative z-10">
+                <div className="md:col-span-7">
+                  <span className="inline-block text-amber-500 font-mono text-xs uppercase tracking-wider mb-3 font-semibold">
+                    SYSTEMATIC ASSURANCE
+                  </span>
+                  <h3 className="font-display text-3xl md:text-4xl font-bold mb-4 text-white leading-tight">
+                    Annual Maintenance Contracts <br className="hidden sm:block" /> (AMC)
+                  </h3>
+                  <p className="text-slate-400 text-sm leading-relaxed mb-8 max-w-xl">
+                    Secure your operational continuity with our comprehensive AMC packages. We provide predictive maintenance, priority incident response, and full lifecycle management for your critical assets.
+                  </p>
+                  <div className="flex flex-wrap gap-4">
+                    <Button 
+                      onClick={() => navigate("/consultation")}
+                      className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs tracking-wider px-6 h-11"
+                    >
+                      REQUEST PROPOSAL
+                    </Button>
+                    <Button 
+                      variant="outline"
+                      onClick={() => navigate("/contact")}
+                      className="border-slate-800 bg-transparent text-slate-300 hover:bg-slate-900 hover:text-white font-bold text-xs tracking-wider px-6 h-11"
+                    >
+                      CHAT WITH HUMANS
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="md:col-span-5">
+                  <div className="bg-slate-900/40 backdrop-blur-md border border-slate-800/80 rounded-xl p-6">
+                    <h4 className="font-display text-sm font-bold text-amber-500 mb-6 uppercase tracking-wider">AMC Benefits</h4>
+                    <ul className="space-y-4 text-xs font-medium text-slate-300">
+                      {[
+                        "Guaranteed SLA response under 4 hours",
+                        "Preventive maintenance scheduling model",
+                        "Priority access to skilled technician directory"
+                      ].map((benefit) => (
+                        <li key={benefit} className="flex items-start gap-3">
+                          <span className="w-2 h-2 rounded bg-amber-500 mt-1.5 flex-shrink-0" />
+                          <span>{benefit}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
             </div>
 
           </div>

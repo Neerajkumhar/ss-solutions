@@ -1,6 +1,8 @@
+import { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { Footer } from "@/components/Footer";
+import { AboutSection } from "@/components/AboutSection";
 import { GallerySection } from "@/components/GallerySection";
 import { Helmet } from "react-helmet-async";
 import { 
@@ -11,12 +13,23 @@ import {
   Zap, 
   Droplets, 
   Server, 
-  ArrowUpRight 
+  ArrowUpRight,
+  Landmark,
+  PlusSquare,
+  Factory,
+  GraduationCap,
+  Store,
+  Shield,
+  Wrench,
+  Building2,
+  Building
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Interactive3DCard } from "@/components/ui/Interactive3DCard";
+import { Button } from "@/components/ui/button";
 
 const Index = () => {
+
   return (
     <>
       <Helmet>
@@ -34,71 +47,170 @@ const Index = () => {
           {/* Hero Section containing the clean auto-spinning 3D Facility wireframe */}
           <HeroSection />
 
-          {/* Section: Operational Standards & Stats */}
-          <section className="py-20 bg-slate-50/50 border-t border-slate-100 relative">
+
+
+          {/* Section: Trusted Across Critical Sectors */}
+          <section className="py-24 border-b border-slate-100 bg-white">
             <div className="container mx-auto px-4 max-w-7xl">
               
-              <div className="grid lg:grid-cols-12 gap-12 items-center">
+              <div className="text-center max-w-2xl mx-auto mb-16">
+                <h2 className="font-display text-3xl md:text-4xl font-bold mb-4 text-slate-900 leading-tight">
+                  Trusted Across Critical Sectors
+                </h2>
+                <p className="text-slate-500 text-sm leading-relaxed max-w-xl mx-auto">
+                  We deploy engineering & maintenance operations across diverse industries under strict compliance SLAs.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
                 
-                {/* Left side: Corporate Standards copy */}
-                <div className="lg:col-span-7 flex flex-col justify-between">
-                  <div className="pr-4">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-sans text-blue-600 mb-4 uppercase tracking-wider font-bold">
-                      Operational Standards
-                    </div>
-                    <h2 className="font-display text-3xl md:text-4xl font-bold mb-5 leading-tight text-slate-900">
-                      High-Reliability Facility Support
-                    </h2>
-                    <p className="text-slate-500 text-sm leading-relaxed mb-6">
-                      SS Solutions maintains high standards in commercial facility maintenance. We align our services with national security standards, regional plumbing regulations, building electrical codes, and rigorous safety protocols.
-                    </p>
-                    <p className="text-slate-500 text-sm leading-relaxed mb-6">
-                      Through a unified coordination system, we eliminate the need for coordinating multiple distinct vendors. Our response team handles all tickets from a single, centralized office, giving facility directors clear oversight.
-                    </p>
+                {/* Government */}
+                <div className="bg-white border border-slate-150 rounded-xl p-8 hover:shadow-md transition-all duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-slate-50 border border-slate-200/50 flex items-center justify-center text-slate-700 mb-6">
+                    <Landmark className="w-5 h-5 text-slate-650" />
                   </div>
+                  <h3 className="font-display text-lg font-bold text-slate-900 mb-3">Government</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                    Safe, regulatory-compliant solutions for municipal buildings, civic utilities, and public works operations.
+                  </p>
                 </div>
 
-                {/* Right side: Operations summaries */}
-                <div className="lg:col-span-5 flex flex-col justify-center">
-                  <div className="grid grid-cols-2 gap-4">
-                    
-                    {/* Stat Item 1 */}
-                    <div className="bg-white border border-slate-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow duration-300">
-                      <div className="w-9 h-9 rounded bg-blue-50 flex items-center justify-center text-blue-650 mb-4 border border-blue-100">
-                        <Users className="w-5 h-5 text-blue-600" />
-                      </div>
-                      <div className="text-3xl font-bold text-slate-900 tracking-tight">140+</div>
-                      <div className="text-xs text-slate-400 font-semibold font-sans mt-1 uppercase">VERIFIED STAFF</div>
-                    </div>
-
-                    {/* Stat Item 2 */}
-                    <div className="bg-white border border-slate-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow duration-300">
-                      <div className="w-9 h-9 rounded bg-blue-50 flex items-center justify-center text-blue-650 mb-4 border border-blue-100">
-                        <ShieldCheck className="w-5 h-5 text-blue-600" />
-                      </div>
-                      <div className="text-3xl font-bold text-slate-900 tracking-tight">100%</div>
-                      <div className="text-xs text-slate-400 font-semibold font-sans mt-1 uppercase">SAFETY RATING</div>
-                    </div>
-
-                    {/* Stat Item 3 */}
-                    <div className="bg-white border border-slate-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow duration-300">
-                      <div className="w-9 h-9 rounded bg-blue-50 flex items-center justify-center text-blue-650 mb-4 border border-blue-100">
-                        <Briefcase className="w-5 h-5 text-blue-600" />
-                      </div>
-                      <div className="text-3xl font-bold text-slate-900 tracking-tight">600+</div>
-                      <div className="text-xs text-slate-400 font-semibold font-sans mt-1 uppercase">PROJECTS COMPLETED</div>
-                    </div>
-
-                    {/* Stat Item 4 */}
-                    <div className="bg-white border border-slate-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow duration-300">
-                      <div className="w-9 h-9 rounded bg-blue-50 flex items-center justify-center text-blue-650 mb-4 border border-blue-100">
-                        <Clock className="w-5 h-5 text-blue-600" />
-                      </div>
-                      <div className="text-3xl font-bold text-slate-900 tracking-tight">24/7</div>
-                      <div className="text-xs text-slate-400 font-semibold font-sans mt-1 uppercase">READY RESPONDERS</div>
-                    </div>
-
+                {/* Healthcare */}
+                <div className="bg-white border border-slate-150 rounded-xl p-8 hover:shadow-md transition-all duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-slate-50 border border-slate-200/50 flex items-center justify-center text-slate-700 mb-6">
+                    <PlusSquare className="w-5 h-5 text-slate-650" />
                   </div>
+                  <h3 className="font-display text-lg font-bold text-slate-900 mb-3">Healthcare</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                    Critical facilities management ensuring continuous power, hygiene, and zero operational downtime for hospitals.
+                  </p>
+                </div>
+
+                {/* Manufacturing */}
+                <div className="bg-white border border-slate-150 rounded-xl p-8 hover:shadow-md transition-all duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-slate-50 border border-slate-200/50 flex items-center justify-center text-slate-700 mb-6">
+                    <Factory className="w-5 h-5 text-slate-650" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-slate-900 mb-3">Manufacturing</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                    Heavy-duty infrastructure supporting industrial cabling, high-voltage distribution, and plant automation.
+                  </p>
+                </div>
+
+                {/* Education */}
+                <div className="bg-white border border-slate-150 rounded-xl p-8 hover:shadow-md transition-all duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-slate-50 border border-slate-200/50 flex items-center justify-center text-slate-700 mb-6">
+                    <GraduationCap className="w-5 h-5 text-slate-650" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-slate-900 mb-3">Education</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                    Structured campus-wide networking, security surveillance, and facility upkeep for universities.
+                  </p>
+                </div>
+
+                {/* Retail */}
+                <div className="bg-white border border-slate-150 rounded-xl p-8 hover:shadow-md transition-all duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-slate-50 border border-slate-200/50 flex items-center justify-center text-slate-700 mb-6">
+                    <Store className="w-5 h-5 text-slate-650" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-slate-900 mb-3">Retail</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                    Comprehensive electrical fit-outs, fire safety, and AMC contracts across multi-location outlets.
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          {/* Section: Operational Standards */}
+          <AboutSection />
+
+          {/* Section: Precision Control Banner */}
+          <section className="relative py-32 flex items-center justify-center overflow-hidden bg-slate-950 text-white text-center">
+            {/* Background Image with dark overlay */}
+            <div className="absolute inset-0 z-0">
+              <img 
+                src="/control_center.png" 
+                alt="Infrastructure Control Center" 
+                className="w-full h-full object-cover opacity-45" 
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950" />
+            </div>
+
+            <div className="container mx-auto px-4 relative z-10 max-w-7xl">
+              <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-white leading-tight">
+                Precision Control. Global Impact.
+              </h2>
+              <p className="text-slate-300 text-sm md:text-base max-w-2xl mx-auto leading-relaxed mb-8">
+                Our state-of-the-art control centers provide real-time monitoring and 24/7 operational excellence across all infrastructure projects, ensuring maximum uptime and rapid response capabilities.
+              </p>
+              <Link to="/about">
+                <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs tracking-wider px-8 h-12 rounded-lg border-none shadow-none">
+                  Learn About Our Operations
+                </Button>
+              </Link>
+            </div>
+          </section>
+
+          {/* Section: Comprehensive Engineering Services */}
+          <section className="py-24 bg-slate-50/50 border-b border-slate-100">
+            <div className="container mx-auto px-4 max-w-7xl">
+              
+              <div className="text-center max-w-2xl mx-auto mb-16">
+                <h2 className="font-display text-3xl md:text-4xl font-bold mb-4 text-slate-900 leading-tight">
+                  Comprehensive Engineering Services
+                </h2>
+                <p className="text-slate-500 text-sm leading-relaxed max-w-xl mx-auto">
+                  Expertise across disciplines to ensure structural integrity, operational efficiency, and security.
+                </p>
+              </div>
+
+              {/* Grid with 4 clean columns */}
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                {/* Electrical Card */}
+                <div className="bg-white border border-slate-150 rounded-xl p-8 hover:shadow-md transition-all duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-slate-50 border border-slate-200/50 flex items-center justify-center text-slate-700 mb-6">
+                    <Zap className="w-5 h-5 text-slate-650" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-slate-900 mb-3">Electrical</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                    Complete electrical engineering, from high-voltage distribution to precision internal wiring.
+                  </p>
+                </div>
+
+                {/* IT Infrastructure Card */}
+                <div className="bg-white border border-slate-150 rounded-xl p-8 hover:shadow-md transition-all duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-slate-50 border border-slate-200/50 flex items-center justify-center text-slate-700 mb-6">
+                    <Server className="w-5 h-5 text-slate-650" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-slate-900 mb-3">IT Infrastructure</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                    Robust network design, server room construction, and enterprise connectivity solutions.
+                  </p>
+                </div>
+
+                {/* Security Systems Card */}
+                <div className="bg-white border border-slate-150 rounded-xl p-8 hover:shadow-md transition-all duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-slate-50 border border-slate-200/50 flex items-center justify-center text-slate-700 mb-6">
+                    <Shield className="w-5 h-5 text-slate-650" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-slate-900 mb-3">Security systems</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                    Integrated access control, surveillance, and perimeter security implementations.
+                  </p>
+                </div>
+
+                {/* Plumbing Card */}
+                <div className="bg-white border border-slate-150 rounded-xl p-8 hover:shadow-md transition-all duration-300">
+                  <div className="w-10 h-10 rounded-lg bg-slate-50 border border-slate-200/50 flex items-center justify-center text-slate-700 mb-6">
+                    <Wrench className="w-5 h-5 text-slate-650" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-slate-900 mb-3">Plumbing</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed font-medium">
+                    Industrial and commercial plumbing design, installation, and preventative maintenance.
+                  </p>
                 </div>
 
               </div>
@@ -106,84 +218,43 @@ const Index = () => {
             </div>
           </section>
 
-          {/* Section: Subsystem Modules Showcase */}
-          <section className="py-24 relative overflow-hidden bg-white">
-            <div className="container mx-auto px-4 max-w-7xl relative z-10">
-              
-              <div className="text-center max-w-2xl mx-auto mb-16">
-                <span className="inline-block text-blue-600 font-sans font-semibold text-xs uppercase tracking-widest mb-3">
-                  Core Service Verticals
-                </span>
-                <h2 className="font-display text-3xl md:text-5xl font-bold mb-5 text-slate-900 leading-tight">
-                  Comprehensive Facility Support
-                </h2>
-                <p className="text-slate-500 text-sm leading-relaxed">
-                  We deploy experienced teams, standard safety gear, and custom service level agreements to satisfy high-reliability operational demands.
-                </p>
-              </div>
-
-              {/* Quick links to page divisions */}
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Section: Strategic Partnerships */}
+          <section className="py-24 bg-white">
+            <div className="container mx-auto px-4 max-w-7xl">
+              <div className="grid md:grid-cols-12 gap-12 items-center">
                 
-                {/* Service Division 1 */}
-                <Interactive3DCard className="h-full">
-                  <div className="p-6 border border-slate-100 bg-white rounded-xl h-full flex flex-col justify-between group shadow-sm hover:shadow-md hover:border-slate-350 transition-all duration-300">
-                    <div>
-                      <div className="w-10 h-10 rounded bg-blue-50 flex items-center justify-center text-blue-605 mb-5 border border-blue-100">
-                        <Zap className="w-5 h-5 text-blue-600" />
-                      </div>
-                      <h3 className="font-display text-lg font-bold text-slate-900 mb-2 font-semibold">
-                        Electrical Maintenance
-                      </h3>
-                      <p className="text-xs text-slate-500 leading-relaxed mb-6">
-                        Commercial electrician support. Distribution panel wiring, thermal board scans, cabling overhauls, and backup generator setups.
-                      </p>
+                {/* Copy Column */}
+                <div className="md:col-span-6">
+                  <h2 className="font-display text-3xl md:text-4xl font-bold mb-6 text-slate-900 leading-tight">
+                    Strategic Partnerships
+                  </h2>
+                  <p className="text-slate-500 text-sm leading-relaxed mb-10">
+                    We collaborate closely with government agencies and private sector leaders to deliver complex, large-scale infrastructure projects that define the future of urban development.
+                  </p>
+                  
+                  <div>
+                    <span className="block text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-4">
+                      OUR PARTNERS
+                    </span>
+                    <div className="flex items-center gap-6 text-slate-400">
+                      <Landmark className="w-6 h-6" />
+                      <Building2 className="w-6 h-6" />
+                      <Building className="w-6 h-6" />
+                      <Factory className="w-6 h-6" />
                     </div>
-                    <Link to="/services" className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 mt-auto self-start">
-                      VIEW DIVISION DETAILS <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
                   </div>
-                </Interactive3DCard>
+                </div>
 
-                {/* Service Division 2 */}
-                <Interactive3DCard className="h-full">
-                  <div className="p-6 border border-slate-100 bg-white rounded-xl h-full flex flex-col justify-between group shadow-sm hover:shadow-md hover:border-slate-350 transition-all duration-300">
-                    <div>
-                      <div className="w-10 h-10 rounded bg-blue-50 flex items-center justify-center text-blue-605 mb-5 border border-blue-100">
-                        <Droplets className="w-5 h-5 text-blue-600" />
-                      </div>
-                      <h3 className="font-display text-lg font-bold text-slate-900 mb-2 font-semibold">
-                        Plumbing & Hydraulics
-                      </h3>
-                      <p className="text-xs text-slate-500 leading-relaxed mb-6">
-                        Complete water supply installations, main riser piping, backflow preventer logs, pump room setups, and preventive drainage cleanouts.
-                      </p>
-                    </div>
-                    <Link to="/services" className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 mt-auto self-start">
-                      VIEW DIVISION DETAILS <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
+                {/* Image Column */}
+                <div className="md:col-span-6">
+                  <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-100">
+                    <img 
+                      src="/board_meeting.png" 
+                      alt="Strategic Review Board Meeting" 
+                      className="w-full h-auto object-cover aspect-[4/3]" 
+                    />
                   </div>
-                </Interactive3DCard>
-
-                {/* Service Division 3 */}
-                <Interactive3DCard className="h-full">
-                  <div className="p-6 border border-slate-100 bg-white rounded-xl h-full flex flex-col justify-between group shadow-sm hover:shadow-md hover:border-slate-350 transition-all duration-300">
-                    <div>
-                      <div className="w-10 h-10 rounded bg-blue-50 flex items-center justify-center text-blue-605 mb-5 border border-blue-100">
-                        <Server className="w-5 h-5 text-blue-600" />
-                      </div>
-                      <h3 className="font-display text-lg font-bold text-slate-900 mb-2 font-semibold">
-                        IT & CCTV Solutions
-                      </h3>
-                      <p className="text-xs text-slate-500 leading-relaxed mb-6">
-                        Structured network cabling, rack assembly, gigabit switches installation, fiber optics, and commercial CCTV camera layouts.
-                      </p>
-                    </div>
-                    <Link to="/services" className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 mt-auto self-start">
-                      VIEW DIVISION DETAILS <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </Interactive3DCard>
+                </div>
 
               </div>
             </div>
@@ -191,6 +262,35 @@ const Index = () => {
 
           {/* 3D Project Roll Showcase */}
           <GallerySection />
+
+          {/* Section: Stats Ribbon */}
+          <section className="py-12 bg-[#030712] border-t border-slate-900 text-white">
+            <div className="container mx-auto px-4 max-w-7xl">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                
+                <div>
+                  <div className="text-2xl md:text-3xl font-mono font-bold text-amber-500">500+</div>
+                  <div className="text-[10px] text-slate-400 font-bold tracking-wider mt-1 uppercase">PROJECTS COMPLETED</div>
+                </div>
+
+                <div>
+                  <div className="text-2xl md:text-3xl font-mono font-bold text-amber-500">15+</div>
+                  <div className="text-[10px] text-slate-400 font-bold tracking-wider mt-1 uppercase">STATES COVERED</div>
+                </div>
+
+                <div>
+                  <div className="text-2xl md:text-3xl font-mono font-bold text-amber-500">24/7</div>
+                  <div className="text-[10px] text-slate-400 font-bold tracking-wider mt-1 uppercase">SUPPORT AVAILABLE</div>
+                </div>
+
+                <div>
+                  <div className="text-2xl md:text-3xl font-mono font-bold text-amber-500">Zero</div>
+                  <div className="text-[10px] text-slate-400 font-bold tracking-wider mt-1 uppercase">SAFETY INCIDENTS</div>
+                </div>
+
+              </div>
+            </div>
+          </section>
         </main>
 
         <Footer />
