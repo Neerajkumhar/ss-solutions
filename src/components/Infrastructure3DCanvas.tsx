@@ -165,7 +165,7 @@ export const Infrastructure3DCanvas = ({
   };
 
   // ============================================
-  // 1. WAREHOUSE COMPLEX (Left: Offset X = -95)
+  // 1. WAREHOUSE COMPLEX (Left: Offset X = -90)
   // ============================================
   const wX = -90, wY = -25, wZ = -5;
   const wWidth = 36, wDepth = 30, wHeight = 22;
@@ -423,6 +423,28 @@ export const Infrastructure3DCanvas = ({
       ctx.clearRect(0, 0, width, height);
       frame++;
 
+      const cosX = Math.cos(rotationRef.current.x);
+      const sinX = Math.sin(rotationRef.current.x);
+      const cosY = Math.cos(rotationRef.current.y);
+      const sinY = Math.sin(rotationRef.current.y);
+      const fov = 400;
+      const cameraDistance = 350;
+
+      // Project point helper
+      const projectPoint = (x: number, y: number, z: number) => {
+        let x1 = x * cosY - z * sinY;
+        let z1 = x * sinY + z * cosY;
+        let y2 = y * cosX - z1 * sinX;
+        let z2 = y * sinX + z1 * cosX;
+        const scale = (fov / (cameraDistance + z2)) * zoomRef.current;
+        return {
+          x: x1 * scale + width / 2 + cameraOffsetRef.current.x * scale,
+          y: y2 * scale + height / 2 + cameraOffsetRef.current.y * scale,
+          zDepth: z2,
+          scale
+        };
+      };
+
       // Draw Blueprint grid paper background
       ctx.strokeStyle = "rgba(37, 99, 235, 0.05)"; // Blueprint blue grid lines
       ctx.lineWidth = 0.5;
@@ -439,6 +461,39 @@ export const Infrastructure3DCanvas = ({
         ctx.lineTo(width, y);
         ctx.stroke();
       }
+
+      // Draw Floor Concentric Blueprint Compass rings (CAD style floor layout details)
+      ctx.strokeStyle = "rgba(37, 99, 235, 0.07)";
+      ctx.lineWidth = 0.75;
+      const drawFloorRing = (radius: number, dashed = false) => {
+        if (dashed) ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 36; i++) {
+          const angle = (i / 36) * Math.PI * 2;
+          const rx = Math.cos(angle) * radius;
+          const rz = Math.sin(angle) * radius;
+          const p = projectPoint(rx, -25, rz);
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+        if (dashed) ctx.setLineDash([]);
+      };
+      drawFloorRing(50);
+      drawFloorRing(105, true);
+
+      // Floor green radar sweeping line
+      const sweepAngle = (frame * 0.008) % (Math.PI * 2);
+      const sweepEndX = Math.cos(sweepAngle) * 115;
+      const sweepEndZ = Math.sin(sweepAngle) * 115;
+      const sweepStart = projectPoint(0, -25, 0);
+      const sweepEnd = projectPoint(sweepEndX, -25, sweepEndZ);
+      ctx.strokeStyle = "rgba(16, 185, 129, 0.12)"; // Radial sweep line
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(sweepStart.x, sweepStart.y);
+      ctx.lineTo(sweepEnd.x, sweepEnd.y);
+      ctx.stroke();
 
       // Draw Technical corner crosshair markers
       const margin = 12;
@@ -496,34 +551,14 @@ export const Infrastructure3DCanvas = ({
         targetRotationRef.current.y += 0.0025;
       }
 
-      const fov = 400;
-      const cameraDistance = 350;
-
-      const cosX = Math.cos(rotationRef.current.x);
-      const sinX = Math.sin(rotationRef.current.x);
-      const cosY = Math.cos(rotationRef.current.y);
-      const sinY = Math.sin(rotationRef.current.y);
-
       // Project Nodes
       const projectedNodes = nodes.map((node) => {
-        // Rotate Y
-        let x1 = node.x * cosY - node.z * sinY;
-        let z1 = node.x * sinY + node.z * cosY;
-
-        // Rotate X
-        let y2 = node.y * cosX - z1 * sinX;
-        let z2 = node.y * sinX + z1 * cosX;
-
-        // Scale & Project
-        const scale = (fov / (cameraDistance + z2)) * zoomRef.current;
-        const px = x1 * scale + width / 2 + cameraOffsetRef.current.x * scale;
-        const py = y2 * scale + height / 2 + cameraOffsetRef.current.y * scale;
-
+        const p = projectPoint(node.x, node.y, node.z);
         return {
-          x: px,
-          y: py,
-          zDepth: z2,
-          scale,
+          x: p.x,
+          y: p.y,
+          zDepth: p.zDepth,
+          scale: p.scale,
           type: node.type,
           size: node.size || 2.5,
           pulse: node.pulse,
@@ -548,7 +583,7 @@ export const Infrastructure3DCanvas = ({
         
         const finalAlpha = isBuildingActive ? alpha : alpha * 0.12;
         
-        if (!active) return `rgba(148, 163, 184, ${finalAlpha * 0.08})`; // Light faded slate
+        if (!active) return `rgba(148, 163, 184, ${finalAlpha * 0.08})`; 
         
         switch (type) {
           case "structure": return isBuildingActive ? `rgba(71, 85, 105, ${finalAlpha})` : `rgba(148, 163, 184, ${finalAlpha * 0.5})`;
@@ -560,6 +595,104 @@ export const Infrastructure3DCanvas = ({
           default: return `rgba(148, 163, 184, ${finalAlpha})`;
         }
       };
+
+      // Draw Bounding Box around the active facility (AABB layout framing box)
+      let boundX = 0, boundY = 0, boundZ = 0;
+      let bW = 0, bH = 0, bD = 0;
+      let boundLabel = "";
+      if (facilityType === "warehouse") {
+        boundX = wX; boundY = wY; boundZ = wZ; bW = wWidth + 4; bH = wHeight + 6; bD = wDepth + 4;
+        boundLabel = "BOUNDING ZONE A / WAREHOUSE";
+      } else if (facilityType === "datacenter") {
+        boundX = dcX; boundY = dcY; boundZ = dcZ; bW = dcWidth + 4; bH = dcHeight + 4; bD = dcDepth + 4;
+        boundLabel = "BOUNDING ZONE B / DATA CENTER";
+      } else if (facilityType === "tower") {
+        boundX = tX; boundY = tY; boundZ = tZ; bW = tWidth + 4; bH = tFloorsY[tFloorsY.length - 1] - tY + 12; bD = tDepth + 4;
+        boundLabel = "BOUNDING ZONE C / OFFICE TOWER";
+      }
+
+      if (boundX !== 0) {
+        ctx.strokeStyle = "rgba(37, 99, 235, 0.2)";
+        ctx.lineWidth = 0.75;
+        ctx.setLineDash([3, 3]);
+
+        // Calculate 8 corners of the bounding box
+        const corners = [
+          projectPoint(boundX - bW/2, boundY, boundZ - bD/2),
+          projectPoint(boundX + bW/2, boundY, boundZ - bD/2),
+          projectPoint(boundX + bW/2, boundY, boundZ + bD/2),
+          projectPoint(boundX - bW/2, boundY, boundZ + bD/2),
+          projectPoint(boundX - bW/2, boundY + bH, boundZ - bD/2),
+          projectPoint(boundX + bW/2, boundY + bH, boundZ - bD/2),
+          projectPoint(boundX + bW/2, boundY + bH, boundZ + bD/2),
+          projectPoint(boundX - bW/2, boundY + bH, boundZ + bD/2),
+        ];
+
+        // Draw bounding box wireframe lines
+        ctx.beginPath();
+        // Base
+        ctx.moveTo(corners[0].x, corners[0].y); ctx.lineTo(corners[1].x, corners[1].y);
+        ctx.lineTo(corners[2].x, corners[2].y); ctx.lineTo(corners[3].x, corners[3].y); ctx.closePath();
+        // Top
+        ctx.moveTo(corners[4].x, corners[4].y); ctx.lineTo(corners[5].x, corners[5].y);
+        ctx.lineTo(corners[6].x, corners[6].y); ctx.lineTo(corners[7].x, corners[7].y); ctx.closePath();
+        // Pillars
+        ctx.moveTo(corners[0].x, corners[0].y); ctx.lineTo(corners[4].x, corners[4].y);
+        ctx.moveTo(corners[1].x, corners[1].y); ctx.lineTo(corners[5].x, corners[5].y);
+        ctx.moveTo(corners[2].x, corners[2].y); ctx.lineTo(corners[6].x, corners[6].y);
+        ctx.moveTo(corners[3].x, corners[3].y); ctx.lineTo(corners[7].x, corners[7].y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Label on top-left of the bounding box
+        ctx.fillStyle = "rgba(37, 99, 235, 0.6)";
+        ctx.font = "italic 7px Plus Jakarta Sans";
+        ctx.textAlign = "left";
+        ctx.fillText(boundLabel, corners[4].x, corners[4].y - 4);
+      }
+
+      // Draw Dimension Lines (CAD style blueprints details showing inter-building spaces)
+      const drawDimensionLine = (
+        p1: {x: number, y: number, z: number}, 
+        p2: {x: number, y: number, z: number}, 
+        labelText: string
+      ) => {
+        const proj1 = projectPoint(p1.x, p1.y, p1.z);
+        const proj2 = projectPoint(p2.x, p2.y, p2.z);
+        
+        ctx.strokeStyle = "rgba(37, 99, 235, 0.25)";
+        ctx.lineWidth = 0.75;
+        ctx.setLineDash([2, 2]);
+        
+        // Main line
+        ctx.beginPath();
+        ctx.moveTo(proj1.x, proj1.y);
+        ctx.lineTo(proj2.x, proj2.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        
+        // Ends ticks
+        const angle = Math.atan2(proj2.y - proj1.y, proj2.x - proj1.x);
+        const tickLen = 4;
+        ctx.beginPath();
+        ctx.moveTo(proj1.x - Math.sin(angle) * tickLen, proj1.y + Math.cos(angle) * tickLen);
+        ctx.lineTo(proj1.x + Math.sin(angle) * tickLen, proj1.y - Math.cos(angle) * tickLen);
+        ctx.moveTo(proj2.x - Math.sin(angle) * tickLen, proj2.y + Math.cos(angle) * tickLen);
+        ctx.lineTo(proj2.x + Math.sin(angle) * tickLen, proj2.y - Math.cos(angle) * tickLen);
+        ctx.stroke();
+        
+        // Label
+        const midX = (proj1.x + proj2.x) / 2;
+        const midY = (proj1.y + proj2.y) / 2 - 4;
+        ctx.fillStyle = "rgba(37, 99, 235, 0.55)";
+        ctx.font = "bold 6.5px Plus Jakarta Sans";
+        ctx.textAlign = "center";
+        ctx.fillText(labelText, midX, midY);
+      };
+      
+      // Dimension loops between buildings
+      drawDimensionLine({ x: wX + wWidth/2, y: -25, z: 0 }, { x: dcX - dcWidth/2, y: -25, z: 0 }, "DIST: 48.0m");
+      drawDimensionLine({ x: dcX + dcWidth/2, y: -25, z: 0 }, { x: tX - tWidth/2, y: -25, z: 0 }, "DIST: 48.0m");
 
       // Draw Edges
       edges.forEach((edge) => {
@@ -584,21 +717,20 @@ export const Infrastructure3DCanvas = ({
         ctx.lineTo(toNode.x, toNode.y);
         ctx.stroke();
 
-        // Draw flowing data packets
+        // Draw flowing data packets (Multiple particles for trails)
         if (edge.flow && active) {
-          const t = (frame * 0.015) % 1;
-          const flowX = fromNode.x + (toNode.x - fromNode.x) * t;
-          const flowY = fromNode.y + (toNode.y - fromNode.y) * t;
+          const particleCount = 2;
+          for (let p = 0; p < particleCount; p++) {
+            const offset = p * 0.4;
+            const t = (frame * 0.012 + offset) % 1;
+            const flowX = fromNode.x + (toNode.x - fromNode.x) * t;
+            const flowY = fromNode.y + (toNode.y - fromNode.y) * t;
 
-          ctx.fillStyle = getLayerColor(edge.type, active, 1.0, edge.building);
-          ctx.beginPath();
-          ctx.arc(flowX, flowY, selectedLayer === edge.type ? 3 : 2, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = getLayerColor(edge.type, active, 0.3, edge.building);
-          ctx.beginPath();
-          ctx.arc(flowX, flowY, selectedLayer === edge.type ? 6 : 4, 0, Math.PI * 2);
-          ctx.fill();
+            ctx.fillStyle = getLayerColor(edge.type, active, 1.0, edge.building);
+            ctx.beginPath();
+            ctx.arc(flowX, flowY, selectedLayer === edge.type ? 2.5 : 1.7, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
       });
 
@@ -609,18 +741,11 @@ export const Infrastructure3DCanvas = ({
         const depthBound = 40;
         
         const corners = [
-          { x: -widthBound, y: sweepY, z: -depthBound },
-          { x: widthBound, y: sweepY, z: -depthBound },
-          { x: widthBound, y: sweepY, z: depthBound },
-          { x: -widthBound, y: sweepY, z: depthBound },
-        ].map(p => {
-          let x1 = p.x * cosY - p.z * sinY;
-          let z1 = p.x * sinY + p.z * cosY;
-          let y2 = p.y * cosX - z1 * sinX;
-          let z2 = p.y * sinX + z1 * cosX;
-          const scale = (fov / (cameraDistance + z2)) * zoomRef.current;
-          return { x: x1 * scale + width / 2 + cameraOffsetRef.current.x * scale, y: y2 * scale + height / 2 + cameraOffsetRef.current.y * scale };
-        });
+          projectPoint(-widthBound, sweepY, -depthBound),
+          projectPoint(widthBound, sweepY, -depthBound),
+          projectPoint(widthBound, sweepY, depthBound),
+          projectPoint(-widthBound, sweepY, depthBound),
+        ];
 
         ctx.fillStyle = `rgba(16, 185, 129, ${selectedLayer === "housekeeping" ? 0.06 : 0.015})`;
         ctx.strokeStyle = `rgba(16, 185, 129, ${selectedLayer === "housekeeping" ? 0.35 : 0.12})`;
