@@ -65,54 +65,10 @@ export const Infrastructure3DCanvas = ({
   };
 
   useEffect(() => {
-    const handleMouseDown = (e: MouseEvent) => {
-      if (!interactive) return;
-      isDraggingRef.current = true;
-      autoRotateRef.current = false;
-      setIsAutoSpinning(false);
-      previousMousePositionRef.current = { x: e.clientX, y: e.clientY };
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!isDraggingRef.current) return;
-      const deltaX = e.clientX - previousMousePositionRef.current.x;
-      const deltaY = e.clientY - previousMousePositionRef.current.y;
-      
-      targetRotationRef.current.y += deltaX * 0.007;
-      targetRotationRef.current.x = Math.max(-Math.PI / 2 + 0.1, Math.min(Math.PI / 2 - 0.1, targetRotationRef.current.x + deltaY * 0.007));
-      
-      previousMousePositionRef.current = { x: e.clientX, y: e.clientY };
-    };
-
-    const handleMouseUp = () => {
-      isDraggingRef.current = false;
-    };
-
-    const handleWheel = (e: WheelEvent) => {
-      if (!interactive) return;
-      e.preventDefault();
-      targetZoomRef.current = Math.max(0.4, Math.min(2.5, targetZoomRef.current - e.deltaY * 0.0015));
-    };
-
-    const canvas = canvasRef.current;
-    if (canvas) {
-      canvas.addEventListener("mousedown", handleMouseDown);
-      window.addEventListener("mousemove", handleMouseMove);
-      window.addEventListener("mouseup", handleMouseUp);
-      canvas.addEventListener("wheel", handleWheel, { passive: false });
-    }
-
-    return () => {
-      if (canvas) {
-        canvas.removeEventListener("mousedown", handleMouseDown);
-      }
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-      if (canvas) {
-        canvas.removeEventListener("wheel", handleWheel);
-      }
-    };
-  }, [interactive]);
+    // Keep auto-spin running permanently with no interactive listeners
+    autoRotateRef.current = true;
+    setIsAutoSpinning(true);
+  }, []);
 
   // Model Definition
   const nodes: Node3D[] = [];
@@ -500,15 +456,15 @@ export const Infrastructure3DCanvas = ({
 
       // Get Layer Color
       const getLayerColor = (type: string, active: boolean, alpha: number) => {
-        if (!active) return `rgba(51, 65, 85, ${alpha * 0.15})`; // Dark faded slate
+        if (!active) return `rgba(148, 163, 184, ${alpha * 0.1})`; // Light faded slate
         
         switch (type) {
-          case "structure": return `rgba(217, 119, 6, ${alpha})`; // Amber Gold
-          case "electrical": return `rgba(245, 158, 11, ${alpha})`; // Yellow Glow
-          case "plumbing": return `rgba(59, 130, 246, ${alpha})`; // Electric Blue
-          case "security": return `rgba(239, 68, 68, ${alpha})`; // Neon Red
-          case "it": return `rgba(6, 182, 212, ${alpha})`; // Cyan Network
-          case "housekeeping": return `rgba(16, 185, 129, ${alpha})`; // Emerald Clean
+          case "structure": return `rgba(71, 85, 105, ${alpha})`; // Slate-600
+          case "electrical": return `rgba(217, 119, 6, ${alpha})`; // Amber-600
+          case "plumbing": return `rgba(37, 99, 235, ${alpha})`; // Blue-600
+          case "security": return `rgba(220, 38, 38, ${alpha})`; // Red-600
+          case "it": return `rgba(13, 148, 136, ${alpha})`; // Teal-600
+          case "housekeeping": return `rgba(22, 163, 74, ${alpha})`; // Green-600
           default: return `rgba(148, 163, 184, ${alpha})`;
         }
       };
@@ -623,7 +579,7 @@ export const Infrastructure3DCanvas = ({
 
         // Draw text labels for key nodes
         if (node.label && active && (selectedLayer === "all" || selectedLayer === node.type)) {
-          ctx.fillStyle = "rgba(248, 250, 252, 0.8)";
+          ctx.fillStyle = "rgba(15, 23, 42, 0.75)";
           ctx.font = `${Math.max(9, Math.min(11, 8 * node.scale))}px Space Grotesk`;
           ctx.textAlign = "center";
           ctx.fillText(node.label, node.x, node.y - size - 6);
@@ -663,62 +619,14 @@ export const Infrastructure3DCanvas = ({
 
   return (
     <div ref={containerRef} className="w-full h-full relative flex flex-col items-center justify-center">
-      {/* 3D Canvas */}
+      {/* 3D Canvas - Interactive overlays removed for static auto-spinning graphic */}
       <canvas
         ref={canvasRef}
-        className="w-full h-[320px] md:h-[450px] lg:h-[530px] max-w-full cursor-grab active:cursor-grabbing"
+        className="w-full h-[320px] md:h-[450px] lg:h-[530px] max-w-full pointer-events-none"
         style={{
-          filter: "drop-shadow(0 15px 35px rgba(0,0,0,0.4))",
+          filter: "drop-shadow(0 10px 20px rgba(15, 23, 42, 0.05))",
         }}
       />
-
-      {/* Floating HUD Controls */}
-      {interactive && (
-        <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center bg-slate-950/70 border border-slate-800/80 rounded-lg p-2.5 backdrop-blur-md text-[10px] md:text-xs z-20">
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={toggleAutoSpin}
-              className={`px-3 py-1 rounded transition-colors ${
-                isAutoSpinning
-                  ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/40"
-                  : "bg-slate-900 text-slate-400 border border-slate-800 hover:text-white"
-              }`}
-            >
-              {isAutoSpinning ? "■ STOP SPIN" : "▶ AUTO SPIN"}
-            </button>
-            <button
-              type="button"
-              onClick={resetCamera}
-              className="px-3 py-1 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-colors"
-            >
-              ⟲ RESET CAMERA
-            </button>
-          </div>
-
-          <div className="text-slate-500 font-mono hidden sm:block">
-            DRAG TO ROTATE // SCROLL TO ZOOM
-          </div>
-
-          {/* Quick HUD filters */}
-          <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
-            {["all", "electrical", "plumbing", "security", "it"].map((lay) => (
-              <button
-                type="button"
-                key={lay}
-                onClick={() => selectLayer(lay)}
-                className={`px-2 py-0.5 rounded capitalize font-mono text-[9px] border transition-all ${
-                  selectedLayer === lay
-                    ? "bg-primary/20 text-cyan-300 border-cyan-500/50"
-                    : "bg-transparent text-slate-500 border-transparent hover:text-slate-300"
-                }`}
-              >
-                {lay === "all" ? "SHOW ALL" : lay}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 };

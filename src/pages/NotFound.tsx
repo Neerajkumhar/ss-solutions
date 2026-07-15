@@ -1,6 +1,6 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
-import { ShieldAlert, Terminal } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const NotFound = () => {
@@ -11,29 +11,27 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background relative overflow-hidden">
-      {/* Background Matrix Grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.002)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.002)_1px,transparent_1px)] bg-[size:40px_40px] opacity-40 pointer-events-none" />
-      <div className="absolute inset-0 scanline opacity-10 pointer-events-none" />
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 relative overflow-hidden text-slate-800">
+      {/* Soft background grid lines */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.01)_1px,transparent_1px)] bg-[size:40px_40px] opacity-100 pointer-events-none" />
 
-      <div className="hud-box max-w-md w-full bg-slate-950/80 border border-slate-800 p-8 rounded-xl text-center relative z-10 mx-4">
+      <div className="bg-white border border-slate-150 max-w-md w-full p-8 rounded-xl text-center shadow-sm relative z-10 mx-4">
         <div className="flex justify-center mb-6">
-          <div className="w-16 h-16 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-500 border border-rose-500/20 glow-rose">
-            <ShieldAlert className="w-9 h-9" />
+          <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 border border-blue-100">
+            <AlertCircle className="w-8 h-8" />
           </div>
         </div>
         
-        <h1 className="font-display text-4xl font-extrabold text-white mb-2">404 // DIVERGENCE</h1>
-        <p className="text-xs font-mono text-rose-400 mb-6">ROUTE: {location.pathname.toUpperCase()} NOT DETECTED</p>
+        <h1 className="font-display text-3xl font-extrabold text-slate-900 mb-2">Page Not Found</h1>
+        <p className="text-xs font-mono text-slate-400 mb-6">ROUTE: {location.pathname}</p>
         
-        <p className="text-slate-400 text-sm leading-relaxed mb-8">
-          The requested routing segment is not indexed in the facility network map. Verify configuration parameters and retry payload submission.
+        <p className="text-slate-500 text-sm leading-relaxed mb-8">
+          The page you are looking for does not exist or has been relocated. Please check the address or return to the main dashboard.
         </p>
 
         <Link to="/">
-          <Button className="w-full bg-cyan-500 hover:bg-cyan-600 text-slate-950 font-mono text-xs tracking-wider h-11">
-            <Terminal className="mr-2 h-4 w-4" />
-            RETURN TO ROOT CONSOLE
+          <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs tracking-wider h-11 rounded-lg">
+            RETURN TO HOME
           </Button>
         </Link>
       </div>

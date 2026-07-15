@@ -7,10 +7,8 @@ import {
   Briefcase, 
   Clock, 
   Activity, 
-  Cpu, 
   Award, 
-  Building2, 
-  HardHat 
+  CheckCircle2
 } from "lucide-react";
 import { Interactive3DCard } from "@/components/ui/Interactive3DCard";
 
@@ -48,36 +46,37 @@ export const About = () => {
         />
       </Helmet>
 
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-white text-slate-900">
         <Navbar />
 
         <main className="pt-28 pb-20">
           <div className="container mx-auto px-4 max-w-7xl">
             
             {/* Header section */}
-            <div className="border-b border-slate-900 pb-10 mb-12">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-cyan-500/20 bg-cyan-950/30 backdrop-blur-md mb-6">
-                <Activity className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-                <span className="text-[10px] font-mono text-cyan-300 tracking-wider">
-                  SYSTEM CREDENTIALS // OPERATIONS HUB
+            <div className="border-b border-slate-100 pb-10 mb-12">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 mb-6">
+                <Activity className="w-3.5 h-3.5 text-blue-600" />
+                <span className="text-[10px] font-mono text-slate-600 font-bold uppercase tracking-wider">
+                  Company Profile & Operations
                 </span>
               </div>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-white leading-tight">
+              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-slate-900 leading-tight">
                 Operations & <span className="text-gradient">Credentials</span>
               </h1>
-              <p className="text-slate-400 text-sm md:text-base max-w-3xl leading-relaxed">
+              <p className="text-slate-500 text-sm md:text-base max-w-3xl leading-relaxed">
                 SS Solutions delivers commercial and government facility operations. We combine background-verified manpower, deep regulatory compliance, and 24/7 dispatch capabilities.
               </p>
             </div>
 
             {/* Core Details Grid */}
-            <div className="grid lg:grid-cols-12 gap-12 items-center mb-20">
+            <div className="grid lg:grid-cols-12 gap-12 items-start mb-20">
+              
               {/* Left Column: Core Description */}
-              <div className="lg:col-span-6 flex flex-col justify-center">
-                <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 text-white leading-snug">
-                  Integrated Engineering & Resource Management
+              <div className="lg:col-span-7 flex flex-col justify-center">
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 text-slate-900 leading-snug">
+                  Integrated Resource & Operations Management
                 </h2>
-                <div className="space-y-4 text-slate-400 text-sm leading-relaxed">
+                <div className="space-y-4 text-slate-500 text-sm leading-relaxed">
                   <p>
                     SS Solutions represents a comprehensive vendor structure, simplifying complex operations. Instead of dealing with multiple contractors for electrical boards, plumbing pipes, networks cabling, and security personnel, our clients rely on a single, synchronized hub.
                   </p>
@@ -90,84 +89,59 @@ export const About = () => {
                 </div>
 
                 {/* Operations Counters */}
-                <div className="grid grid-cols-3 gap-4 mt-8 bg-slate-950/40 border border-slate-900 p-5 rounded-xl">
-                  <div className="text-center border-r border-slate-900 pr-2">
-                    <div className="text-2xl font-bold text-cyan-400">140+</div>
+                <div className="grid grid-cols-3 gap-4 mt-8 bg-slate-50 border border-slate-100 p-5 rounded-xl text-slate-800">
+                  <div className="text-center border-r border-slate-200 pr-2">
+                    <div className="text-2xl font-bold text-blue-600">140+</div>
                     <div className="text-[9px] font-mono text-slate-500 font-semibold tracking-wider uppercase mt-1">Acres Maintained</div>
                   </div>
-                  <div className="text-center border-r border-slate-900 px-2">
-                    <div className="text-2xl font-bold text-cyan-400">12 min</div>
+                  <div className="text-center border-r border-slate-200 px-2">
+                    <div className="text-2xl font-bold text-blue-600">12 min</div>
                     <div className="text-[9px] font-mono text-slate-500 font-semibold tracking-wider uppercase mt-1">Avg Response</div>
                   </div>
                   <div className="text-center pl-2">
-                    <div className="text-2xl font-bold text-cyan-400">ISO</div>
+                    <div className="text-2xl font-bold text-blue-600">ISO</div>
                     <div className="text-[9px] font-mono text-slate-500 font-semibold tracking-wider uppercase mt-1">Safety Compliant</div>
                   </div>
                 </div>
               </div>
 
               {/* Right Column: Visual Dashboard */}
-              <div className="lg:col-span-6">
-                <div className="hud-box bg-slate-950/65 border border-slate-800 rounded-xl p-6 relative overflow-hidden">
-                  <div className="absolute inset-0 scanline opacity-[0.05] pointer-events-none" />
+              <div className="lg:col-span-5">
+                <div className="bg-white border border-slate-100 rounded-xl p-6 shadow-sm relative overflow-hidden">
                   
-                  <div className="flex justify-between items-center border-b border-slate-900 pb-3 mb-4 text-slate-300 font-mono text-xs">
-                    <span className="flex items-center gap-1.5">
-                      <Cpu className="w-4 h-4 text-cyan-500 animate-spin" />
-                      OPERATIONS MATRIX REPORT
-                    </span>
-                    <span className="text-[9px] text-slate-500 font-semibold uppercase">ID: ABOUT_M-1</span>
-                  </div>
+                  <h3 className="font-display text-base font-bold text-slate-900 border-b border-slate-100 pb-3 mb-4">
+                    Compliance & Safety Checklist
+                  </h3>
 
-                  <div className="space-y-4">
-                    {/* Progress stats */}
-                    <div>
-                      <div className="flex justify-between font-mono text-[10px] text-slate-400 mb-1.5">
-                        <span>WORKFORCE VERIFICATION STATUS</span>
-                        <span className="text-cyan-400 font-bold">100% CLEAR</span>
-                      </div>
-                      <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-slate-800/40">
-                        <div className="bg-cyan-500 h-full rounded-full w-full shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
-                      </div>
+                  <div className="space-y-4 text-xs text-slate-600 font-medium">
+                    <div className="flex items-center gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+                      <span>100% Background-Verified Staff Deployment</span>
                     </div>
-
-                    <div>
-                      <div className="flex justify-between font-mono text-[10px] text-slate-400 mb-1.5">
-                        <span>GRID POWER BACKUP INTEGRITY</span>
-                        <span className="text-cyan-400 font-bold">99.98% EFFECTIVE</span>
-                      </div>
-                      <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-slate-800/40">
-                        <div className="bg-cyan-500 h-full rounded-full w-[99.9%] shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
-                      </div>
+                    <div className="flex items-center gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+                      <span>Certified HT/LT Grid Power Calibration Checks</span>
                     </div>
-
-                    <div>
-                      <div className="flex justify-between font-mono text-[10px] text-slate-400 mb-1.5">
-                        <span>SECURITY PROTOCOL ENFORCEMENT</span>
-                        <span className="text-cyan-400 font-bold">MAX SECURITY</span>
-                      </div>
-                      <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-slate-800/40">
-                        <div className="bg-cyan-500 h-full rounded-full w-full shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
-                      </div>
+                    <div className="flex items-center gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+                      <span>On-site Security Protocols & Logistics Compliance</span>
                     </div>
-
-                    <div>
-                      <div className="flex justify-between font-mono text-[10px] text-slate-400 mb-1.5">
-                        <span>TENDER EXECUTION DURATION DELTA</span>
-                        <span className="text-cyan-400 font-bold">0.02% EARLY</span>
-                      </div>
-                      <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-slate-800/40">
-                        <div className="bg-cyan-500 h-full rounded-full w-[95%] shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
-                      </div>
+                    <div className="flex items-center gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+                      <span>Civil Project Execution Audits Completed Early</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+                      <span>Standard Equipment Isolation Thermal Auditing</span>
                     </div>
                   </div>
 
                   {/* Certifications badge */}
-                  <div className="mt-8 border-t border-slate-900 pt-5 flex items-center gap-3">
-                    <Award className="w-9 h-9 text-cyan-400 flex-shrink-0" />
+                  <div className="mt-8 border-t border-slate-100 pt-5 flex items-center gap-4">
+                    <Award className="w-9 h-9 text-blue-600 flex-shrink-0" />
                     <div>
-                      <h4 className="font-display text-sm font-bold text-white leading-tight">ISO 9001:2015 & ISO 45001 Certified</h4>
-                      <p className="text-[10px] font-mono text-slate-500 mt-0.5 leading-snug">Certified management systems for safety compliance & quality assurance.</p>
+                      <h4 className="font-display text-sm font-bold text-slate-900 leading-tight">ISO 9001:2015 & ISO 45001 Certified</h4>
+                      <p className="text-[10px] text-slate-400 mt-0.5 leading-snug">Certified management systems for safety compliance & quality assurance.</p>
                     </div>
                   </div>
                 </div>
@@ -175,21 +149,21 @@ export const About = () => {
             </div>
 
             {/* Core Values grid */}
-            <div className="border-t border-slate-900 pt-16">
-              <h2 className="font-display text-3xl font-bold mb-10 text-white text-center leading-tight">
+            <div className="border-t border-slate-100 pt-16">
+              <h2 className="font-display text-3xl font-bold mb-10 text-slate-900 text-center leading-tight">
                 Our Operational Foundation
               </h2>
 
               <div className="grid md:grid-cols-2 gap-8">
                 {values.map((v, idx) => (
                   <Interactive3DCard key={idx}>
-                    <div className="p-6 border border-slate-900 bg-slate-950/40 rounded-xl h-full flex items-start gap-4 hover:border-cyan-500/40 transition-colors duration-300">
-                      <div className="w-10 h-10 rounded bg-cyan-500/10 flex items-center justify-center text-cyan-400 border border-cyan-500/20 flex-shrink-0">
+                    <div className="p-6 border border-slate-100 bg-white rounded-xl h-full flex items-start gap-4 hover:shadow-md transition-all duration-300">
+                      <div className="w-10 h-10 rounded bg-blue-50 flex items-center justify-center text-blue-600 border border-blue-100 flex-shrink-0">
                         <v.icon className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="font-display text-lg font-bold text-white mb-2">{v.title}</h3>
-                        <p className="text-xs text-slate-400 leading-relaxed">{v.description}</p>
+                        <h3 className="font-display text-lg font-bold text-slate-900 mb-2">{v.title}</h3>
+                        <p className="text-xs text-slate-500 leading-relaxed">{v.description}</p>
                       </div>
                     </div>
                   </Interactive3DCard>

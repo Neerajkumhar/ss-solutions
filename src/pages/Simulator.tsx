@@ -6,10 +6,7 @@ import {
   Building2, 
   Database, 
   Warehouse, 
-  Terminal, 
-  Activity, 
   Sliders, 
-  Cpu, 
   Layers,
   ArrowRight,
   ShieldCheck
@@ -22,50 +19,32 @@ export const Simulator = () => {
   const navigate = useNavigate();
   const [facilityType, setFacilityType] = useState<"tower" | "datacenter" | "warehouse">("tower");
   const [selectedLayer, setSelectedLayer] = useState<string>("all");
-  const [terminalFeed, setTerminalFeed] = useState<string[]>([
-    "INITIALIZING SIMULATION ENVIRONMENT...",
-    "GEOMETRY BUFFER INDEX: NOMINAL // TOWER MODEL SELECTED",
-    "SYS LOG OVERVIEW CHANNEL: SYNCED",
-    "AUTO-CAMERA FLIGHT SCAN: READY"
-  ]);
 
   const changeFacility = (type: "tower" | "datacenter" | "warehouse") => {
     setFacilityType(type);
-    const logs = [
-      `LOADING GEOMETRY MODULE: ${type.toUpperCase()}...`,
-      `GEOMETRY RENDER COMPILING...`,
-      `SYNCHRONIZING UTILITY SCHEMAS FOR ${type.toUpperCase()}...`,
-      `TELEMETRY FEED CONNECTED // UPTIME NOMINAL`
-    ];
-    setTerminalFeed(logs);
   };
 
   const changeLayer = (layer: string) => {
     setSelectedLayer(layer);
-    setTerminalFeed((prev) => [
-      `FILTER CHANNEL REGISTERED: ${layer.toUpperCase()}`,
-      `HIGHLIGHTING CONNECTIONS & NODES FOR ${layer.toUpperCase()}...`,
-      ...prev.slice(0, 2)
-    ]);
   };
 
   const facilityDetails = {
     tower: {
-      name: "Corporate Skyscraper Hub",
+      name: "Corporate Skyscraper",
       location: "Zone A Core Complex",
-      desc: "5-Story office skyscraper wireframe. Renders elevator conduits, main building core frames, HVAC piping, security dome cameras, and rooftop satellite networks.",
-      specs: ["Levels: 5 Slabs", "Volume Capacity: 24,000 m³", "Primary Riser: Central Core", "Rooftop Helipad: Sys Synced"]
+      desc: "5-Story office skyscraper wireframe. Renders elevator shafts, columns, water pipes, CCTV setups, and rooftop satellite transponders.",
+      specs: ["Levels: 5 Floor Slabs", "Volume Capacity: 24,000 m³", "Primary Riser: Central Core", "Rooftop Helipad: Included"]
     },
     datacenter: {
-      name: "Hyperscale Server Facility",
+      name: "Hyperscale Data Center",
       location: "Zone C Data Node",
-      desc: "Hyperscale double-level data center. Inspect cold-aisle server racks rows, high-voltage PDU distribution lines, battery backup UPS modules, and chilled liquid descaling lines.",
-      specs: ["Server Racks: 24 Bays", "Chilled Pipe Delta: 1.2°C", "Network Feed: 10 Gbps FOC", "Dual UPS Redundancy: 100%"]
+      desc: "Double-level data facility showing rows of server racks, dual PDU distribution lines, battery backup UPS cabinets, and chilled water loops.",
+      specs: ["Server Racks: 24 Bays", "Chilled Water Delta: 1.2°C", "Network Feed: 10 Gbps FOC", "Dual UPS Redundancy: 100%"]
     },
     warehouse: {
       name: "Smart Industrial Warehouse",
       location: "Zone B Logistics Hangar",
-      desc: "Low-profile industrial hangar warehouse. Renders wide gable roof trusses, overhead sprinkler plumbing grid, heavy machinery bus drops, and loading dock gate surveillance.",
+      desc: "Low-profile industrial hangar warehouse with gable roof trusses, overhead sprinkler grid, power drops for machinery, and dock cameras.",
       specs: ["Docking Gates: 4 Bays", "Overhead Sprinklers: 32 Grid", "Machinery Load: 84.5 kW", "Structural Truss: Steel Gable"]
     }
   };
@@ -73,32 +52,32 @@ export const Simulator = () => {
   return (
     <>
       <Helmet>
-        <title>3D Facility Sandbox Simulator | SS Solutions</title>
+        <title>Interactive 3D Facility Model | SS Solutions</title>
         <meta
           name="description"
-          content="Interact with the SS Solutions 3D Sandbox Facility Simulator. Toggle corporate towers, warehouses, or data center models, and filter utility layers."
+          content="Interact with the SS Solutions 3D Facility Model. Toggle corporate towers, warehouses, or data center models, and inspect utility overlays."
         />
       </Helmet>
 
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-white text-slate-900">
         <Navbar />
 
         <main className="pt-28 pb-20">
           <div className="container mx-auto px-4 max-w-7xl">
             
             {/* Header section */}
-            <div className="border-b border-slate-900 pb-10 mb-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-cyan-500/20 bg-cyan-950/30 backdrop-blur-md mb-6">
-                <Sliders className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-                <span className="text-[10px] font-mono text-cyan-300 tracking-wider">
-                  3D ENGINE SANDBOX // RENDER VERIFICATION
+            <div className="border-b border-slate-100 pb-10 mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 mb-6">
+                <Sliders className="w-3.5 h-3.5 text-blue-600" />
+                <span className="text-[10px] font-mono text-slate-600 font-bold uppercase tracking-wider">
+                  Interactive Facility Planner
                 </span>
               </div>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-white leading-tight">
-                3D Facility <span className="text-gradient">Sandbox</span>
+              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-slate-900 leading-tight">
+                Interactive <span className="text-gradient">3D Facility Model</span>
               </h1>
-              <p className="text-slate-400 text-sm md:text-base max-w-3xl leading-relaxed">
-                Load different architectural facility templates, rotate the camera, zoom in on components, and isolate utility layers in our fully interactive wireframe renderer.
+              <p className="text-slate-500 text-sm md:text-base max-w-3xl leading-relaxed">
+                Review different facility layouts, trace piping, inspect power runs, network routes, and security cameras overlays using our clean 3D graphic viewer.
               </p>
             </div>
 
@@ -107,17 +86,12 @@ export const Simulator = () => {
               
               {/* Left Column: Sandbox Canvas Control HUD */}
               <div className="lg:col-span-8 flex flex-col gap-4">
-                <div className="relative border border-slate-800 bg-slate-950/30 rounded-2xl p-4 backdrop-blur-sm overflow-hidden shadow-2xl">
+                <div className="relative border border-slate-100 bg-slate-50/50 rounded-2xl p-6 shadow-sm overflow-hidden">
                   
                   {/* Top Canvas Bar */}
-                  <div className="flex justify-between items-center border-b border-slate-900 pb-3 mb-3">
-                    <div className="flex items-center gap-2 text-[9px] font-mono text-slate-500">
-                      <Cpu className="w-3.5 h-3.5 text-cyan-400 animate-spin" />
-                      SYSTEM DESIGN LAB // MODEL: {facilityType.toUpperCase()}
-                    </div>
-                    <div className="text-[9px] font-mono text-cyan-400 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-                      LIVE FEED
+                  <div className="flex justify-between items-center border-b border-slate-200/80 pb-3 mb-3">
+                    <div className="text-[9px] font-mono text-slate-400 uppercase">
+                      FACILITY UTILITY OVERLAYS // MODEL: {facilityType.toUpperCase()}
                     </div>
                   </div>
 
@@ -127,31 +101,31 @@ export const Simulator = () => {
                       facilityType={facilityType}
                       selectedLayer={selectedLayer}
                       onLayerSelect={changeLayer}
-                      interactive={true}
+                      interactive={false}
                     />
                   </div>
 
                   {/* Layer Filtering Matrix under canvas */}
-                  <div className="mt-4 border-t border-slate-900 pt-4">
-                    <div className="text-[10px] font-mono text-slate-500 tracking-wider mb-2 flex items-center gap-1">
-                      <Layers className="w-3 h-3 text-cyan-500" />
-                      ISOLATE INFRASTRUCTURE UTILITY DIAGRAM:
+                  <div className="mt-6 border-t border-slate-200/80 pt-4">
+                    <div className="text-[10px] font-mono text-slate-400 tracking-wider mb-2.5 flex items-center gap-1">
+                      <Layers className="w-3.5 h-3.5 text-slate-400" />
+                      SELECT UTILITY OVERLAY:
                     </div>
-                    <div className="grid grid-cols-5 gap-2">
+                    <div className="flex flex-wrap gap-2">
                       {[
-                        { id: "all", label: "OVERVIEW" },
-                        { id: "electrical", label: "ELECTRICAL" },
-                        { id: "plumbing", label: "HYDRAULIC" },
-                        { id: "security", label: "SECURITY" },
-                        { id: "it", label: "NETWORK" }
+                        { id: "all", label: "SHOW ALL" },
+                        { id: "electrical", label: "ELECTRICAL GRID" },
+                        { id: "plumbing", label: "PLUMBING LINES" },
+                        { id: "security", label: "SECURITY CAMERAS" },
+                        { id: "it", label: "IT NETWORK" }
                       ].map((lay) => (
                         <button
                           key={lay.id}
                           onClick={() => changeLayer(lay.id)}
-                          className={`py-2 rounded font-mono text-[9px] tracking-wider transition-all border ${
+                          className={`px-3 py-1.5 rounded font-mono text-[9px] tracking-wider transition-all border ${
                             selectedLayer === lay.id
-                              ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/50 glow-cyan"
-                              : "bg-slate-900/50 text-slate-400 border-slate-850 hover:bg-slate-900 hover:text-white"
+                              ? "bg-slate-900 text-white border-slate-900"
+                              : "bg-white text-slate-500 border-slate-200 hover:bg-slate-50 hover:text-slate-800"
                           }`}
                         >
                           {lay.label}
@@ -167,9 +141,9 @@ export const Simulator = () => {
               <div className="lg:col-span-4 flex flex-col gap-6">
                 
                 {/* 1. Template Select */}
-                <div className="hud-box bg-slate-950/80 border border-slate-800 p-6 rounded-xl">
-                  <h3 className="font-display text-sm font-bold text-white mb-4 uppercase tracking-wider font-semibold">
-                    1. LOAD FACILITY BLUEPRINT
+                <div className="bg-white border border-slate-100 p-6 rounded-xl shadow-sm">
+                  <h3 className="font-display text-sm font-bold text-slate-900 mb-4 uppercase tracking-wider">
+                    Select Facility Layout
                   </h3>
                   <div className="flex flex-col gap-2">
                     
@@ -179,14 +153,14 @@ export const Simulator = () => {
                       onClick={() => changeFacility("tower")}
                       className={`flex items-center gap-4 p-3 rounded-lg border text-left transition-all ${
                         facilityType === "tower"
-                          ? "border-cyan-500 bg-cyan-500/5 text-white"
-                          : "border-slate-900 bg-slate-900/40 text-slate-400 hover:bg-slate-900/80 hover:text-slate-200"
+                          ? "border-blue-500 bg-blue-50/20 text-slate-950"
+                          : "border-slate-100 bg-slate-50/50 text-slate-500 hover:bg-slate-50 hover:text-slate-700"
                       }`}
                     >
-                      <Building2 className={`w-5 h-5 ${facilityType === "tower" ? "text-cyan-400" : "text-slate-500"}`} />
+                      <Building2 className={`w-5 h-5 ${facilityType === "tower" ? "text-blue-600" : "text-slate-400"}`} />
                       <div className="flex flex-col">
-                        <span className="text-xs font-mono font-bold">SKYSCRAPER BLUEPRINT</span>
-                        <span className="text-[9px] text-slate-500">Corporate Multi-Story Riser</span>
+                        <span className="text-xs font-mono font-bold">OFFICE BUILDING</span>
+                        <span className="text-[9px] text-slate-400">Multi-Story Skyscraper</span>
                       </div>
                     </button>
 
@@ -196,14 +170,14 @@ export const Simulator = () => {
                       onClick={() => changeFacility("datacenter")}
                       className={`flex items-center gap-4 p-3 rounded-lg border text-left transition-all ${
                         facilityType === "datacenter"
-                          ? "border-cyan-500 bg-cyan-500/5 text-white"
-                          : "border-slate-900 bg-slate-900/40 text-slate-400 hover:bg-slate-900/80 hover:text-slate-200"
+                          ? "border-blue-500 bg-blue-50/20 text-slate-950"
+                          : "border-slate-100 bg-slate-50/50 text-slate-500 hover:bg-slate-50 hover:text-slate-700"
                       }`}
                     >
-                      <Database className={`w-5 h-5 ${facilityType === "datacenter" ? "text-cyan-400" : "text-slate-500"}`} />
+                      <Database className={`w-5 h-5 ${facilityType === "datacenter" ? "text-blue-600" : "text-slate-400"}`} />
                       <div className="flex flex-col">
-                        <span className="text-xs font-mono font-bold">HYPERSCALE DATA HUB</span>
-                        <span className="text-[9px] text-slate-500">Liquid Cooled Server Rows</span>
+                        <span className="text-xs font-mono font-bold">DATA HUB CENTER</span>
+                        <span className="text-[9px] text-slate-400">Liquid Cooled Server Rows</span>
                       </div>
                     </button>
 
@@ -213,38 +187,38 @@ export const Simulator = () => {
                       onClick={() => changeFacility("warehouse")}
                       className={`flex items-center gap-4 p-3 rounded-lg border text-left transition-all ${
                         facilityType === "warehouse"
-                          ? "border-cyan-500 bg-cyan-500/5 text-white"
-                          : "border-slate-900 bg-slate-900/40 text-slate-400 hover:bg-slate-900/80 hover:text-slate-200"
+                          ? "border-blue-500 bg-blue-50/20 text-slate-950"
+                          : "border-slate-100 bg-slate-50/50 text-slate-500 hover:bg-slate-50 hover:text-slate-700"
                       }`}
                     >
-                      <Warehouse className={`w-5 h-5 ${facilityType === "warehouse" ? "text-cyan-400" : "text-slate-500"}`} />
+                      <Warehouse className={`w-5 h-5 ${facilityType === "warehouse" ? "text-blue-600" : "text-slate-400"}`} />
                       <div className="flex flex-col">
                         <span className="text-xs font-mono font-bold">INDUSTRIAL WAREHOUSE</span>
-                        <span className="text-[9px] text-slate-500">Wide Span Hangar Trusses</span>
+                        <span className="text-[9px] text-slate-400">Steel Hangar structure</span>
                       </div>
                     </button>
 
                   </div>
                 </div>
 
-                {/* 2. Facility Diagnostics Card */}
-                <div className="hud-box bg-slate-950/80 border border-slate-800 p-6 rounded-xl">
-                  <h3 className="font-display text-sm font-bold text-white mb-2 uppercase tracking-wider font-semibold">
-                    2. FACILITY PROFILE
+                {/* 2. Facility Details Card */}
+                <div className="bg-white border border-slate-100 p-6 rounded-xl shadow-sm">
+                  <h3 className="font-display text-sm font-bold text-slate-900 mb-2 uppercase tracking-wider">
+                    Facility Specifications
                   </h3>
-                  <div className="text-slate-350 font-mono text-[10px] mb-3 text-cyan-400">
+                  <div className="text-slate-400 font-mono text-[9px] mb-3">
                     NAME: {facilityDetails[facilityType].name} // LOC: {facilityDetails[facilityType].location}
                   </div>
-                  <p className="text-slate-450 text-xs leading-relaxed mb-4">
+                  <p className="text-slate-500 text-xs leading-relaxed mb-4">
                     {facilityDetails[facilityType].desc}
                   </p>
 
-                  <div className="border-t border-slate-900 pt-4 mb-4">
-                    <div className="text-[9px] font-mono text-slate-500 mb-2 uppercase">SPECIFICATIONS PROFILE:</div>
-                    <div className="space-y-1.5 text-[10px] font-mono text-slate-350">
+                  <div className="border-t border-slate-100 pt-4 mb-4">
+                    <div className="text-[9px] font-mono text-slate-400 mb-2 uppercase">DETAILS PROFILE:</div>
+                    <div className="space-y-1.5 text-[10px] font-mono text-slate-600 font-semibold">
                       {facilityDetails[facilityType].specs.map((spec) => (
                         <div key={spec} className="flex items-center gap-2">
-                          <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+                          <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
                           <span>{spec}</span>
                         </div>
                       ))}
@@ -252,33 +226,12 @@ export const Simulator = () => {
                   </div>
 
                   <Button
-                    variant="glow"
                     onClick={() => navigate("/consultation")}
-                    className="w-full bg-cyan-500 hover:bg-cyan-600 text-slate-950 font-mono text-xs tracking-wider mt-2"
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs tracking-wider mt-2 h-10 rounded-lg"
                   >
-                    REQUEST FULL DEPLOYMENT
+                    REQUEST FACILITY SURVEY
                     <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
                   </Button>
-                </div>
-
-                {/* 3. Terminal Log Output */}
-                <div className="hud-box bg-slate-950/80 border border-slate-800 p-4 rounded-xl font-mono text-[9px] min-h-[140px] flex flex-col justify-between">
-                  <div>
-                    <div className="text-slate-500 border-b border-slate-900 pb-2 mb-2 flex justify-between">
-                      <span>SANDBOX CONSOLE LOGGER</span>
-                      <span className="text-cyan-500 animate-pulse">● FEED ONLINE</span>
-                    </div>
-                    <div className="space-y-1.5">
-                      {terminalFeed.map((feed, idx) => (
-                        <div key={idx} className="text-slate-350 truncate">
-                          &gt; {feed}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="text-[8px] text-slate-600 mt-2 border-t border-slate-900 pt-2">
-                    BUFFER CHANNELS NOMINAL // READY
-                  </div>
                 </div>
 
               </div>

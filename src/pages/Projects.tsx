@@ -4,10 +4,6 @@ import { Footer } from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
 import { 
   Briefcase, 
-  Building2, 
-  Landmark, 
-  Factory, 
-  ShieldCheck, 
   ChevronRight, 
   Activity, 
   ExternalLink 
@@ -53,7 +49,7 @@ const projects = [
     client: "Signature Plaza Facilities",
     type: "private",
     scope: "Thermal cameras, laser perimeter barriers, gate consoles, and guard dispatches.",
-    stats: "Barrier Response: <1s // Security Level: MAX",
+    stats: "Barrier Response: <1s // Security Level: High",
     image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&h=450&q=80",
     sector: "Commercial"
   },
@@ -98,32 +94,32 @@ export const Projects = () => {
         />
       </Helmet>
 
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-white text-slate-900">
         <Navbar />
 
         <main className="pt-28 pb-20">
           <div className="container mx-auto px-4 max-w-7xl">
             
             {/* Header section */}
-            <div className="border-b border-slate-900 pb-10 mb-12">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-cyan-500/20 bg-cyan-950/30 backdrop-blur-md mb-6">
-                <Briefcase className="w-3.5 h-3.5 text-cyan-400" />
-                <span className="text-[10px] font-mono text-cyan-300 tracking-wider">
-                  PROJECTS JOURNAL // HISTORY LOG
+            <div className="border-b border-slate-100 pb-10 mb-12">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 mb-6">
+                <Briefcase className="w-3.5 h-3.5 text-blue-600" />
+                <span className="text-[10px] font-mono text-slate-600 font-bold uppercase tracking-wider">
+                  Case Studies & Tenders
                 </span>
               </div>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-white leading-tight">
+              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-slate-900 leading-tight">
                 Case Studies & <span className="text-gradient">Projects Log</span>
               </h1>
-              <p className="text-slate-400 text-sm md:text-base max-w-3xl leading-relaxed">
+              <p className="text-slate-500 text-sm md:text-base max-w-3xl leading-relaxed">
                 Review our registry of government tenders, private contracts, and commercial operations completed under safe compliance protocols.
               </p>
             </div>
 
             {/* Filter Hub */}
-            <div className="flex flex-wrap gap-2 mb-10 bg-slate-950/50 border border-slate-850 p-2 rounded-lg backdrop-blur-md max-w-3xl">
+            <div className="flex flex-wrap gap-2 mb-10 bg-slate-50 border border-slate-150 p-2 rounded-lg max-w-3xl">
               {[
-                { id: "all", label: "ALL TRANSACTIONS" },
+                { id: "all", label: "ALL PROJECTS" },
                 { id: "tender", label: "PUBLIC TENDERS" },
                 { id: "private", label: "PRIVATE CONTRACTS" },
                 { id: "industrial", label: "INDUSTRIAL" },
@@ -134,8 +130,8 @@ export const Projects = () => {
                   onClick={() => setFilter(tab.id)}
                   className={`px-4 py-2 rounded text-xs font-mono tracking-wider transition-all ${
                     filter === tab.id
-                      ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
-                      : "bg-transparent text-slate-500 hover:text-slate-300"
+                      ? "bg-slate-900 text-white border border-slate-900"
+                      : "bg-transparent text-slate-500 hover:text-slate-700"
                   }`}
                 >
                   {tab.label}
@@ -154,13 +150,13 @@ export const Projects = () => {
                       onClick={() => setSelectedProject(project)}
                       className={`cursor-pointer border p-5 rounded-xl h-full flex flex-col justify-between transition-all duration-300 relative overflow-hidden ${
                         selectedProject?.id === project.id
-                          ? "border-cyan-500 bg-slate-900/50 shadow-[0_10px_20px_rgba(6,182,212,0.15)]"
-                          : "border-slate-900 bg-slate-950/30 hover:border-slate-700 hover:bg-slate-900/20"
+                          ? "border-blue-500 bg-slate-50/50 shadow-sm"
+                          : "border-slate-100 bg-white hover:border-slate-300 hover:shadow-md"
                       }`}
                     >
                       <div>
                         {/* Image preview */}
-                        <div className="w-full h-32 rounded-lg overflow-hidden mb-4 border border-slate-850/40 relative">
+                        <div className="w-full h-32 rounded-lg overflow-hidden mb-4 border border-slate-100 relative">
                           <img 
                             src={project.image} 
                             alt={project.title} 
@@ -168,26 +164,26 @@ export const Projects = () => {
                           />
                           <span className={`absolute top-2 right-2 text-[9px] font-mono font-bold px-2 py-0.5 rounded border ${
                             project.type === "tender"
-                              ? "bg-amber-500/20 text-amber-400 border-amber-500/30"
-                              : "bg-cyan-500/20 text-cyan-400 border-cyan-500/30"
+                              ? "bg-amber-50 text-amber-800 border-amber-200"
+                              : "bg-blue-50 text-blue-800 border-blue-200"
                           }`}>
                             {project.type.toUpperCase()}
                           </span>
                         </div>
 
-                        <h3 className="font-display text-lg font-bold text-white mb-2 leading-snug">
+                        <h3 className="font-display text-lg font-bold text-slate-900 mb-2 leading-snug">
                           {project.title}
                         </h3>
-                        <p className="text-[10px] font-mono text-slate-500 mb-3">{project.client}</p>
-                        <p className="text-slate-400 text-xs leading-relaxed mb-4 line-clamp-2">
+                        <p className="text-[10px] font-mono text-slate-400 mb-3">{project.client}</p>
+                        <p className="text-slate-500 text-xs leading-relaxed mb-4 line-clamp-2">
                           {project.scope}
                         </p>
                       </div>
 
-                      <div className="text-[9px] font-mono text-slate-500 border-t border-slate-900 pt-3 flex justify-between items-center">
-                        <span className="text-slate-500">{project.sector.toUpperCase()} DIVISION</span>
-                        <span className="text-cyan-400 font-semibold flex items-center gap-1">
-                          INSPECT LOG <ChevronRight className="w-3 h-3" />
+                      <div className="text-[9px] font-mono text-slate-400 border-t border-slate-100 pt-3 flex justify-between items-center">
+                        <span className="text-slate-400">{project.sector.toUpperCase()} DIVISION</span>
+                        <span className="text-blue-600 font-semibold flex items-center gap-1">
+                          VIEW DETAILS <ChevronRight className="w-3 h-3" />
                         </span>
                       </div>
                     </div>
@@ -195,23 +191,22 @@ export const Projects = () => {
                 ))}
               </div>
 
-              {/* Right Column: High-fidelity terminal details viewer */}
+              {/* Right Column: High-fidelity details viewer */}
               <div className="lg:col-span-4 sticky top-28">
                 {selectedProject ? (
-                  <div className="hud-box bg-slate-950/80 border border-slate-800 p-6 rounded-xl relative overflow-hidden">
-                    <div className="absolute inset-0 scanline opacity-[0.05] pointer-events-none" />
+                  <div className="bg-white border border-slate-100 p-6 rounded-xl relative overflow-hidden shadow-sm">
                     
-                    <div className="flex items-center justify-between border-b border-slate-900 pb-3 mb-4">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                       <div className="flex items-center gap-2">
-                        <Activity className="w-4 h-4 text-cyan-400 animate-pulse" />
-                        <span className="text-xs font-mono font-semibold text-slate-300 tracking-wider">
-                          METRICS MONITOR
+                        <Activity className="w-4 h-4 text-blue-600" />
+                        <span className="text-xs font-mono font-semibold text-slate-800 tracking-wider">
+                          PROJECT OVERVIEW
                         </span>
                       </div>
-                      <span className="text-[9px] font-mono text-slate-500 uppercase">LOG // {selectedProject.id}</span>
+                      <span className="text-[9px] font-mono text-slate-400 uppercase">LOG // {selectedProject.id}</span>
                     </div>
 
-                    <div className="w-full h-40 rounded-lg overflow-hidden mb-6 border border-slate-800">
+                    <div className="w-full h-40 rounded-lg overflow-hidden mb-6 border border-slate-100">
                       <img 
                         src={selectedProject.image} 
                         alt={selectedProject.title} 
@@ -219,45 +214,44 @@ export const Projects = () => {
                       />
                     </div>
 
-                    <h3 className="font-display text-xl font-bold text-white mb-2 leading-snug">
+                    <h3 className="font-display text-xl font-bold text-slate-900 mb-2 leading-snug">
                       {selectedProject.title}
                     </h3>
                     
-                    <div className="space-y-4 font-mono text-xs border-t border-slate-900 pt-4 mt-4">
+                    <div className="space-y-4 text-xs border-t border-slate-100 pt-4 mt-4 text-slate-700">
                       <div>
-                        <div className="text-slate-500 mb-0.5">CLIENT ENTITY:</div>
-                        <div className="text-slate-200 font-semibold">{selectedProject.client}</div>
+                        <div className="text-slate-400 font-mono text-[9px] mb-0.5">CLIENT ENTITY:</div>
+                        <div className="font-semibold text-slate-800">{selectedProject.client}</div>
                       </div>
                       <div>
-                        <div className="text-slate-500 mb-0.5">CONTRACT CLASSIFICATION:</div>
-                        <div className="text-slate-200 font-semibold uppercase">{selectedProject.type} TENDER SPEC</div>
+                        <div className="text-slate-400 font-mono text-[9px] mb-0.5">CONTRACT TYPE:</div>
+                        <div className="font-semibold text-slate-800 uppercase">{selectedProject.type}</div>
                       </div>
                       <div>
-                        <div className="text-slate-500 mb-0.5">OPERATIONAL METRICS:</div>
-                        <div className="text-cyan-300 font-semibold">{selectedProject.stats}</div>
+                        <div className="text-slate-400 font-mono text-[9px] mb-0.5">OPERATIONAL STATUS:</div>
+                        <div className="text-blue-600 font-semibold">{selectedProject.stats}</div>
                       </div>
                       <div>
-                        <div className="text-slate-500 mb-0.5">LOGGED ASSIGNMENT SCOPE:</div>
-                        <p className="text-slate-400 leading-relaxed font-sans text-xs">
+                        <div className="text-slate-400 font-mono text-[9px] mb-0.5">ASSIGNMENT SCOPE:</div>
+                        <p className="text-slate-500 leading-relaxed text-xs">
                           {selectedProject.scope}
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-8 border-t border-slate-900 pt-5 flex gap-3">
+                    <div className="mt-8 border-t border-slate-100 pt-5">
                       <Button
-                        variant="glow"
                         onClick={() => navigate("/consultation")}
-                        className="flex-1 bg-cyan-500 hover:bg-cyan-600 text-slate-950 font-mono text-xs tracking-wider"
+                        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs tracking-wider"
                       >
-                        REQUEST SIMILAR DISPATCH
+                        REQUEST SIMILAR SERVICE
                       </Button>
                     </div>
 
                   </div>
                 ) : (
-                  <div className="hud-box bg-slate-950/20 border border-slate-900/60 p-10 rounded-xl text-center text-slate-500 font-mono text-xs">
-                    SELECT A CONTRACT LOG TO INSPECT DIAGNOSTICS.
+                  <div className="bg-slate-50 border border-slate-100 p-10 rounded-xl text-center text-slate-400 font-mono text-xs">
+                    SELECT A CONTRACT LOG TO INSPECT DETAILS.
                   </div>
                 )}
               </div>
