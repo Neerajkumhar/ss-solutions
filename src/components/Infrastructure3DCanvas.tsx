@@ -44,26 +44,26 @@ export const Infrastructure3DCanvas = ({
   const autoRotateRef = useRef(true);
   const [, setIsAutoSpinning] = useState(true);
 
-  // Smooth camera centering and offsets based on selected facility focus
+  // Centering focus and offsets per building on category toggle
   useEffect(() => {
     if (facilityType === "tower") {
-      targetCameraOffsetRef.current = { x: -35, y: 0 };
-      targetZoomRef.current = 1.25;
-      targetRotationRef.current.x = -0.28;
+      targetCameraOffsetRef.current = { x: -65, y: 15 };
+      targetZoomRef.current = 1.6;
+      targetRotationRef.current.x = -0.26;
     } else if (facilityType === "datacenter") {
-      targetCameraOffsetRef.current = { x: 0, y: 0 };
-      targetZoomRef.current = 1.45;
-      targetRotationRef.current.x = -0.32;
+      targetCameraOffsetRef.current = { x: 0, y: 20 };
+      targetZoomRef.current = 1.7;
+      targetRotationRef.current.x = -0.3;
     } else {
       // warehouse
-      targetCameraOffsetRef.current = { x: 35, y: 0 };
-      targetZoomRef.current = 1.25;
-      targetRotationRef.current.x = -0.28;
+      targetCameraOffsetRef.current = { x: 65, y: 15 };
+      targetZoomRef.current = 1.6;
+      targetRotationRef.current.x = -0.26;
     }
   }, [facilityType]);
 
   useEffect(() => {
-    // Keep auto-spin running permanently with no interactive listeners
+    // Keep auto-spin running permanently
     autoRotateRef.current = true;
     setIsAutoSpinning(true);
   }, []);
@@ -165,9 +165,9 @@ export const Infrastructure3DCanvas = ({
   };
 
   // ============================================
-  // 1. WAREHOUSE COMPLEX (Left: Offset X = -65)
+  // 1. WAREHOUSE COMPLEX (Left: Offset X = -95)
   // ============================================
-  const wX = -65, wY = -25, wZ = -5;
+  const wX = -90, wY = -25, wZ = -5;
   const wWidth = 36, wDepth = 30, wHeight = 22;
 
   const wFloorStart = nodes.length;
@@ -185,9 +185,9 @@ export const Infrastructure3DCanvas = ({
   nodes.push({ x: wX - wWidth/2, y: wY + wHeight, z: wZ + wDepth/2, type: "structure", building: "warehouse" });
 
   const wApexStart = nodes.length;
-  // Gable roof apex rafters
+  // Gable roof apex (Major Label placed here)
   nodes.push({ x: wX, y: wY + wHeight + 6, z: wZ - wDepth/2, type: "structure", building: "warehouse" });
-  nodes.push({ x: wX, y: wY + wHeight + 6, z: wZ + wDepth/2, type: "structure", building: "warehouse" });
+  nodes.push({ x: wX, y: wY + wHeight + 6, z: wZ + wDepth/2, type: "structure", building: "warehouse", label: "Logistics Warehouse" });
 
   // Connect floor slab
   edges.push({ from: wFloorStart, to: wFloorStart + 1, type: "structure", building: "warehouse" });
@@ -222,17 +222,17 @@ export const Infrastructure3DCanvas = ({
   // Warehouse office desk & logistics AP
   addBox(wX - wWidth/2 + 6, wY, wZ + 8, 4, 3, 3, "structure", "warehouse"); // Manager's Desk
   const wApIdx = nodes.length;
-  nodes.push({ x: wX - wWidth/2 + 6, y: wY + 3, z: wZ + 8, type: "it", size: 3, label: "Logistics AP", building: "warehouse" });
+  nodes.push({ x: wX - wWidth/2 + 6, y: wY + 3, z: wZ + 8, type: "it", size: 2.5, building: "warehouse" });
 
   // Warehouse Loading Dock Doors
-  addBox(wX + wWidth/2, wY, wZ - 6, 1, 9, 6, "structure", "warehouse", "Dock 1");
-  addBox(wX + wWidth/2, wY, wZ + 6, 1, 9, 6, "structure", "warehouse", "Dock 2");
+  addBox(wX + wWidth/2, wY, wZ - 6, 1, 9, 6, "structure", "warehouse");
+  addBox(wX + wWidth/2, wY, wZ + 6, 1, 9, 6, "structure", "warehouse");
 
   // Substation Intake & Valve board in Electrical/Hydraulics rooms
   const wIntakeIdx = nodes.length;
-  addBox(wX + 10, wY, wZ - 10, 4, 5, 4, "electrical", "warehouse", "Substation");
+  addBox(wX + 10, wY, wZ - 10, 4, 5, 4, "electrical", "warehouse");
   const wValveIdx = nodes.length;
-  nodes.push({ x: wX + 12, y: wY + 2, z: wZ - 2, type: "plumbing", size: 4, label: "Valve Board", building: "warehouse" });
+  nodes.push({ x: wX + 12, y: wY + 2, z: wZ - 2, type: "plumbing", size: 3, building: "warehouse" });
 
   // ============================================
   // 2. DATA HUB CENTER (Center: Offset X = 0)
@@ -248,10 +248,10 @@ export const Infrastructure3DCanvas = ({
   nodes.push({ x: dcX - dcWidth/2, y: dcY, z: dcZ + dcDepth/2, type: "structure", building: "datacenter" });
 
   const dcRoofStart = nodes.length;
-  // Roof corners
+  // Roof corners (Major Label placed here)
   nodes.push({ x: dcX - dcWidth/2, y: dcY + dcHeight, z: dcZ - dcDepth/2, type: "structure", building: "datacenter" });
   nodes.push({ x: dcX + dcWidth/2, y: dcY + dcHeight, z: dcZ - dcDepth/2, type: "structure", building: "datacenter" });
-  nodes.push({ x: dcX + dcWidth/2, y: dcY + dcHeight, z: dcZ + dcDepth/2, type: "structure", building: "datacenter" });
+  nodes.push({ x: dcX + dcWidth/2, y: dcY + dcHeight, z: dcZ + dcDepth/2, type: "structure", building: "datacenter", label: "Data Center Hub" });
   nodes.push({ x: dcX - dcWidth/2, y: dcY + dcHeight, z: dcZ + dcDepth/2, type: "structure", building: "datacenter" });
 
   // Connect floor slab
@@ -273,27 +273,27 @@ export const Infrastructure3DCanvas = ({
   edges.push({ from: dcFloorStart + 3, to: dcRoofStart + 3, type: "structure", building: "datacenter" });
 
   // Datacenter Inner partitions (Lobby walls vs Server Vault)
-  addWall(dcX - dcWidth/2 + 10, dcZ - dcDepth/2, dcX - dcWidth/2 + 10, dcZ + 4, dcY, 11, "datacenter"); // Security firewall wall
-  addDoor(dcX - dcWidth/2 + 10, dcY, dcZ + 5, 4, 8, "datacenter"); // Secure door to Server Farm
+  addWall(dcX - dcWidth/2 + 10, dcZ - dcDepth/2, dcX - dcWidth/2 + 10, dcZ + 4, dcY, 11, "datacenter"); 
+  addDoor(dcX - dcWidth/2 + 10, dcY, dcZ + 5, 4, 8, "datacenter"); 
 
   // Datacenter Server Farm hot aisles
-  addBox(dcX - 4, dcY, dcZ - 4, 3, 9, 4, "it", "datacenter", "Rack A1");
-  addBox(dcX - 4, dcY, dcZ + 4, 3, 9, 4, "it", "datacenter", "Rack A2");
-  addBox(dcX + 6, dcY, dcZ - 4, 3, 9, 4, "it", "datacenter", "Rack B1");
-  addBox(dcX + 6, dcY, dcZ + 4, 3, 9, 4, "it", "datacenter", "Rack B2");
+  addBox(dcX - 4, dcY, dcZ - 4, 3, 9, 4, "it", "datacenter");
+  addBox(dcX - 4, dcY, dcZ + 4, 3, 9, 4, "it", "datacenter");
+  addBox(dcX + 6, dcY, dcZ - 4, 3, 9, 4, "it", "datacenter");
+  addBox(dcX + 6, dcY, dcZ + 4, 3, 9, 4, "it", "datacenter");
   
-  const dcServerIdx = nodes.length - 2; // Server rack node link ref
+  const dcServerIdx = nodes.length - 2; 
 
   // Datacenter power modules & cooling coils
   const dcUpsIdx = nodes.length;
-  addBox(dcX - 14, dcY, dcZ - 3, 4, 7, 5, "electrical", "datacenter", "UPS Array");
+  addBox(dcX - 14, dcY, dcZ - 3, 4, 7, 5, "electrical", "datacenter");
   const dcCoolingIdx = nodes.length;
-  addBox(dcX + 14, dcY, dcZ + 3, 5, 8, 5, "plumbing", "datacenter", "Cooling Loop");
+  addBox(dcX + 14, dcY, dcZ + 3, 5, 8, 5, "plumbing", "datacenter");
 
   // ============================================
-  // 3. CORPORATE TOWER (Right: Offset X = 65)
+  // 3. CORPORATE TOWER (Right: Offset X = 90)
   // ============================================
-  const tX = 65, tY = -25, tZ = -5;
+  const tX = 90, tY = -25, tZ = -5;
   const tWidth = 26, tDepth = 26;
   const tFloorsY = [tY, tY + 16, tY + 32, tY + 48];
 
@@ -321,7 +321,7 @@ export const Infrastructure3DCanvas = ({
   });
 
   const tApexIdx = nodes.length;
-  nodes.push({ x: tX, y: tY + 60, z: tZ, type: "structure", size: 4, label: "Helipad", building: "tower" });
+  nodes.push({ x: tX, y: tY + 60, z: tZ, type: "structure", size: 4, label: "Corporate Tower", building: "tower" });
   
   // Connect top slab corners to apex helipad
   const lastFloorIdx = nodes.length - 5;
@@ -331,15 +331,15 @@ export const Infrastructure3DCanvas = ({
   edges.push({ from: lastFloorIdx + 3, to: tApexIdx, type: "structure", building: "tower" });
 
   // Central Elevator shaft running through all floors
-  addBox(tX, tY, tZ, 5, 52, 5, "structure", "tower", "Elevator");
+  addBox(tX, tY, tZ, 5, 52, 5, "structure", "tower");
 
   // Floor 1 Lobby: Reception Desk & front glass entry doors
-  addBox(tX - 6, tY, tZ + 6, 2, 3, 5, "structure", "tower", "Reception");
+  addBox(tX - 6, tY, tZ + 6, 2, 3, 5, "structure", "tower");
   addDoor(tX - 13, tY, tZ - 13, 6, 7, "tower");
 
   // Floor 2 Office Room: Meeting Room partition & Boardroom Table
   addWall(tX - tWidth/2, tZ + 2, tX - 1, tZ + 2, tY + 16, 11, "tower");
-  addBox(tX - 6, tY + 16, tZ - 5, 3, 2.5, 6, "structure", "tower", "Boardroom");
+  addBox(tX - 6, tY + 16, tZ - 5, 3, 2.5, 6, "structure", "tower");
 
   // Floor 3 Developers Office: Desks
   addBox(tX - 7, tY + 32, tZ + 6, 3, 2.5, 2, "structure", "tower");
@@ -347,11 +347,11 @@ export const Infrastructure3DCanvas = ({
 
   // Tower active utility nodes
   const tSolarIdx = nodes.length;
-  addBox(tX - 5, tY + 48, tZ + 4, 3, 2.5, 3, "electrical", "tower", "Solar Grid");
+  addBox(tX - 5, tY + 48, tZ + 4, 3, 2.5, 3, "electrical", "tower");
   const tRiserIdx = nodes.length;
-  nodes.push({ x: tX + 4, y: tY + 16, z: tZ + 4, type: "plumbing", size: 4, label: "Water Riser", building: "tower" });
+  nodes.push({ x: tX + 4, y: tY + 16, z: tZ + 4, type: "plumbing", size: 3, building: "tower" });
   const tApIdx = nodes.length;
-  nodes.push({ x: tX, y: tY + 32, z: tZ + 3, type: "it", size: 4, label: "Office AP", building: "tower" });
+  nodes.push({ x: tX, y: tY + 32, z: tZ + 3, type: "it", size: 3, building: "tower" });
 
   // =========================================================
   // 4. CONNECTING INTER-FACILITY UTILITIES & OUTDOOR PARKS
@@ -363,7 +363,7 @@ export const Infrastructure3DCanvas = ({
 
   // Central Water Intake / Pump Station
   const mainPumpIdx = nodes.length;
-  nodes.push({ x: -10, y: -25, z: -35, type: "plumbing", size: 5.5, label: "Central Water Intake", building: "shared", pulse: true });
+  nodes.push({ x: -10, y: -25, z: -35, type: "plumbing", size: 5, label: "Central Water Intake", building: "shared", pulse: true });
   edges.push({ from: mainPumpIdx, to: wValveIdx, type: "plumbing", flow: true, building: "shared" });
   edges.push({ from: mainPumpIdx, to: dcCoolingIdx, type: "plumbing", flow: true, building: "shared" });
   edges.push({ from: mainPumpIdx, to: tRiserIdx, type: "plumbing", flow: true, building: "shared" });
@@ -372,15 +372,15 @@ export const Infrastructure3DCanvas = ({
   edges.push({ from: dcServerIdx, to: wApIdx, type: "it", flow: true, building: "shared" });
   edges.push({ from: dcServerIdx, to: tApIdx, type: "it", flow: true, building: "shared" });
 
-  // Perimeter security camera fence & Gate houses
+  // Perimeter security camera fence & Gate houses (labels removed to clear up clutter)
   const cam1Idx = nodes.length;
-  nodes.push({ x: -95, y: -25, z: -30, type: "security", size: 4.5, label: "Main Gate", building: "shared" });
+  nodes.push({ x: -118, y: -25, z: -30, type: "security", size: 4, building: "shared" });
   const cam2Idx = nodes.length;
-  nodes.push({ x: -95, y: -25, z: 35, type: "security", size: 4.5, label: "West Patrol", building: "shared" });
+  nodes.push({ x: -118, y: -25, z: 35, type: "security", size: 4, building: "shared" });
   const cam3Idx = nodes.length;
-  nodes.push({ x: 95, y: -25, z: 35, type: "security", size: 4.5, label: "East Patrol", building: "shared" });
+  nodes.push({ x: 118, y: -25, z: 35, type: "security", size: 4, building: "shared" });
   const cam4Idx = nodes.length;
-  nodes.push({ x: 95, y: -25, z: -30, type: "security", size: 4.5, label: "Sentry Gate", building: "shared" });
+  nodes.push({ x: 118, y: -25, z: -30, type: "security", size: 4, building: "shared" });
 
   edges.push({ from: cam1Idx, to: cam2Idx, type: "security", building: "shared" });
   edges.push({ from: cam2Idx, to: cam3Idx, type: "security", building: "shared" });
@@ -388,7 +388,7 @@ export const Infrastructure3DCanvas = ({
   edges.push({ from: cam4Idx, to: cam1Idx, type: "security", building: "shared" });
 
   // Guardhouse Checkpost next to Main Gate
-  addBox(-15, -25, 40, 5, 5, 5, "security", "shared", "Guard Post");
+  addBox(-15, -25, 40, 5, 5, 5, "security", "shared", "Security Checkpost");
 
   // Main Canvas Render Loop
   useEffect(() => {
@@ -479,7 +479,7 @@ export const Infrastructure3DCanvas = ({
         
         ctx.fillStyle = "rgba(15, 23, 42, 0.5)";
         ctx.font = "6px Plus Jakarta Sans";
-        ctx.fillText(`MODEL: INTEGRATED PARK`, startX + 8, startY + 24);
+        ctx.fillText(`MODEL: INTEGRATED COMPLEX`, startX + 8, startY + 24);
         ctx.fillText(`VIEW: ${selectedLayer.toUpperCase()} PATHS`, startX + 8, startY + 34);
         ctx.fillText("SCALE: 1:150 SECTION GRID", startX + 8, startY + 44);
       }
@@ -664,12 +664,25 @@ export const Infrastructure3DCanvas = ({
           ctx.stroke();
         }
 
-        // Draw text labels for key nodes
+        // Draw text labels with a beautiful white card background to resolve overlaps
         if (node.label && active && (selectedLayer === "all" || selectedLayer === node.type)) {
-          ctx.fillStyle = "rgba(15, 23, 42, 0.75)";
-          ctx.font = `${Math.max(9, Math.min(11, 8 * node.scale))}px Plus Jakarta Sans`;
+          ctx.font = `bold ${Math.max(8.5, Math.min(10.5, 8 * node.scale))}px Plus Jakarta Sans`;
+          const textWidth = ctx.measureText(node.label).width;
+          const padX = 5;
+          const padY = 3;
+          const labelH = 11;
+
+          // Background callout box
+          ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+          ctx.fillRect(node.x - textWidth/2 - padX, node.y - size - 13 - padY, textWidth + padX * 2, labelH + padY * 2);
+          ctx.strokeStyle = "rgba(37, 99, 235, 0.22)"; // Blueprint blue border
+          ctx.lineWidth = 0.75;
+          ctx.strokeRect(node.x - textWidth/2 - padX, node.y - size - 13 - padY, textWidth + padX * 2, labelH + padY * 2);
+
+          // Text label
+          ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
           ctx.textAlign = "center";
-          ctx.fillText(node.label, node.x, node.y - size - 6);
+          ctx.fillText(node.label, node.x, node.y - size - 5);
         }
       });
 
