@@ -77,82 +77,20 @@ export const Preloader = ({ onComplete }: PreloaderProps) => {
             opacity: isExpanding ? 0 : 1,
             transitionDuration: "750ms",
             transitionDelay: isExpanding ? "50ms" : "0ms",
-            width: "120px",
-            height: "120px",
+            width: "160px",
+            height: "160px",
           }}
         >
-          {/* Progress Tracking Ring SVG */}
-          <svg
-            width="120"
-            height="120"
-            viewBox="0 0 120 120"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="absolute inset-0"
-          >
-            {/* Outer dotted tracking circle */}
-            <circle
-              cx="60"
-              cy="60"
-              r="52"
-              stroke="rgba(37, 99, 235, 0.12)"
-              strokeWidth="1.5"
-              strokeDasharray="4 6"
-              className="preloader-ring"
-            />
-
-            {/* Core blue progress tracking arc */}
-            <circle
-              cx="60"
-              cy="60"
-              r="46"
-              stroke="#2563eb"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeDasharray="289"
-              strokeDashoffset={289 - (289 * progress) / 100}
-              style={{
-                transform: "rotate(-90deg)",
-                transformOrigin: "center",
-                transition: "stroke-dashoffset 80ms ease-out",
-              }}
-            />
-          </svg>
-
           {/* Official SS Solutions Logo Image */}
           <img
             src="/sslogo.png"
             alt="SS Solutions Logo"
-            className="w-14 h-14 object-contain preloader-logo"
+            className="w-24 h-24 object-contain preloader-logo"
             style={{
               zIndex: 10,
-              filter: "drop-shadow(0 0 10px rgba(37, 99, 235, 0.45))",
+              filter: "drop-shadow(0 0 12px rgba(37, 99, 235, 0.45))",
             }}
           />
-        </div>
-
-        {/* Text indicators (fade out as logo expands) */}
-        <div
-          className={`flex flex-col items-center transition-all duration-300 ${
-            isExpanding ? "opacity-0 translate-y-4" : "opacity-100"
-          }`}
-        >
-          {/* Main Title */}
-          <h2 className="text-white font-sans text-sm font-bold tracking-[0.25em] mt-8 text-center uppercase">
-            SS Solutions
-          </h2>
-          
-          {/* Subtitle / Asset progress status */}
-          <span className="text-slate-500 font-sans text-[8.5px] tracking-[0.3em] uppercase mt-2">
-            Asset Core Architecture
-          </span>
-
-          {/* Satisfying Digital Percentage Counter */}
-          <div className="mt-8 flex items-center justify-center px-4 py-1.5 rounded border border-slate-800/40 bg-slate-950/50">
-            <span className="text-[10px] font-sans font-bold text-blue-500 tracking-[0.1em] uppercase">
-              {progress === 100 ? "Ready" : `System Boot: ${progress}%`}
-            </span>
-          </div>
         </div>
       </div>
     </div>
