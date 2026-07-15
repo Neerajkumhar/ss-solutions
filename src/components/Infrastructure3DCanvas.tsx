@@ -402,6 +402,67 @@ export const Infrastructure3DCanvas = ({
       ctx.clearRect(0, 0, width, height);
       frame++;
 
+      // Draw Blueprint grid paper background
+      ctx.strokeStyle = "rgba(37, 99, 235, 0.05)"; // Blueprint blue grid lines
+      ctx.lineWidth = 0.5;
+      const gridSpacing = 24;
+      for (let x = 0; x < width; x += gridSpacing) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += gridSpacing) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Draw Technical corner crosshair markers
+      const margin = 12;
+      const markSize = 6;
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)"; // Slate blueprint color
+      ctx.lineWidth = 1;
+      // Top-Left
+      ctx.beginPath(); ctx.moveTo(margin - markSize, margin); ctx.lineTo(margin + markSize, margin); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(margin, margin - markSize); ctx.lineTo(margin, margin + markSize); ctx.stroke();
+      // Top-Right
+      ctx.beginPath(); ctx.moveTo(width - margin - markSize, margin); ctx.lineTo(width - margin + markSize, margin); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(width - margin, margin - markSize); ctx.lineTo(width - margin, margin + markSize); ctx.stroke();
+      // Bottom-Left
+      ctx.beginPath(); ctx.moveTo(margin - markSize, height - margin); ctx.lineTo(margin + markSize, height - margin); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(margin, height - margin - markSize); ctx.lineTo(margin, height - margin + markSize); ctx.stroke();
+      // Bottom-Right
+      ctx.beginPath(); ctx.moveTo(width - margin - markSize, height - margin); ctx.lineTo(width - margin + markSize, height - margin); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(width - margin, height - margin - markSize); ctx.lineTo(width - margin, height - margin + markSize); ctx.stroke();
+
+      // Draw Blueprint Title Block in Bottom Right Corner (hidden on mobile if width < 480)
+      if (width > 360) {
+        const boxW = 150;
+        const boxH = 55;
+        const startX = width - boxW - margin;
+        const startY = height - boxH - margin;
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.fillRect(startX, startY, boxW, boxH);
+        ctx.strokeStyle = "rgba(37, 99, 235, 0.2)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(startX, startY, boxW, boxH);
+
+        // Title text inside block
+        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+        ctx.font = "bold 8px Plus Jakarta Sans";
+        ctx.textAlign = "left";
+        ctx.fillText("SS SOLUTIONS / PLAN", startX + 8, startY + 12);
+        
+        ctx.fillStyle = "rgba(15, 23, 42, 0.5)";
+        ctx.font = "6px Plus Jakarta Sans";
+        ctx.fillText(`MODEL: ${facilityType.toUpperCase()} LAYOUT`, startX + 8, startY + 24);
+        ctx.fillText(`VIEW: ${selectedLayer.toUpperCase()} PATHS`, startX + 8, startY + 34);
+        ctx.fillText("SCALE: 1:150 SECTION GRID", startX + 8, startY + 44);
+      }
+
       // Smooth camera interpolation
       rotationRef.current.x += (targetRotationRef.current.x - rotationRef.current.x) * 0.08;
       rotationRef.current.y += (targetRotationRef.current.y - rotationRef.current.y) * 0.08;
