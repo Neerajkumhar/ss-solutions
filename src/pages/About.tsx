@@ -2,13 +2,13 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AboutSection } from "@/components/AboutSection";
 import { Helmet } from "react-helmet-async";
-import { 
-  Rocket, 
-  Eye, 
-  Settings, 
-  ShieldAlert, 
-  Lightbulb, 
-  ShieldCheck, 
+import {
+  Rocket,
+  Eye,
+  Settings,
+  ShieldAlert,
+  Lightbulb,
+  ShieldCheck,
   ThumbsUp,
   Link,
   Mail,
@@ -99,10 +99,10 @@ export const About = () => {
           <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden pt-28 pb-16 bg-slate-950 text-white">
             {/* Background Image with dark overlay */}
             <div className="absolute inset-0 z-0">
-              <img 
-                src="/about_hero.png" 
-                alt="Modern Industrial Facility at Night" 
-                className="w-full h-full object-cover opacity-35" 
+              <img
+                src="/about_hero.png"
+                alt="Modern Industrial Facility at Night"
+                className="w-full h-full object-cover opacity-35"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />
             </div>
@@ -120,7 +120,7 @@ export const About = () => {
           {/* Section 1: Our Foundation */}
           <section className="py-20 bg-slate-50/50 border-b border-slate-100">
             <div className="container mx-auto px-4 max-w-[1400px]">
-              
+
               <div className="text-center max-w-2xl mx-auto mb-16">
                 <h2 className="font-display text-3xl md:text-4xl font-bold mb-4 text-slate-900">Our Foundation</h2>
                 <p className="text-slate-500 text-sm leading-relaxed">
@@ -157,11 +157,11 @@ export const About = () => {
                 <div className="text-center mb-10">
                   <h3 className="font-display text-2xl md:text-3xl font-bold text-slate-900">Core Values</h3>
                 </div>
-                
+
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-5">
                   {coreValues.map((val) => (
-                    <div 
-                      key={val.name} 
+                    <div
+                      key={val.name}
                       className="bg-white border border-slate-150 rounded-xl p-6 flex flex-col items-center justify-center text-center h-full shadow-sm hover:shadow-md transition-all duration-300"
                     >
                       <div className="text-slate-900 mb-4">
@@ -182,7 +182,7 @@ export const About = () => {
           {/* Section 2: Timeline (Our Journey) */}
           <section className="py-20 bg-slate-50/50 border-t border-b border-slate-100 relative">
             <div className="container mx-auto px-4 max-w-7xl">
-              
+
               <div className="text-center max-w-2xl mx-auto mb-20">
                 <h2 className="font-display text-3xl md:text-4xl font-bold mb-4 text-slate-900">Our Journey</h2>
                 <p className="text-slate-500 text-sm leading-relaxed">
@@ -199,11 +199,10 @@ export const About = () => {
                   {timelineSteps.map((step, idx) => {
                     const isLeft = step.align === "left";
                     return (
-                      <div 
-                        key={idx} 
-                        className={`relative flex flex-col md:flex-row items-start md:items-center justify-between ${
-                          isLeft ? "" : "md:flex-row-reverse"
-                        }`}
+                      <div
+                        key={idx}
+                        className={`relative flex flex-col md:flex-row items-start md:items-center justify-between ${isLeft ? "" : "md:flex-row-reverse"
+                          }`}
                       >
                         {/* Center Node */}
                         <div className="absolute left-4 md:left-1/2 transform -translate-x-1/2 z-10 flex items-center justify-center">
@@ -219,30 +218,25 @@ export const About = () => {
                         </div>
 
                         {/* Milestone Card Column */}
-                        <div className={`w-full md:w-[calc(50%-28px)] pl-12 md:pl-0 ${
-                          isLeft ? "md:text-right" : "md:text-left"
-                        }`}>
-                          <div className={`border rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition-all duration-300 ${
-                            isLeft ? "text-left md:text-right" : "text-left"
-                          } ${
-                            step.isHighlight 
-                              ? "bg-slate-50 border-slate-200" 
-                              : "bg-white border-slate-100"
+                        <div className={`w-full md:w-[calc(50%-28px)] pl-12 md:pl-0 ${isLeft ? "md:text-right" : "md:text-left"
                           }`}>
+                          <div className={`border rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition-all duration-300 ${isLeft ? "text-left md:text-right" : "text-left"
+                            } ${step.isHighlight
+                              ? "bg-slate-50 border-slate-200"
+                              : "bg-white border-slate-100"
+                            }`}>
                             <h4 className="font-display text-lg font-bold text-slate-900 mb-3">{step.title}</h4>
                             <p className="text-slate-500 text-xs leading-relaxed font-medium">{step.desc}</p>
                           </div>
                         </div>
 
                         {/* Phase Text Column */}
-                        <div className={`w-full md:w-[calc(50%-28px)] pl-12 md:pl-0 mt-3 md:mt-0 ${
-                          isLeft ? "md:text-left md:pl-8" : "md:text-right md:pr-8"
-                        }`}>
-                          <span className={`font-sans font-bold ${
-                            step.isHighlight 
-                              ? "text-slate-900 text-base md:text-lg" 
-                              : "text-blue-600/90 text-sm md:text-base"
+                        <div className={`w-full md:w-[calc(50%-28px)] pl-12 md:pl-0 mt-3 md:mt-0 ${isLeft ? "md:text-left md:pl-8" : "md:text-right md:pr-8"
                           }`}>
+                          <span className={`font-sans font-bold ${step.isHighlight
+                            ? "text-slate-900 text-base md:text-lg"
+                            : "text-blue-600/90 text-sm md:text-base"
+                            }`}>
                             {step.phase}
                           </span>
                         </div>
@@ -260,16 +254,16 @@ export const About = () => {
           {/* Section 3: Leadership (Jonathan Steele profile card) */}
           <section className="py-24 bg-slate-50/50 border-t border-slate-100">
             <div className="container mx-auto px-4 max-w-7xl">
-              
+
               <div className="bg-white border border-slate-150 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
                 <div className="grid md:grid-cols-12">
-                  
+
                   {/* Photo Column */}
                   <div className="md:col-span-5 relative min-h-[400px] md:min-h-full">
-                    <img 
-                      src="/jonathan_steele.png" 
-                      alt="Jonathan Steele - CEO of SS Solutions" 
-                      className="absolute inset-0 w-full h-full object-cover" 
+                    <img
+                      src="/sorubh.png"
+                      alt="Sorubh Solanki - CEO of SS Solutions"
+                      className="absolute inset-0 w-full h-full object-cover"
                     />
                   </div>
 
@@ -279,14 +273,14 @@ export const About = () => {
                       LEADERSHIP
                     </span>
                     <h3 className="font-display text-3xl font-bold text-slate-900 mb-2">
-                      Jonathan Steele
+                      Sorubh Solanki
                     </h3>
                     <p className="text-slate-500 text-sm mb-6">
                       Founder & Chief Executive Officer
                     </p>
-                    
+
                     <hr className="border-slate-100 my-1 mb-8" />
-                    
+
                     <p className="text-slate-600 text-sm leading-relaxed mb-5 font-normal">
                       With over two decades of structural engineering and corporate management experience, Jonathan founded SS Solutions to bridge the gap between heavy infrastructure construction and ongoing technological asset management.
                     </p>
@@ -295,14 +289,14 @@ export const About = () => {
                     </p>
 
                     <div className="flex gap-3">
-                      <a 
-                        href="#" 
+                      <a
+                        href="#"
                         className="w-10 h-10 border border-slate-200 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:border-slate-350 transition-colors"
                       >
                         <Link className="w-4 h-4" />
                       </a>
-                      <a 
-                        href="#" 
+                      <a
+                        href="#"
                         className="w-10 h-10 border border-slate-200 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:border-slate-350 transition-colors"
                       >
                         <Mail className="w-4 h-4" />
